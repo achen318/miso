@@ -1,0 +1,274 @@
+import PhotosUI
+import SwiftUI
+import AVFoundation
+import UIKit
+
+struct StudioView: View {
+    @StateObject private var model = StudioModel()
+    @State private var mode = SelectionMode.tap
+    @State private var pickedPhoto: PhotosPickerItem?
+    @State private var showPhotoLibrary = false
+    @State private var showCamera = false
+    @State private var requestingCamera = false
+    @State private var cameraError: String?
+    @State private var cameraNeedsSettings = false
+    @Environment(\.openURL) private var openURL
+
+    var body: some View {
+        NavigationStack {
+            VStack(spacing: 16) {
+                HStack {
+                    Label(model.providerChoice == .reference ? "SAMPLE" : "LIVE CORE ML",
+                          systemImage: model.providerChoice == .reference ? "viewfinder" : "cpu")
+                        .font(.caption.weight(.semibold))
+                    Spacer()
+                    if let photo = model.photo {
+                        Text("\(photo.pixels.width) × \(photo.pixels.height)")
+                            .font(.caption.monospacedDigit())
+                            .foregroundStyle(MISOTheme.secondaryText)
+                    }
+                }
+
+                if let photo = model.photo {
+                    ImageStage(photo: photo, prompt: model.prompt,
+                               mask: model.showMask ? model.prediction?.alphaMask : nil,
+                               mode: mode, isBusy: model.isPredicting || model.isImporting,
+                               onPrompt: model.predict)
+                        .clipShape(RoundedRectangle(cornerRadius: 12))
+                        .frame(minHeight: 120)
+                        .overlay(alignment: .topLeading) {
+                            if let result = model.prediction, model.showMask {
+                                Text(result.label)
+                                    .font(.caption.weight(.semibold))
+                                    .padding(8)
+                                    .background(MISOTheme.background.opacity(0.94), in: Capsule())
+                                    .padding(12)
+                                    .allowsHitTesting(false)
+                            }
+                        }
+                } else {
+                    ContentUnavailableView("No photo loaded", systemImage: "photo",
+                                           description: Text("Take a photo, choose one, or load the sample."))
+                        .frame(maxHeight: .infinity)
+                }
+
+                status
+                HStack(spacing: 16) {
+                    Picker("Selection mode", selection: $mode) {
+                        ForEach(SelectionMode.allCases) { mode in
+                            Text(mode.rawValue).tag(mode)
+                        }
+                    }
+                    .pickerStyle(.segmented)
+                    .background(MISOTheme.photoPadding, in: RoundedRectangle(cornerRadius: 8))
+                    .disabled(model.isPredicting || model.isImporting)
+                    .accessibilityIdentifier("selectionMode")
+
+                    Button {
+                        model.showMask.toggle()
+                    } label: {
+                        Image(systemName: model.showMask ? "eye" : "eye.slash")
+                            .frame(minWidth: 30, minHeight: 44)
+                    }
+                    .disabled(model.prediction == nil)
+                    .accessibilityLabel(model.showMask ? "Hide mask" : "Show mask")
+                    Button(role: .destructive, action: model.clearSelection) {
+                        Image(systemName: "trash")
+                            .frame(minWidth: 30, minHeight: 44)
+                            .foregroundStyle(Color.accentColor)
+                    }
+                    .disabled(model.prompt == nil)
+                    .accessibilityLabel("Clear selection")
+                }
+                Text(mode == .tap ? "Tap the subject to select it." : "Draw a box around the subject.")
+                    .font(.footnote)
+                    .foregroundStyle(MISOTheme.secondaryText)
+            }
+            .padding()
+            .foregroundStyle(MISOTheme.text)
+            .background(MISOTheme.background.ignoresSafeArea())
+            .navigationTitle("MISO")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbarBackground(MISOTheme.background, for: .navigationBar)
+            .toolbarBackground(.visible, for: .navigationBar)
+            .toolbar {
+                ToolbarItem(placement: .topBarLeading) {
+                    Menu {
+                        Picker("Inference provider",
+                               selection: Binding(get: { model.providerChoice }, set: model.selectProvider)) {
+                            ForEach(ProviderChoice.allCases) { choice in
+                                Text(choice.rawValue).tag(choice)
+                            }
+                        }
+                        Button("Use sample photo", systemImage: "photo") {
+                            Task { await model.useSample() }
+                        }
+                        .disabled(model.isImporting)
+                    } label: {
+                        Image(systemName: "slider.horizontal.3")
+                    }
+                    .accessibilityLabel("Provider and sample photo")
+                }
+                ToolbarItem(placement: .topBarTrailing) {
+                    Menu {
+                        Button {
+                            Task { await openCamera() }
+                        } label: {
+                            Label("Take Photo", systemImage: "camera")
+                        }
+                        .accessibilityIdentifier("takePhoto")
+                        Button {
+                            showPhotoLibrary = true
+                        } label: {
+                            Label("Choose from Library", systemImage: "photo.on.rectangle")
+                        }
+                        .accessibilityIdentifier("chooseFromLibrary")
+                    } label: {
+                        Label("Add photo", systemImage: "photo.badge.plus")
+                    }
+                    .accessibilityLabel("Take photo or choose from library")
+                    .accessibilityIdentifier("openPhoto")
+                    .disabled(model.isImporting || requestingCamera)
+                }
+            }
+            .photosPicker(isPresented: $showPhotoLibrary, selection: $pickedPhoto,
+                          matching: .images, preferredItemEncoding: .current)
+            .fullScreenCover(isPresented: $showCamera) {
+                CameraCaptureView { result in
+                    showCamera = false
+                    guard let result else { return } // Cancel preserves the current photo.
+                    switch result {
+                    case .success(let data):
+                        Task { await model.importCapturedPhoto(data) }
+                    case .failure(let error):
+                        cameraNeedsSettings = false
+                        cameraError = "Could not capture photo. \(error.localizedDescription)"
+                    }
+                }
+                .ignoresSafeArea()
+            }
+            .alert("Camera", isPresented: Binding(
+                get: { cameraError != nil },
+                set: { if !$0 { cameraError = nil } }
+            )) {
+                if cameraNeedsSettings {
+                    Button("Open Settings") {
+                        if let url = URL(string: UIApplication.openSettingsURLString) {
+                            openURL(url)
+                        }
+                    }
+                }
+                Button("OK", role: .cancel) { cameraError = nil }
+            } message: {
+                Text(cameraError ?? "")
+            }
+            .onChange(of: pickedPhoto) { _, item in
+                guard let item else { return }
+                Task {
+                    await model.importPhoto(item)
+                    if pickedPhoto == item { pickedPhoto = nil }
+                }
+            }
+        }
+    }
+
+    @MainActor
+    private func openCamera() async {
+        guard !requestingCamera, !showCamera, !model.isImporting else { return }
+        requestingCamera = true
+        cameraNeedsSettings = false
+        defer { requestingCamera = false }
+        guard UIImagePickerController.isSourceTypeAvailable(.camera) else {
+            cameraError = "This device has no available camera. You can still choose a photo from your library."
+            return
+        }
+        let granted: Bool
+        switch AVCaptureDevice.authorizationStatus(for: .video) {
+        case .authorized: granted = true
+        case .notDetermined: granted = await AVCaptureDevice.requestAccess(for: .video)
+        default: granted = false
+        }
+        guard granted else {
+            cameraNeedsSettings = AVCaptureDevice.authorizationStatus(for: .video) == .denied
+            cameraError = "Allow camera access in Settings to take photos, or choose a photo from your library."
+            return
+        }
+        showCamera = true
+    }
+
+    @ViewBuilder
+    private var status: some View {
+        if model.isImporting || model.isPredicting {
+            HStack(spacing: 10) {
+                ProgressView()
+                Text(model.isImporting ? "Opening photo…" : "Requesting mask…")
+                    .font(.subheadline)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .accessibilityIdentifier("predictionProgress")
+        } else if let error = model.errorMessage {
+            VStack(alignment: .leading, spacing: 8) {
+                Label(error, systemImage: "exclamationmark.triangle")
+                    .font(.footnote)
+                    .foregroundStyle(MISOTheme.text)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityIdentifier("predictionError")
+                if model.prompt != nil || model.photo == nil {
+                    Button("Try again", action: model.retry)
+                        .font(.footnote.weight(.semibold))
+                        .accessibilityIdentifier("retryPrediction")
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+        } else if let timing = model.timingDescription {
+            Text(timing)
+                .font(.caption.monospacedDigit())
+                .foregroundStyle(MISOTheme.secondaryText)
+                .frame(maxWidth: .infinity, alignment: .leading)
+        } else {
+            Text(model.photo?.isReference == true
+                 ? "Sample mask · no model inference"
+                 : "Photo ready · segmentation requires the Core ML runtime")
+                .font(.caption)
+                .foregroundStyle(MISOTheme.secondaryText)
+                .frame(maxWidth: .infinity, alignment: .leading)
+        }
+    }
+}
+
+/// The system camera supplies capture, retake and confirmation controls.
+private struct CameraCaptureView: UIViewControllerRepresentable {
+    let onResult: (Result<Data, Error>?) -> Void
+
+    func makeCoordinator() -> Coordinator { Coordinator(onResult: onResult) }
+
+    func makeUIViewController(context: Context) -> UIImagePickerController {
+        let picker = UIImagePickerController()
+        picker.sourceType = .camera
+        picker.mediaTypes = ["public.image"]
+        picker.allowsEditing = false
+        picker.delegate = context.coordinator
+        return picker
+    }
+
+    func updateUIViewController(_ controller: UIImagePickerController, context: Context) {}
+
+    final class Coordinator: NSObject, UIImagePickerControllerDelegate, UINavigationControllerDelegate {
+        private let onResult: (Result<Data, Error>?) -> Void
+        init(onResult: @escaping (Result<Data, Error>?) -> Void) { self.onResult = onResult }
+
+        func imagePickerControllerDidCancel(_ picker: UIImagePickerController) {
+            onResult(nil)
+        }
+
+        func imagePickerController(_ picker: UIImagePickerController,
+                                   didFinishPickingMediaWithInfo info: [UIImagePickerController.InfoKey: Any]) {
+            do {
+                guard let image = info[.originalImage] as? UIImage else { throw MISOError.invalidPhoto }
+                onResult(.success(try PhotoDecoder.cameraData(from: image)))
+            } catch {
+                onResult(.failure(error))
+            }
+        }
+    }
+}

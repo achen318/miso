@@ -1,0 +1,254 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 56;
+	objects = {
+/* Begin PBXBuildFile section */
+		000000000000000000000021 = {isa = PBXBuildFile; fileRef = 000000000000000000000011; };
+		000000000000000000000022 = {isa = PBXBuildFile; fileRef = 000000000000000000000012; };
+		000000000000000000000023 = {isa = PBXBuildFile; fileRef = 000000000000000000000013; };
+		000000000000000000000024 = {isa = PBXBuildFile; fileRef = 000000000000000000000014; };
+		000000000000000000000025 = {isa = PBXBuildFile; fileRef = 000000000000000000000015; };
+		000000000000000000000026 = {isa = PBXBuildFile; fileRef = 000000000000000000000016; };
+		000000000000000000000027 = {isa = PBXBuildFile; fileRef = 000000000000000000000017; };
+		000000000000000000000028 = {isa = PBXBuildFile; fileRef = 000000000000000000000018; };
+		000000000000000000000029 = {isa = PBXBuildFile; fileRef = 000000000000000000000019; };
+		00000000000000000000002A = {isa = PBXBuildFile; fileRef = 00000000000000000000001A; };
+		00000000000000000000002B = {isa = PBXBuildFile; fileRef = 00000000000000000000001B; };
+		00000000000000000000002C = {isa = PBXBuildFile; fileRef = 00000000000000000000001C; };
+		00000000000000000000002D = {isa = PBXBuildFile; fileRef = 00000000000000000000001D; };
+/* End PBXBuildFile section */
+/* Begin PBXContainerItemProxy section */
+		000000000000000000000061 = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 000000000000000000000001;
+			proxyType = 1;
+			remoteGlobalIDString = 000000000000000000000002;
+			remoteInfo = MISO;
+		};
+/* End PBXContainerItemProxy section */
+/* Begin PBXFileReference section */
+		000000000000000000000009 = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MISO.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		00000000000000000000000A = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MISOTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		000000000000000000000011 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MISOApp.swift; sourceTree = "<group>"; };
+		000000000000000000000012 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models/Photo.swift; sourceTree = "<group>"; };
+		000000000000000000000013 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Geometry/ImageGeometry.swift; sourceTree = "<group>"; };
+		000000000000000000000014 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Segmentation/SegmentationProvider.swift; sourceTree = "<group>"; };
+		000000000000000000000015 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewModels/StudioModel.swift; sourceTree = "<group>"; };
+		000000000000000000000016 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views/ImageStage.swift; sourceTree = "<group>"; };
+		000000000000000000000017 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views/StudioView.swift; sourceTree = "<group>"; };
+		000000000000000000000018 = {isa = PBXFileReference; lastKnownFileType = image.png; path = Resources/ReferencePhoto.png; sourceTree = "<group>"; };
+		000000000000000000000019 = {isa = PBXFileReference; lastKnownFileType = image.png; path = Resources/ReferenceMask.png; sourceTree = "<group>"; };
+		00000000000000000000001A = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Resources/Assets.xcassets; sourceTree = "<group>"; };
+		00000000000000000000001B = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageGeometryTests.swift; sourceTree = "<group>"; };
+		00000000000000000000001C = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProviderTests.swift; sourceTree = "<group>"; };
+		00000000000000000000001D = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoDecoderTests.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+/* Begin PBXFrameworksBuildPhase section */
+		000000000000000000000033 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		000000000000000000000036 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXFrameworksBuildPhase section */
+/* Begin PBXGroup section */
+		000000000000000000000004 = {
+			isa = PBXGroup;
+			children = (000000000000000000000005, 000000000000000000000006, 000000000000000000000007);
+			sourceTree = "<group>";
+		};
+		000000000000000000000005 = {
+			isa = PBXGroup;
+			children = (000000000000000000000011, 000000000000000000000012, 000000000000000000000013, 000000000000000000000014, 000000000000000000000015, 000000000000000000000016, 000000000000000000000017, 000000000000000000000018, 000000000000000000000019, 00000000000000000000001A);
+			path = MISO;
+			sourceTree = "<group>";
+		};
+		000000000000000000000006 = {
+			isa = PBXGroup;
+			children = (00000000000000000000001B, 00000000000000000000001C, 00000000000000000000001D);
+			path = MISOTests;
+			sourceTree = "<group>";
+		};
+		000000000000000000000007 = {
+			isa = PBXGroup;
+			children = (000000000000000000000009, 00000000000000000000000A);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+/* Begin PBXNativeTarget section */
+		000000000000000000000002 = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 000000000000000000000041;
+			buildPhases = (000000000000000000000031, 000000000000000000000033, 000000000000000000000032);
+			buildRules = ();
+			dependencies = ();
+			name = MISO;
+			productName = MISO;
+			productReference = 000000000000000000000009;
+			productType = "com.apple.product-type.application";
+		};
+		000000000000000000000003 = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 000000000000000000000042;
+			buildPhases = (000000000000000000000034, 000000000000000000000036, 000000000000000000000035);
+			buildRules = ();
+			dependencies = (000000000000000000000060);
+			name = MISOTests;
+			productName = MISOTests;
+			productReference = 00000000000000000000000A;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+/* Begin PBXProject section */
+		000000000000000000000001 = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					000000000000000000000002 = {CreatedOnToolsVersion = 16.0; };
+					000000000000000000000003 = {CreatedOnToolsVersion = 16.0; TestTargetID = 000000000000000000000002; };
+				};
+			};
+			buildConfigurationList = 000000000000000000000040;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (en, Base);
+			mainGroup = 000000000000000000000004;
+			productRefGroup = 000000000000000000000007;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (000000000000000000000002, 000000000000000000000003);
+		};
+/* End PBXProject section */
+/* Begin PBXResourcesBuildPhase section */
+		000000000000000000000032 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (000000000000000000000028, 000000000000000000000029, 00000000000000000000002A); runOnlyForDeploymentPostprocessing = 0; };
+		000000000000000000000035 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXResourcesBuildPhase section */
+/* Begin PBXSourcesBuildPhase section */
+		000000000000000000000031 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (000000000000000000000021, 000000000000000000000022, 000000000000000000000023, 000000000000000000000024, 000000000000000000000025, 000000000000000000000026, 000000000000000000000027); runOnlyForDeploymentPostprocessing = 0; };
+		000000000000000000000034 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (00000000000000000000002B, 00000000000000000000002C, 00000000000000000000002D); runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXSourcesBuildPhase section */
+/* Begin PBXTargetDependency section */
+		000000000000000000000060 = {isa = PBXTargetDependency; target = 000000000000000000000002; targetProxy = 000000000000000000000061; };
+/* End PBXTargetDependency section */
+/* Begin XCBuildConfiguration section */
+		000000000000000000000050 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		000000000000000000000051 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		000000000000000000000052 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = MISO;
+				INFOPLIST_KEY_NSCameraUsageDescription = "MISO uses your camera to take a photo for on-device segmentation.";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.photography";
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks");
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.miso.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		000000000000000000000053 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = MISO;
+				INFOPLIST_KEY_NSCameraUsageDescription = "MISO uses your camera to take a photo for on-device segmentation.";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.photography";
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks");
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.miso.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		000000000000000000000054 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks", "@loader_path/Frameworks");
+				PRODUCT_BUNDLE_IDENTIFIER = com.miso.app.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/MISO.app/MISO";
+			};
+			name = Debug;
+		};
+		000000000000000000000055 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks", "@loader_path/Frameworks");
+				PRODUCT_BUNDLE_IDENTIFIER = com.miso.app.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/MISO.app/MISO";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+/* Begin XCConfigurationList section */
+		000000000000000000000040 = {isa = XCConfigurationList; buildConfigurations = (000000000000000000000050, 000000000000000000000051); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		000000000000000000000041 = {isa = XCConfigurationList; buildConfigurations = (000000000000000000000052, 000000000000000000000053); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		000000000000000000000042 = {isa = XCConfigurationList; buildConfigurations = (000000000000000000000054, 000000000000000000000055); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+/* End XCConfigurationList section */
+	};
+	rootObject = 000000000000000000000001;
+}
