@@ -1,0 +1,2963 @@
+{
+ "meta": {
+  "version": 2,
+  "seed": 0,
+  "num_images": 100,
+  "max_objects": 3,
+  "annotation_sha256": "e8c7f7908f1d7278341fae127d0da654f102f11bd7b21d8aeefa635b8c810b6f"
+ },
+ "images": [
+  {
+   "image_id": 323496,
+   "file_name": "000000323496.jpg",
+   "objects": [
+    {
+     "ann_id": 505672,
+     "prompt_type": "point",
+     "prompt": [
+      251,
+      26
+     ]
+    },
+    {
+     "ann_id": 517471,
+     "prompt_type": "box",
+     "prompt": [
+      192.45,
+      1.19,
+      227.22,
+      111.46
+     ]
+    },
+    {
+     "ann_id": 659662,
+     "prompt_type": "box",
+     "prompt": [
+      71.62,
+      50.72,
+      94.45,
+      101.61
+     ]
+    }
+   ]
+  },
+  {
+   "image_id": 479155,
+   "file_name": "000000479155.jpg",
+   "objects": [
+    {
+     "ann_id": 261796,
+     "prompt_type": "box",
+     "prompt": [
+      139.46,
+      0.17,
+      185.23000000000002,
+      55.2
+     ]
+    },
+    {
+     "ann_id": 190767,
+     "prompt_type": "point",
+     "prompt": [
+      492,
+      104
+     ]
+    },
+    {
+     "ann_id": 256256,
+     "prompt_type": "point",
+     "prompt": [
+      214,
+      123
+     ]
+    }
+   ]
+  },
+  {
+   "image_id": 68078,
+   "file_name": "000000068078.jpg",
+   "objects": [
+    {
+     "ann_id": 1131095,
+     "prompt_type": "point",
+     "prompt": [
+      223,
+      362
+     ]
+    },
+    {
+     "ann_id": 371902,
+     "prompt_type": "point",
+     "prompt": [
+      287,
+      318
+     ]
+    },
+    {
+     "ann_id": 9024,
+     "prompt_type": "point",
+     "prompt": [
+      69,
+      581
+     ]
+    }
+   ]
+  },
+  {
+   "image_id": 340451,
+   "file_name": "000000340451.jpg",
+   "objects": [
+    {
+     "ann_id": 2164049,
+     "prompt_type": "box",
+     "prompt": [
+      238.09,
+      45.69,
+      394.96000000000004,
+      381.88
+     ]
+    },
+    {
+     "ann_id": 572044,
+     "prompt_type": "point",
+     "prompt": [
+      448,
+      216
+     ]
+    }
+   ]
+  },
+  {
+   "image_id": 378605,
+   "file_name": "000000378605.jpg",
+   "objects": [
+    {
+     "ann_id": 414539,
+     "prompt_type": "point",
+     "prompt": [
+      206,
+      358
+     ]
+    },
+    {
+     "ann_id": 1080864,
+     "prompt_type": "box",
+     "prompt": [
+      53.21,
+      320.72,
+      300.58,
+      507.69000000000005
+     ]
+    },
+    {
+     "ann_id": 390386,
+     "prompt_type": "box",
+     "prompt": [
+      1.43,
+      491.23,
+      422.37,
+      632.98
+     ]
+    }
+   ]
+  },
+  {
+   "image_id": 156071,
+   "file_name": "000000156071.jpg",
+   "objects": [
+    {
+     "ann_id": 2157401,
+     "prompt_type": "point",
+     "prompt": [
+      298,
+      85
+     ]
+    },
+    {
+     "ann_id": 1818289,
+     "prompt_type": "point",
+     "prompt": [
+      382,
+      249
+     ]
+    },
+    {
+     "ann_id": 1740502,
+     "prompt_type": "box",
+     "prompt": [
+      602.84,
+      95.98,
+      640.0,
+      221.99
+     ]
+    }
+   ]
+  },
+  {
+   "image_id": 555050,
+   "file_name": "000000555050.jpg",
+   "objects": [
+    {
+     "ann_id": 101248,
+     "prompt_type": "point",
+     "prompt": [
+      369,
+      209
+     ]
+    },
+    {
+     "ann_id": 101212,
+     "prompt_type": "point",
+     "prompt": [
+      350,
+      211
+     ]
+    },
+    {
+     "ann_id": 184327,
+     "prompt_type": "point",
+     "prompt": [
+      113,
+      204
+     ]
+    }
+   ]
+  },
+  {
+   "image_id": 228144,
+   "file_name": "000000228144.jpg",
+   "objects": [
+    {
+     "ann_id": 387794,
+     "prompt_type": "box",
+     "prompt": [
+      191.56,
+      2.08,
+      564.19,
+      426.0
+     ]
+    },
+    {
+     "ann_id": 388140,
+     "prompt_type": "box",
+     "prompt": [
+      545.66,
+      112.8,
+      639.48,
+      338.73
+     ]
+    },
+    {
+     "ann_id": 1614299,
+     "prompt_type": "box",
+     "prompt": [
+      0.0,
+      293.04,
+      58.1,
+      426.0
+     ]
+    }
+   ]
+  },
+  {
+   "image_id": 410878,
+   "file_name": "000000410878.jpg",
+   "objects": [
+    {
+     "ann_id": 2173772,
+     "prompt_type": "box",
+     "prompt": [
+      546.72,
+      150.65,
+      578.96,
+      163.91
+     ]
+    },
+    {
+     "ann_id": 154883,
+     "prompt_type": "point",
+     "prompt": [
+      197,
+      276
+     ]
+    },
+    {
+     "ann_id": 1391566,
+     "prompt_type": "point",
+     "prompt": [
+      370,
+      121
+     ]
+    }
+   ]
+  },
+  {
+   "image_id": 173091,
+   "file_name": "000000173091.jpg",
+   "objects": [
+    {
+     "ann_id": 371373,
+     "prompt_type": "box",
+     "prompt": [
+      335.57,
+      48.13,
+      556.99,
+      453.84
+     ]
+    },
+    {
+     "ann_id": 1906362,
+     "prompt_type": "point",
+     "prompt": [
+      258,
+      412
+     ]
+    },
+    {
+     "ann_id": 2132161,
+     "prompt_type": "box",
+     "prompt": [
+      9.05,
+      10.0,
+      599.9,
+      603.75
+     ]
+    }
+   ]
+  },
+  {
+   "image_id": 382111,
+   "file_name": "000000382111.jpg",
+   "objects": [
+    {
+     "ann_id": 1797778,
+     "prompt_type": "box",
+     "prompt": [
+      397.21,
+      104.61,
+      474.71,
+      148.46
+     ]
+    },
+    {
+     "ann_id": 59341,
+     "prompt_type": "box",
+     "prompt": [
+      106.52,
+      105.6,
+      259.87,
+      364.55999999999995
+     ]
+    },
+    {
+     "ann_id": 2051323,
+     "prompt_type": "point",
+     "prompt": [
+      61,
+      177
+     ]
+    }
+   ]
+  },
+  {
+   "image_id": 563349,
+   "file_name": "000000563349.jpg",
+   "objects": [
+    {
+     "ann_id": 438675,
+     "prompt_type": "box",
+     "prompt": [
+      185.43,
+      247.73,
+      364.36,
+      414.0
+     ]
+    },
+    {
+     "ann_id": 615428,
+     "prompt_type": "point",
+     "prompt": [
+      374,
+      332
+     ]
+    }
+   ]
+  },
+  {
+   "image_id": 111207,
+   "file_name": "000000111207.jpg",
+   "objects": [
+    {
+     "ann_id": 578330,
+     "prompt_type": "point",
+     "prompt": [
+      288,
+      179
+     ]
+    },
+    {
+     "ann_id": 436909,
+     "prompt_type": "box",
+     "prompt": [
+      156.24,
+      350.92,
+      252.44,
+      565.08
+     ]
+    },
+    {
+     "ann_id": 1244151,
+     "prompt_type": "point",
+     "prompt": [
+      137,
+      95
+     ]
+    }
+   ]
+  },
+  {
+   "image_id": 166277,
+   "file_name": "000000166277.jpg",
+   "objects": [
+    {
+     "ann_id": 1511365,
+     "prompt_type": "point",
+     "prompt": [
+      453,
+      232
+     ]
+    },
+    {
+     "ann_id": 46582,
+     "prompt_type": "point",
+     "prompt": [
+      124,
+      183
+     ]
+    },
+    {
+     "ann_id": 1506565,
+     "prompt_type": "box",
+     "prompt": [
+      165.39,
+      307.34,
+      332.22,
+      548.95
+     ]
+    }
+   ]
+  },
+  {
+   "image_id": 17714,
+   "file_name": "000000017714.jpg",
+   "objects": [
+    {
+     "ann_id": 1545967,
+     "prompt_type": "box",
+     "prompt": [
+      179.46,
+      273.75,
+      225.26,
+      300.96
+     ]
+    },
+    {
+     "ann_id": 1545032,
+     "prompt_type": "box",
+     "prompt": [
+      506.09,
+      323.16,
+      535.43,
+      363.03000000000003
+     ]
+    },
+    {
+     "ann_id": 1072602,
+     "prompt_type": "box",
+     "prompt": [
+      132.67,
+      246.68,
+      334.38,
+      459.18
+     ]
+    }
+   ]
+  },
+  {
+   "image_id": 519208,
+   "file_name": "000000519208.jpg",
+   "objects": [
+    {
+     "ann_id": 583683,
+     "prompt_type": "box",
+     "prompt": [
+      0.0,
+      0.0,
+      640.0,
+      400.53
+     ]
+    },
+    {
+     "ann_id": 444656,
+     "prompt_type": "point",
+     "prompt": [
+      486,
+      288
+     ]
+    }
+   ]
+  },
+  {
+   "image_id": 140583,
+   "file_name": "000000140583.jpg",
+   "objects": [
+    {
+     "ann_id": 65232,
+     "prompt_type": "point",
+     "prompt": [
+      396,
+      310
+     ]
+    },
+    {
+     "ann_id": 1820769,
+     "prompt_type": "box",
+     "prompt": [
+      366.77,
+      287.84,
+      389.26,
+      337.87
+     ]
+    },
+    {
+     "ann_id": 1820797,
+     "prompt_type": "box",
+     "prompt": [
+      457.18,
+      293.99,
+      479.71000000000004,
+      338.1
+     ]
+    }
+   ]
+  },
+  {
+   "image_id": 98392,
+   "file_name": "000000098392.jpg",
+   "objects": [
+    {
+     "ann_id": 360786,
+     "prompt_type": "box",
+     "prompt": [
+      11.24,
+      534.74,
+      54.260000000000005,
+      568.64
+     ]
+    },
+    {
+     "ann_id": 1228105,
+     "prompt_type": "box",
+     "prompt": [
+      326.33,
+      379.08,
+      358.59999999999997,
+      402.86
+     ]
+    },
+    {
+     "ann_id": 360889,
+     "prompt_type": "box",
+     "prompt": [
+      350.84,
+      522.95,
+      479.52,
+      585.09
+     ]
+    }
+   ]
+  },
+  {
+   "image_id": 531135,
+   "file_name": "000000531135.jpg",
+   "objects": [
+    {
+     "ann_id": 1690338,
+     "prompt_type": "point",
+     "prompt": [
+      365,
+      250
+     ]
+    },
+    {
+     "ann_id": 1859094,
+     "prompt_type": "box",
+     "prompt": [
+      299.22,
+      187.54,
+      303.31,
+      191.89
+     ]
+    },
+    {
+     "ann_id": 1256739,
+     "prompt_type": "point",
+     "prompt": [
+      385,
+      247
+     ]
+    }
+   ]
+  },
+  {
+   "image_id": 274219,
+   "file_name": "000000274219.jpg",
+   "objects": [
+    {
+     "ann_id": 430890,
+     "prompt_type": "point",
+     "prompt": [
+      193,
+      448
+     ]
+    },
+    {
+     "ann_id": 297519,
+     "prompt_type": "box",
+     "prompt": [
+      176.18,
+      323.92,
+      259.59000000000003,
+      367.68
+     ]
+    }
+   ]
+  },
+  {
+   "image_id": 60507,
+   "file_name": "000000060507.jpg",
+   "objects": [
+    {
+     "ann_id": 1273651,
+     "prompt_type": "point",
+     "prompt": [
+      279,
+      84
+     ]
+    },
+    {
+     "ann_id": 1322396,
+     "prompt_type": "point",
+     "prompt": [
+      403,
+      69
+     ]
+    },
+    {
+     "ann_id": 2019376,
+     "prompt_type": "point",
+     "prompt": [
+      331,
+      177
+     ]
+    }
+   ]
+  },
+  {
+   "image_id": 524108,
+   "file_name": "000000524108.jpg",
+   "objects": [
+    {
+     "ann_id": 152816,
+     "prompt_type": "point",
+     "prompt": [
+      242,
+      271
+     ]
+    },
+    {
+     "ann_id": 155237,
+     "prompt_type": "point",
+     "prompt": [
+      617,
+      116
+     ]
+    },
+    {
+     "ann_id": 1361219,
+     "prompt_type": "point",
+     "prompt": [
+      51,
+      83
+     ]
+    }
+   ]
+  },
+  {
+   "image_id": 485844,
+   "file_name": "000000485844.jpg",
+   "objects": [
+    {
+     "ann_id": 1049052,
+     "prompt_type": "point",
+     "prompt": [
+      141,
+      48
+     ]
+    },
+    {
+     "ann_id": 1892258,
+     "prompt_type": "point",
+     "prompt": [
+      200,
+      312
+     ]
+    },
+    {
+     "ann_id": 2217655,
+     "prompt_type": "box",
+     "prompt": [
+      147.39,
+      45.12,
+      161.86999999999998,
+      51.69
+     ]
+    }
+   ]
+  },
+  {
+   "image_id": 546823,
+   "file_name": "000000546823.jpg",
+   "objects": [
+    {
+     "ann_id": 1286926,
+     "prompt_type": "point",
+     "prompt": [
+      438,
+      282
+     ]
+    },
+    {
+     "ann_id": 1313349,
+     "prompt_type": "box",
+     "prompt": [
+      167.66,
+      258.52,
+      177.64,
+      277.12
+     ]
+    },
+    {
+     "ann_id": 1429845,
+     "prompt_type": "point",
+     "prompt": [
+      457,
+      287
+     ]
+    }
+   ]
+  },
+  {
+   "image_id": 280891,
+   "file_name": "000000280891.jpg",
+   "objects": [
+    {
+     "ann_id": 1433784,
+     "prompt_type": "box",
+     "prompt": [
+      108.94,
+      73.91,
+      144.74,
+      231.95
+     ]
+    },
+    {
+     "ann_id": 1558499,
+     "prompt_type": "box",
+     "prompt": [
+      137.3,
+      559.21,
+      254.98000000000002,
+      640.0
+     ]
+    },
+    {
+     "ann_id": 1555776,
+     "prompt_type": "box",
+     "prompt": [
+      202.63,
+      420.67,
+      296.95,
+      502.03000000000003
+     ]
+    }
+   ]
+  },
+  {
+   "image_id": 133631,
+   "file_name": "000000133631.jpg",
+   "objects": [
+    {
+     "ann_id": 581715,
+     "prompt_type": "point",
+     "prompt": [
+      269,
+      166
+     ]
+    }
+   ]
+  },
+  {
+   "image_id": 571313,
+   "file_name": "000000571313.jpg",
+   "objects": [
+    {
+     "ann_id": 2228054,
+     "prompt_type": "point",
+     "prompt": [
+      48,
+      314
+     ]
+    },
+    {
+     "ann_id": 1971896,
+     "prompt_type": "point",
+     "prompt": [
+      139,
+      344
+     ]
+    },
+    {
+     "ann_id": 1933585,
+     "prompt_type": "point",
+     "prompt": [
+      111,
+      603
+     ]
+    }
+   ]
+  },
+  {
+   "image_id": 91500,
+   "file_name": "000000091500.jpg",
+   "objects": [
+    {
+     "ann_id": 2230794,
+     "prompt_type": "box",
+     "prompt": [
+      458.74,
+      128.3,
+      476.77,
+      180.48000000000002
+     ]
+    },
+    {
+     "ann_id": 80998,
+     "prompt_type": "box",
+     "prompt": [
+      507.74,
+      126.1,
+      527.83,
+      178.18
+     ]
+    },
+    {
+     "ann_id": 2124274,
+     "prompt_type": "box",
+     "prompt": [
+      571.25,
+      224.89,
+      640.0,
+      300.7
+     ]
+    }
+   ]
+  },
+  {
+   "image_id": 397133,
+   "file_name": "000000397133.jpg",
+   "objects": [
+    {
+     "ann_id": 2139366,
+     "prompt_type": "point",
+     "prompt": [
+      72,
+      269
+     ]
+    },
+    {
+     "ann_id": 82445,
+     "prompt_type": "point",
+     "prompt": [
+      236,
+      278
+     ]
+    },
+    {
+     "ann_id": 2196309,
+     "prompt_type": "box",
+     "prompt": [
+      497.25,
+      203.4,
+      619.26,
+      232.01
+     ]
+    }
+   ]
+  },
+  {
+   "image_id": 412531,
+   "file_name": "000000412531.jpg",
+   "objects": [
+    {
+     "ann_id": 355328,
+     "prompt_type": "point",
+     "prompt": [
+      442,
+      302
+     ]
+    },
+    {
+     "ann_id": 354061,
+     "prompt_type": "box",
+     "prompt": [
+      454.51,
+      255.85,
+      636.3299999999999,
+      355.88
+     ]
+    },
+    {
+     "ann_id": 418439,
+     "prompt_type": "point",
+     "prompt": [
+      99,
+      202
+     ]
+    }
+   ]
+  },
+  {
+   "image_id": 98853,
+   "file_name": "000000098853.jpg",
+   "objects": [
+    {
+     "ann_id": 386709,
+     "prompt_type": "point",
+     "prompt": [
+      187,
+      97
+     ]
+    },
+    {
+     "ann_id": 2010552,
+     "prompt_type": "point",
+     "prompt": [
+      318,
+      43
+     ]
+    },
+    {
+     "ann_id": 2120254,
+     "prompt_type": "box",
+     "prompt": [
+      372.44,
+      178.78,
+      406.55,
+      208.96
+     ]
+    }
+   ]
+  },
+  {
+   "image_id": 212800,
+   "file_name": "000000212800.jpg",
+   "objects": [
+    {
+     "ann_id": 257842,
+     "prompt_type": "box",
+     "prompt": [
+      169.14,
+      178.84,
+      214.98999999999998,
+      252.82
+     ]
+    },
+    {
+     "ann_id": 1427386,
+     "prompt_type": "point",
+     "prompt": [
+      160,
+      141
+     ]
+    },
+    {
+     "ann_id": 263982,
+     "prompt_type": "box",
+     "prompt": [
+      78.22,
+      175.89,
+      106.6,
+      230.71999999999997
+     ]
+    }
+   ]
+  },
+  {
+   "image_id": 229311,
+   "file_name": "000000229311.jpg",
+   "objects": [
+    {
+     "ann_id": 2214914,
+     "prompt_type": "box",
+     "prompt": [
+      232.67,
+      163.16,
+      254.77999999999997,
+      184.04
+     ]
+    },
+    {
+     "ann_id": 1130747,
+     "prompt_type": "point",
+     "prompt": [
+      310,
+      286
+     ]
+    },
+    {
+     "ann_id": 93409,
+     "prompt_type": "box",
+     "prompt": [
+      365.15,
+      198.84,
+      385.09,
+      263.12
+     ]
+    }
+   ]
+  },
+  {
+   "image_id": 55150,
+   "file_name": "000000055150.jpg",
+   "objects": [
+    {
+     "ann_id": 1984241,
+     "prompt_type": "box",
+     "prompt": [
+      300.9,
+      165.08,
+      343.90999999999997,
+      202.03000000000003
+     ]
+    },
+    {
+     "ann_id": 433085,
+     "prompt_type": "box",
+     "prompt": [
+      283.68,
+      108.42,
+      365.42,
+      228.63
+     ]
+    },
+    {
+     "ann_id": 349134,
+     "prompt_type": "box",
+     "prompt": [
+      89.67,
+      131.98,
+      216.37,
+      240.64999999999998
+     ]
+    }
+   ]
+  },
+  {
+   "image_id": 127517,
+   "file_name": "000000127517.jpg",
+   "objects": [
+    {
+     "ann_id": 1481527,
+     "prompt_type": "point",
+     "prompt": [
+      571,
+      230
+     ]
+    },
+    {
+     "ann_id": 1426364,
+     "prompt_type": "box",
+     "prompt": [
+      397.37,
+      0.57,
+      640.0,
+      158.62
+     ]
+    },
+    {
+     "ann_id": 1481360,
+     "prompt_type": "box",
+     "prompt": [
+      478.87,
+      44.05,
+      527.44,
+      354.64
+     ]
+    }
+   ]
+  },
+  {
+   "image_id": 99242,
+   "file_name": "000000099242.jpg",
+   "objects": [
+    {
+     "ann_id": 605960,
+     "prompt_type": "box",
+     "prompt": [
+      315.05,
+      267.32,
+      431.70000000000005,
+      299.28
+     ]
+    },
+    {
+     "ann_id": 483992,
+     "prompt_type": "point",
+     "prompt": [
+      344,
+      136
+     ]
+    }
+   ]
+  },
+  {
+   "image_id": 513688,
+   "file_name": "000000513688.jpg",
+   "objects": [
+    {
+     "ann_id": 381781,
+     "prompt_type": "point",
+     "prompt": [
+      235,
+      180
+     ]
+    },
+    {
+     "ann_id": 1098482,
+     "prompt_type": "box",
+     "prompt": [
+      376.22,
+      84.86,
+      600.0,
+      255.68
+     ]
+    },
+    {
+     "ann_id": 1961842,
+     "prompt_type": "box",
+     "prompt": [
+      226.91,
+      76.05,
+      640.0,
+      471.27000000000004
+     ]
+    }
+   ]
+  },
+  {
+   "image_id": 133969,
+   "file_name": "000000133969.jpg",
+   "objects": [
+    {
+     "ann_id": 1323243,
+     "prompt_type": "point",
+     "prompt": [
+      578,
+      231
+     ]
+    },
+    {
+     "ann_id": 1325706,
+     "prompt_type": "box",
+     "prompt": [
+      0.18,
+      137.61,
+      115.34,
+      373.26
+     ]
+    },
+    {
+     "ann_id": 628922,
+     "prompt_type": "box",
+     "prompt": [
+      355.3,
+      110.19,
+      371.59000000000003,
+      231.25
+     ]
+    }
+   ]
+  },
+  {
+   "image_id": 298904,
+   "file_name": "000000298904.jpg",
+   "objects": [
+    {
+     "ann_id": 1152710,
+     "prompt_type": "box",
+     "prompt": [
+      56.09,
+      14.38,
+      399.82000000000005,
+      621.3
+     ]
+    }
+   ]
+  },
+  {
+   "image_id": 567197,
+   "file_name": "000000567197.jpg",
+   "objects": [
+    {
+     "ann_id": 2018715,
+     "prompt_type": "box",
+     "prompt": [
+      272.1,
+      286.74,
+      285.57000000000005,
+      298.03000000000003
+     ]
+    },
+    {
+     "ann_id": 2040864,
+     "prompt_type": "box",
+     "prompt": [
+      45.85,
+      302.29,
+      72.87,
+      328.40000000000003
+     ]
+    },
+    {
+     "ann_id": 1243723,
+     "prompt_type": "point",
+     "prompt": [
+      213,
+      226
+     ]
+    }
+   ]
+  },
+  {
+   "image_id": 356248,
+   "file_name": "000000356248.jpg",
+   "objects": [
+    {
+     "ann_id": 542388,
+     "prompt_type": "point",
+     "prompt": [
+      245,
+      123
+     ]
+    },
+    {
+     "ann_id": 1504456,
+     "prompt_type": "point",
+     "prompt": [
+      175,
+      261
+     ]
+    },
+    {
+     "ann_id": 1718496,
+     "prompt_type": "point",
+     "prompt": [
+      244,
+      226
+     ]
+    }
+   ]
+  },
+  {
+   "image_id": 107851,
+   "file_name": "000000107851.jpg",
+   "objects": [
+    {
+     "ann_id": 515734,
+     "prompt_type": "point",
+     "prompt": [
+      228,
+      240
+     ]
+    },
+    {
+     "ann_id": 552436,
+     "prompt_type": "box",
+     "prompt": [
+      398.25,
+      251.49,
+      413.28,
+      284.92
+     ]
+    },
+    {
+     "ann_id": 530285,
+     "prompt_type": "box",
+     "prompt": [
+      317.18,
+      240.18,
+      362.1,
+      323.26
+     ]
+    }
+   ]
+  },
+  {
+   "image_id": 534639,
+   "file_name": "000000534639.jpg",
+   "objects": [
+    {
+     "ann_id": 1386783,
+     "prompt_type": "box",
+     "prompt": [
+      547.45,
+      89.53,
+      569.11,
+      126.45
+     ]
+    },
+    {
+     "ann_id": 174946,
+     "prompt_type": "point",
+     "prompt": [
+      586,
+      213
+     ]
+    },
+    {
+     "ann_id": 1386125,
+     "prompt_type": "box",
+     "prompt": [
+      617.55,
+      176.17,
+      624.0899999999999,
+      194.98
+     ]
+    }
+   ]
+  },
+  {
+   "image_id": 411530,
+   "file_name": "000000411530.jpg",
+   "objects": [
+    {
+     "ann_id": 2073097,
+     "prompt_type": "box",
+     "prompt": [
+      584.69,
+      299.18,
+      599.8100000000001,
+      309.77
+     ]
+    },
+    {
+     "ann_id": 1208393,
+     "prompt_type": "box",
+     "prompt": [
+      0.15,
+      278.36,
+      25.86,
+      424.3
+     ]
+    },
+    {
+     "ann_id": 497311,
+     "prompt_type": "point",
+     "prompt": [
+      543,
+      320
+     ]
+    }
+   ]
+  },
+  {
+   "image_id": 545730,
+   "file_name": "000000545730.jpg",
+   "objects": [
+    {
+     "ann_id": 1413114,
+     "prompt_type": "box",
+     "prompt": [
+      84.56,
+      345.56,
+      142.86,
+      392.95
+     ]
+    },
+    {
+     "ann_id": 1412367,
+     "prompt_type": "point",
+     "prompt": [
+      586,
+      304
+     ]
+    },
+    {
+     "ann_id": 1413395,
+     "prompt_type": "point",
+     "prompt": [
+      70,
+      357
+     ]
+    }
+   ]
+  },
+  {
+   "image_id": 154431,
+   "file_name": "000000154431.jpg",
+   "objects": [
+    {
+     "ann_id": 1631668,
+     "prompt_type": "point",
+     "prompt": [
+      151,
+      332
+     ]
+    },
+    {
+     "ann_id": 1144981,
+     "prompt_type": "box",
+     "prompt": [
+      195.43,
+      360.65,
+      239.08,
+      385.87
+     ]
+    },
+    {
+     "ann_id": 1669361,
+     "prompt_type": "point",
+     "prompt": [
+      20,
+      203
+     ]
+    }
+   ]
+  },
+  {
+   "image_id": 82085,
+   "file_name": "000000082085.jpg",
+   "objects": [
+    {
+     "ann_id": 2018018,
+     "prompt_type": "point",
+     "prompt": [
+      245,
+      217
+     ]
+    },
+    {
+     "ann_id": 266167,
+     "prompt_type": "point",
+     "prompt": [
+      258,
+      202
+     ]
+    },
+    {
+     "ann_id": 171971,
+     "prompt_type": "point",
+     "prompt": [
+      484,
+      188
+     ]
+    }
+   ]
+  },
+  {
+   "image_id": 76468,
+   "file_name": "000000076468.jpg",
+   "objects": [
+    {
+     "ann_id": 2123317,
+     "prompt_type": "box",
+     "prompt": [
+      543.58,
+      425.14,
+      639.58,
+      472.52
+     ]
+    },
+    {
+     "ann_id": 657106,
+     "prompt_type": "point",
+     "prompt": [
+      261,
+      279
+     ]
+    },
+    {
+     "ann_id": 1593264,
+     "prompt_type": "point",
+     "prompt": [
+      473,
+      452
+     ]
+    }
+   ]
+  },
+  {
+   "image_id": 251065,
+   "file_name": "000000251065.jpg",
+   "objects": [
+    {
+     "ann_id": 1093584,
+     "prompt_type": "box",
+     "prompt": [
+      133.45,
+      125.7,
+      355.87,
+      533.24
+     ]
+    }
+   ]
+  },
+  {
+   "image_id": 254016,
+   "file_name": "000000254016.jpg",
+   "objects": [
+    {
+     "ann_id": 1083274,
+     "prompt_type": "point",
+     "prompt": [
+      258,
+      349
+     ]
+    },
+    {
+     "ann_id": 1708416,
+     "prompt_type": "box",
+     "prompt": [
+      237.3,
+      1.44,
+      418.52,
+      132.31
+     ]
+    },
+    {
+     "ann_id": 1082095,
+     "prompt_type": "box",
+     "prompt": [
+      346.8,
+      137.9,
+      381.86,
+      171.08
+     ]
+    }
+   ]
+  },
+  {
+   "image_id": 411665,
+   "file_name": "000000411665.jpg",
+   "objects": [
+    {
+     "ann_id": 52181,
+     "prompt_type": "box",
+     "prompt": [
+      42.03,
+      89.89,
+      322.88,
+      374.55
+     ]
+    },
+    {
+     "ann_id": 49170,
+     "prompt_type": "point",
+     "prompt": [
+      528,
+      111
+     ]
+    }
+   ]
+  },
+  {
+   "image_id": 376310,
+   "file_name": "000000376310.jpg",
+   "objects": [
+    {
+     "ann_id": 1136682,
+     "prompt_type": "point",
+     "prompt": [
+      396,
+      386
+     ]
+    },
+    {
+     "ann_id": 1136803,
+     "prompt_type": "box",
+     "prompt": [
+      457.71,
+      377.71,
+      553.64,
+      418.75
+     ]
+    },
+    {
+     "ann_id": 2133633,
+     "prompt_type": "point",
+     "prompt": [
+      611,
+      299
+     ]
+    }
+   ]
+  },
+  {
+   "image_id": 380203,
+   "file_name": "000000380203.jpg",
+   "objects": [
+    {
+     "ann_id": 54194,
+     "prompt_type": "box",
+     "prompt": [
+      42.32,
+      109.61,
+      388.38,
+      572.11
+     ]
+    }
+   ]
+  },
+  {
+   "image_id": 421455,
+   "file_name": "000000421455.jpg",
+   "objects": [
+    {
+     "ann_id": 328459,
+     "prompt_type": "point",
+     "prompt": [
+      96,
+      232
+     ]
+    },
+    {
+     "ann_id": 1338190,
+     "prompt_type": "box",
+     "prompt": [
+      2.52,
+      2.24,
+      456.56,
+      365.47
+     ]
+    },
+    {
+     "ann_id": 451246,
+     "prompt_type": "box",
+     "prompt": [
+      45.61,
+      84.88,
+      217.06,
+      369.51
+     ]
+    }
+   ]
+  },
+  {
+   "image_id": 106757,
+   "file_name": "000000106757.jpg",
+   "objects": [
+    {
+     "ann_id": 517707,
+     "prompt_type": "point",
+     "prompt": [
+      327,
+      539
+     ]
+    },
+    {
+     "ann_id": 2175049,
+     "prompt_type": "box",
+     "prompt": [
+      0.0,
+      35.82,
+      301.54,
+      640.0
+     ]
+    },
+    {
+     "ann_id": 2150578,
+     "prompt_type": "point",
+     "prompt": [
+      278,
+      196
+     ]
+    }
+   ]
+  },
+  {
+   "image_id": 66135,
+   "file_name": "000000066135.jpg",
+   "objects": [
+    {
+     "ann_id": 169914,
+     "prompt_type": "box",
+     "prompt": [
+      7.69,
+      36.65,
+      500.0,
+      351.82
+     ]
+    }
+   ]
+  },
+  {
+   "image_id": 397303,
+   "file_name": "000000397303.jpg",
+   "objects": [
+    {
+     "ann_id": 521501,
+     "prompt_type": "point",
+     "prompt": [
+      543,
+      203
+     ]
+    },
+    {
+     "ann_id": 2212593,
+     "prompt_type": "point",
+     "prompt": [
+      138,
+      420
+     ]
+    },
+    {
+     "ann_id": 1932433,
+     "prompt_type": "point",
+     "prompt": [
+      181,
+      183
+     ]
+    }
+   ]
+  },
+  {
+   "image_id": 206027,
+   "file_name": "000000206027.jpg",
+   "objects": [
+    {
+     "ann_id": 91380,
+     "prompt_type": "point",
+     "prompt": [
+      415,
+      166
+     ]
+    },
+    {
+     "ann_id": 91574,
+     "prompt_type": "point",
+     "prompt": [
+      49,
+      169
+     ]
+    },
+    {
+     "ann_id": 1071041,
+     "prompt_type": "box",
+     "prompt": [
+      67.76,
+      259.76,
+      551.15,
+      451.76
+     ]
+    }
+   ]
+  },
+  {
+   "image_id": 200421,
+   "file_name": "000000200421.jpg",
+   "objects": [
+    {
+     "ann_id": 479110,
+     "prompt_type": "box",
+     "prompt": [
+      126.2,
+      122.64,
+      502.65,
+      473.2
+     ]
+    },
+    {
+     "ann_id": 655984,
+     "prompt_type": "box",
+     "prompt": [
+      381.84,
+      2.16,
+      640.0,
+      474.61
+     ]
+    },
+    {
+     "ann_id": 1612781,
+     "prompt_type": "point",
+     "prompt": [
+      103,
+      277
+     ]
+    }
+   ]
+  },
+  {
+   "image_id": 427649,
+   "file_name": "000000427649.jpg",
+   "objects": [
+    {
+     "ann_id": 177580,
+     "prompt_type": "point",
+     "prompt": [
+      241,
+      350
+     ]
+    }
+   ]
+  },
+  {
+   "image_id": 343937,
+   "file_name": "000000343937.jpg",
+   "objects": [
+    {
+     "ann_id": 425370,
+     "prompt_type": "point",
+     "prompt": [
+      317,
+      101
+     ]
+    },
+    {
+     "ann_id": 1456044,
+     "prompt_type": "box",
+     "prompt": [
+      331.32,
+      382.51,
+      407.86,
+      422.8
+     ]
+    }
+   ]
+  },
+  {
+   "image_id": 73153,
+   "file_name": "000000073153.jpg",
+   "objects": [
+    {
+     "ann_id": 484844,
+     "prompt_type": "point",
+     "prompt": [
+      282,
+      342
+     ]
+    },
+    {
+     "ann_id": 328091,
+     "prompt_type": "box",
+     "prompt": [
+      341.92,
+      109.77,
+      355.56,
+      126.34
+     ]
+    }
+   ]
+  },
+  {
+   "image_id": 321214,
+   "file_name": "000000321214.jpg",
+   "objects": [
+    {
+     "ann_id": 423941,
+     "prompt_type": "box",
+     "prompt": [
+      2.15,
+      5.51,
+      607.0,
+      465.06
+     ]
+    },
+    {
+     "ann_id": 2121063,
+     "prompt_type": "box",
+     "prompt": [
+      487.21,
+      20.65,
+      640.0,
+      211.52
+     ]
+    },
+    {
+     "ann_id": 1084917,
+     "prompt_type": "box",
+     "prompt": [
+      277.21,
+      318.2,
+      539.3299999999999,
+      474.61
+     ]
+    }
+   ]
+  },
+  {
+   "image_id": 15338,
+   "file_name": "000000015338.jpg",
+   "objects": [
+    {
+     "ann_id": 165112,
+     "prompt_type": "point",
+     "prompt": [
+      491,
+      220
+     ]
+    },
+    {
+     "ann_id": 168151,
+     "prompt_type": "box",
+     "prompt": [
+      264.58,
+      201.17,
+      348.77,
+      260.4
+     ]
+    },
+    {
+     "ann_id": 133117,
+     "prompt_type": "box",
+     "prompt": [
+      140.15,
+      208.61,
+      190.32,
+      222.21
+     ]
+    }
+   ]
+  },
+  {
+   "image_id": 577584,
+   "file_name": "000000577584.jpg",
+   "objects": [
+    {
+     "ann_id": 1539634,
+     "prompt_type": "box",
+     "prompt": [
+      63.79,
+      277.15,
+      221.29999999999998,
+      357.80999999999995
+     ]
+    },
+    {
+     "ann_id": 1118985,
+     "prompt_type": "box",
+     "prompt": [
+      139.51,
+      156.76,
+      350.91999999999996,
+      342.28999999999996
+     ]
+    }
+   ]
+  },
+  {
+   "image_id": 468245,
+   "file_name": "000000468245.jpg",
+   "objects": [
+    {
+     "ann_id": 316948,
+     "prompt_type": "box",
+     "prompt": [
+      66.21,
+      222.62,
+      539.27,
+      422.20000000000005
+     ]
+    }
+   ]
+  },
+  {
+   "image_id": 382743,
+   "file_name": "000000382743.jpg",
+   "objects": [
+    {
+     "ann_id": 1423581,
+     "prompt_type": "box",
+     "prompt": [
+      395.87,
+      306.34,
+      639.64,
+      474.61
+     ]
+    },
+    {
+     "ann_id": 624820,
+     "prompt_type": "point",
+     "prompt": [
+      593,
+      383
+     ]
+    },
+    {
+     "ann_id": 623529,
+     "prompt_type": "point",
+     "prompt": [
+      161,
+      245
+     ]
+    }
+   ]
+  },
+  {
+   "image_id": 378244,
+   "file_name": "000000378244.jpg",
+   "objects": [
+    {
+     "ann_id": 2200022,
+     "prompt_type": "point",
+     "prompt": [
+      249,
+      414
+     ]
+    },
+    {
+     "ann_id": 618088,
+     "prompt_type": "box",
+     "prompt": [
+      215.47,
+      409.1,
+      260.7,
+      420.54
+     ]
+    },
+    {
+     "ann_id": 451428,
+     "prompt_type": "point",
+     "prompt": [
+      183,
+      318
+     ]
+    }
+   ]
+  },
+  {
+   "image_id": 288062,
+   "file_name": "000000288062.jpg",
+   "objects": [
+    {
+     "ann_id": 1095087,
+     "prompt_type": "box",
+     "prompt": [
+      121.53,
+      337.37,
+      359.64,
+      588.77
+     ]
+    }
+   ]
+  },
+  {
+   "image_id": 154425,
+   "file_name": "000000154425.jpg",
+   "objects": [
+    {
+     "ann_id": 424068,
+     "prompt_type": "point",
+     "prompt": [
+      207,
+      90
+     ]
+    },
+    {
+     "ann_id": 621177,
+     "prompt_type": "box",
+     "prompt": [
+      362.05,
+      150.86,
+      606.34,
+      358.31
+     ]
+    }
+   ]
+  },
+  {
+   "image_id": 403353,
+   "file_name": "000000403353.jpg",
+   "objects": [
+    {
+     "ann_id": 316689,
+     "prompt_type": "box",
+     "prompt": [
+      2.16,
+      144.54,
+      457.35,
+      473.53
+     ]
+    },
+    {
+     "ann_id": 1141632,
+     "prompt_type": "point",
+     "prompt": [
+      224,
+      362
+     ]
+    }
+   ]
+  },
+  {
+   "image_id": 88250,
+   "file_name": "000000088250.jpg",
+   "objects": [
+    {
+     "ann_id": 580782,
+     "prompt_type": "box",
+     "prompt": [
+      0.0,
+      108.89,
+      470.89,
+      419.31
+     ]
+    },
+    {
+     "ann_id": 2175183,
+     "prompt_type": "point",
+     "prompt": [
+      538,
+      246
+     ]
+    }
+   ]
+  },
+  {
+   "image_id": 318138,
+   "file_name": "000000318138.jpg",
+   "objects": [
+    {
+     "ann_id": 1972554,
+     "prompt_type": "box",
+     "prompt": [
+      246.59,
+      342.76,
+      305.7,
+      396.98
+     ]
+    },
+    {
+     "ann_id": 2160256,
+     "prompt_type": "point",
+     "prompt": [
+      171,
+      218
+     ]
+    },
+    {
+     "ann_id": 1972494,
+     "prompt_type": "box",
+     "prompt": [
+      105.48,
+      467.65,
+      207.45,
+      572.6899999999999
+     ]
+    }
+   ]
+  },
+  {
+   "image_id": 273715,
+   "file_name": "000000273715.jpg",
+   "objects": [
+    {
+     "ann_id": 2151999,
+     "prompt_type": "point",
+     "prompt": [
+      181,
+      203
+     ]
+    },
+    {
+     "ann_id": 1451961,
+     "prompt_type": "box",
+     "prompt": [
+      260.1,
+      275.44,
+      288.99,
+      284.46999999999997
+     ]
+    },
+    {
+     "ann_id": 523581,
+     "prompt_type": "box",
+     "prompt": [
+      257.07,
+      159.56,
+      315.03,
+      277.17
+     ]
+    }
+   ]
+  },
+  {
+   "image_id": 309655,
+   "file_name": "000000309655.jpg",
+   "objects": [
+    {
+     "ann_id": 1260087,
+     "prompt_type": "box",
+     "prompt": [
+      389.92,
+      224.59,
+      432.65000000000003,
+      292.67
+     ]
+    },
+    {
+     "ann_id": 1277412,
+     "prompt_type": "point",
+     "prompt": [
+      142,
+      245
+     ]
+    },
+    {
+     "ann_id": 2163475,
+     "prompt_type": "box",
+     "prompt": [
+      3.66,
+      213.32,
+      33.129999999999995,
+      298.84
+     ]
+    }
+   ]
+  },
+  {
+   "image_id": 484760,
+   "file_name": "000000484760.jpg",
+   "objects": [
+    {
+     "ann_id": 334547,
+     "prompt_type": "box",
+     "prompt": [
+      491.45,
+      269.59,
+      525.5,
+      302.63
+     ]
+    }
+   ]
+  },
+  {
+   "image_id": 217872,
+   "file_name": "000000217872.jpg",
+   "objects": [
+    {
+     "ann_id": 620007,
+     "prompt_type": "point",
+     "prompt": [
+      159,
+      217
+     ]
+    },
+    {
+     "ann_id": 470880,
+     "prompt_type": "box",
+     "prompt": [
+      150.12,
+      167.73,
+      298.1,
+      242.67
+     ]
+    }
+   ]
+  },
+  {
+   "image_id": 338428,
+   "file_name": "000000338428.jpg",
+   "objects": [
+    {
+     "ann_id": 1799407,
+     "prompt_type": "point",
+     "prompt": [
+      559,
+      95
+     ]
+    },
+    {
+     "ann_id": 163975,
+     "prompt_type": "point",
+     "prompt": [
+      38,
+      38
+     ]
+    },
+    {
+     "ann_id": 1797069,
+     "prompt_type": "point",
+     "prompt": [
+      612,
+      116
+     ]
+    }
+   ]
+  },
+  {
+   "image_id": 68093,
+   "file_name": "000000068093.jpg",
+   "objects": [
+    {
+     "ann_id": 218394,
+     "prompt_type": "point",
+     "prompt": [
+      407,
+      155
+     ]
+    },
+    {
+     "ann_id": 153858,
+     "prompt_type": "box",
+     "prompt": [
+      0.0,
+      115.68,
+      603.92,
+      478.93
+     ]
+    },
+    {
+     "ann_id": 153661,
+     "prompt_type": "box",
+     "prompt": [
+      231.91,
+      77.66,
+      358.11,
+      282.61
+     ]
+    }
+   ]
+  },
+  {
+   "image_id": 383842,
+   "file_name": "000000383842.jpg",
+   "objects": [
+    {
+     "ann_id": 1234851,
+     "prompt_type": "box",
+     "prompt": [
+      364.34,
+      90.85,
+      387.12,
+      108.61
+     ]
+    },
+    {
+     "ann_id": 570775,
+     "prompt_type": "box",
+     "prompt": [
+      537.38,
+      123.86,
+      619.3,
+      276.98
+     ]
+    },
+    {
+     "ann_id": 1750914,
+     "prompt_type": "point",
+     "prompt": [
+      241,
+      90
+     ]
+    }
+   ]
+  },
+  {
+   "image_id": 231879,
+   "file_name": "000000231879.jpg",
+   "objects": [
+    {
+     "ann_id": 512360,
+     "prompt_type": "point",
+     "prompt": [
+      188,
+      66
+     ]
+    },
+    {
+     "ann_id": 1618995,
+     "prompt_type": "box",
+     "prompt": [
+      527.7,
+      183.74,
+      640.0,
+      356.44
+     ]
+    },
+    {
+     "ann_id": 428113,
+     "prompt_type": "box",
+     "prompt": [
+      291.62,
+      2.0,
+      487.95000000000005,
+      426.0
+     ]
+    }
+   ]
+  },
+  {
+   "image_id": 542856,
+   "file_name": "000000542856.jpg",
+   "objects": [
+    {
+     "ann_id": 1210054,
+     "prompt_type": "point",
+     "prompt": [
+      262,
+      279
+     ]
+    },
+    {
+     "ann_id": 2015226,
+     "prompt_type": "point",
+     "prompt": [
+      490,
+      267
+     ]
+    },
+    {
+     "ann_id": 1211583,
+     "prompt_type": "point",
+     "prompt": [
+      160,
+      284
+     ]
+    }
+   ]
+  },
+  {
+   "image_id": 177213,
+   "file_name": "000000177213.jpg",
+   "objects": [
+    {
+     "ann_id": 697527,
+     "prompt_type": "point",
+     "prompt": [
+      454,
+      141
+     ]
+    },
+    {
+     "ann_id": 687798,
+     "prompt_type": "point",
+     "prompt": [
+      492,
+      149
+     ]
+    },
+    {
+     "ann_id": 467345,
+     "prompt_type": "point",
+     "prompt": [
+      550,
+      69
+     ]
+    }
+   ]
+  },
+  {
+   "image_id": 157098,
+   "file_name": "000000157098.jpg",
+   "objects": [
+    {
+     "ann_id": 599126,
+     "prompt_type": "point",
+     "prompt": [
+      473,
+      151
+     ]
+    },
+    {
+     "ann_id": 598071,
+     "prompt_type": "box",
+     "prompt": [
+      96.53,
+      19.33,
+      222.25,
+      333.0
+     ]
+    },
+    {
+     "ann_id": 596215,
+     "prompt_type": "point",
+     "prompt": [
+      277,
+      177
+     ]
+    }
+   ]
+  },
+  {
+   "image_id": 177935,
+   "file_name": "000000177935.jpg",
+   "objects": [
+    {
+     "ann_id": 2105040,
+     "prompt_type": "box",
+     "prompt": [
+      70.29,
+      232.56,
+      93.44,
+      251.25
+     ]
+    },
+    {
+     "ann_id": 1524666,
+     "prompt_type": "point",
+     "prompt": [
+      85,
+      187
+     ]
+    },
+    {
+     "ann_id": 696170,
+     "prompt_type": "point",
+     "prompt": [
+      86,
+      177
+     ]
+    }
+   ]
+  },
+  {
+   "image_id": 163118,
+   "file_name": "000000163118.jpg",
+   "objects": [
+    {
+     "ann_id": 446446,
+     "prompt_type": "point",
+     "prompt": [
+      344,
+      279
+     ]
+    },
+    {
+     "ann_id": 488697,
+     "prompt_type": "point",
+     "prompt": [
+      231,
+      183
+     ]
+    },
+    {
+     "ann_id": 604933,
+     "prompt_type": "point",
+     "prompt": [
+      300,
+      71
+     ]
+    }
+   ]
+  },
+  {
+   "image_id": 179487,
+   "file_name": "000000179487.jpg",
+   "objects": [
+    {
+     "ann_id": 1757074,
+     "prompt_type": "point",
+     "prompt": [
+      483,
+      224
+     ]
+    },
+    {
+     "ann_id": 306300,
+     "prompt_type": "box",
+     "prompt": [
+      396.38,
+      250.39,
+      408.62,
+      264.19
+     ]
+    },
+    {
+     "ann_id": 2030355,
+     "prompt_type": "box",
+     "prompt": [
+      264.61,
+      131.79,
+      280.58000000000004,
+      207.44
+     ]
+    }
+   ]
+  },
+  {
+   "image_id": 131131,
+   "file_name": "000000131131.jpg",
+   "objects": [
+    {
+     "ann_id": 51857,
+     "prompt_type": "point",
+     "prompt": [
+      207,
+      338
+     ]
+    },
+    {
+     "ann_id": 30619,
+     "prompt_type": "box",
+     "prompt": [
+      53.81,
+      88.2,
+      560.72,
+      418.59999999999997
+     ]
+    }
+   ]
+  },
+  {
+   "image_id": 326082,
+   "file_name": "000000326082.jpg",
+   "objects": [
+    {
+     "ann_id": 1043743,
+     "prompt_type": "point",
+     "prompt": [
+      545,
+      248
+     ]
+    },
+    {
+     "ann_id": 1109035,
+     "prompt_type": "point",
+     "prompt": [
+      214,
+      288
+     ]
+    },
+    {
+     "ann_id": 1935731,
+     "prompt_type": "point",
+     "prompt": [
+      482,
+      235
+     ]
+    }
+   ]
+  },
+  {
+   "image_id": 39477,
+   "file_name": "000000039477.jpg",
+   "objects": [
+    {
+     "ann_id": 292753,
+     "prompt_type": "box",
+     "prompt": [
+      275.64,
+      270.08,
+      298.95,
+      309.39
+     ]
+    },
+    {
+     "ann_id": 1953667,
+     "prompt_type": "box",
+     "prompt": [
+      259.18,
+      290.88,
+      275.27,
+      309.06
+     ]
+    },
+    {
+     "ann_id": 292114,
+     "prompt_type": "box",
+     "prompt": [
+      310.2,
+      272.4,
+      330.34999999999997,
+      304.42999999999995
+     ]
+    }
+   ]
+  },
+  {
+   "image_id": 182417,
+   "file_name": "000000182417.jpg",
+   "objects": [
+    {
+     "ann_id": 1536012,
+     "prompt_type": "box",
+     "prompt": [
+      539.31,
+      403.56,
+      639.65,
+      480.0
+     ]
+    },
+    {
+     "ann_id": 1883482,
+     "prompt_type": "point",
+     "prompt": [
+      582,
+      72
+     ]
+    },
+    {
+     "ann_id": 1894780,
+     "prompt_type": "point",
+     "prompt": [
+      12,
+      269
+     ]
+    }
+   ]
+  },
+  {
+   "image_id": 171050,
+   "file_name": "000000171050.jpg",
+   "objects": [
+    {
+     "ann_id": 417721,
+     "prompt_type": "box",
+     "prompt": [
+      174.02,
+      251.45,
+      470.28999999999996,
+      632.5699999999999
+     ]
+    }
+   ]
+  },
+  {
+   "image_id": 514914,
+   "file_name": "000000514914.jpg",
+   "objects": [
+    {
+     "ann_id": 2140463,
+     "prompt_type": "point",
+     "prompt": [
+      120,
+      318
+     ]
+    },
+    {
+     "ann_id": 1093451,
+     "prompt_type": "point",
+     "prompt": [
+      593,
+      190
+     ]
+    },
+    {
+     "ann_id": 1133722,
+     "prompt_type": "box",
+     "prompt": [
+      202.45,
+      134.58,
+      321.59,
+      182.17000000000002
+     ]
+    }
+   ]
+  },
+  {
+   "image_id": 206135,
+   "file_name": "000000206135.jpg",
+   "objects": [
+    {
+     "ann_id": 70836,
+     "prompt_type": "box",
+     "prompt": [
+      38.71,
+      304.3,
+      120.43,
+      455.91
+     ]
+    },
+    {
+     "ann_id": 73242,
+     "prompt_type": "point",
+     "prompt": [
+      145,
+      352
+     ]
+    },
+    {
+     "ann_id": 1665583,
+     "prompt_type": "point",
+     "prompt": [
+      151,
+      121
+     ]
+    }
+   ]
+  },
+  {
+   "image_id": 232244,
+   "file_name": "000000232244.jpg",
+   "objects": [
+    {
+     "ann_id": 580564,
+     "prompt_type": "box",
+     "prompt": [
+      3.22,
+      33.31,
+      483.71000000000004,
+      375.0
+     ]
+    }
+   ]
+  },
+  {
+   "image_id": 391648,
+   "file_name": "000000391648.jpg",
+   "objects": [
+    {
+     "ann_id": 336217,
+     "prompt_type": "point",
+     "prompt": [
+      324,
+      341
+     ]
+    }
+   ]
+  },
+  {
+   "image_id": 130613,
+   "file_name": "000000130613.jpg",
+   "objects": [
+    {
+     "ann_id": 2131300,
+     "prompt_type": "box",
+     "prompt": [
+      235.42,
+      0.97,
+      640.0,
+      50.85
+     ]
+    },
+    {
+     "ann_id": 1063057,
+     "prompt_type": "point",
+     "prompt": [
+      623,
+      264
+     ]
+    },
+    {
+     "ann_id": 1062384,
+     "prompt_type": "point",
+     "prompt": [
+      460,
+      225
+     ]
+    }
+   ]
+  },
+  {
+   "image_id": 455157,
+   "file_name": "000000455157.jpg",
+   "objects": [
+    {
+     "ann_id": 465979,
+     "prompt_type": "point",
+     "prompt": [
+      217,
+      280
+     ]
+    },
+    {
+     "ann_id": 1626857,
+     "prompt_type": "box",
+     "prompt": [
+      274.72,
+      272.47,
+      341.06000000000006,
+      299.12
+     ]
+    },
+    {
+     "ann_id": 578324,
+     "prompt_type": "point",
+     "prompt": [
+      590,
+      340
+     ]
+    }
+   ]
+  },
+  {
+   "image_id": 417249,
+   "file_name": "000000417249.jpg",
+   "objects": [
+    {
+     "ann_id": 1187484,
+     "prompt_type": "point",
+     "prompt": [
+      169,
+      351
+     ]
+    },
+    {
+     "ann_id": 2006922,
+     "prompt_type": "box",
+     "prompt": [
+      343.72,
+      475.58,
+      360.32000000000005,
+      489.15
+     ]
+    },
+    {
+     "ann_id": 526050,
+     "prompt_type": "box",
+     "prompt": [
+      167.05,
+      239.42,
+      201.76000000000002,
+      293.15
+     ]
+    }
+   ]
+  },
+  {
+   "image_id": 356612,
+   "file_name": "000000356612.jpg",
+   "objects": [
+    {
+     "ann_id": 164679,
+     "prompt_type": "box",
+     "prompt": [
+      0.0,
+      130.0,
+      251.55,
+      223.76999999999998
+     ]
+    },
+    {
+     "ann_id": 1820905,
+     "prompt_type": "point",
+     "prompt": [
+      444,
+      242
+     ]
+    },
+    {
+     "ann_id": 210852,
+     "prompt_type": "box",
+     "prompt": [
+      554.47,
+      168.36,
+      614.4200000000001,
+      279.35
+     ]
+    }
+   ]
+  }
+ ]
+}
