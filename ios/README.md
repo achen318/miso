@@ -127,6 +127,15 @@ footprint. Model loading time is logged separately and excluded from mask timing
 Measure latency with a **Release** build: Debug builds don't optimize the per-pixel
 mask code.
 
+## On-device benchmark
+
+The top-left menu's **Run benchmark** runs the team's COCO benchmark (100 images, 262
+prompts) with live Core ML and shows accuracy, agreement with the GPU FP32 run, latency,
+size and memory. **Save / Export** shares the results in the GPU run format. Run
+`python3 model-ios/benchmark/prepare_testset.py` before building so the test images are
+bundled, and use a Release build. `python3 ios/scripts/use_model.py fp16|fp32` switches the
+bundled models. Full steps: `model-ios/benchmark/README.md`.
+
 ## Acceptance evidence
 
 | Check | Implementation | Verification in this environment |

@@ -7,3 +7,6 @@ numpy>=1.26,<2.3   # numpy >= 2.3 breaks coremltools' torch int-cast conversion
 pillow
 omegaconf
 segment-anything
+# Benchmark tooling (model-ios/benchmark/): pycocotools only for rebuilding testset.json.
+pycocotools
+pytest

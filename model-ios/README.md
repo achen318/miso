@@ -20,6 +20,7 @@ curl -L -o model-ios/checkpoints/efficientvit_sam_l0.pt \
 |---|---|---|
 | `convert_coreml.py` | Linux or macOS | Writes `exports/<model>-<precision>/` containing `ImageEncoder.mlpackage`, `MaskDecoder.mlpackage`, `model_config.json`, and `io_spec.txt`. Options: `--precision fp16` and `--model efficientvit-sam-l1`. |
 | `make_fixture.py` | Linux or macOS | Runs the app's pre- and post-processing in PyTorch and compares masks with `EfficientViTSamPredictor`. Writes test fixtures to `fixtures/<image>/`. |
+| `benchmark/` | Mac + iPhone | On-device version of the team's GPU benchmark (100 COCO images, 262 prompts). See `benchmark/README.md`. |
 | `validate_coreml.py` | **macOS only** | Runs the `.mlpackage` files and reports embedding error, mask IoU against PyTorch, and median encoder and decoder latency. Option: `--compute-units all\|cpu\|gpu\|ane`. |
 
 ## Results so far (Linux, 2 Dec 2026)
@@ -53,8 +54,10 @@ These values are also in `model_config.json`.
 
 ## Next steps
 
-- Run `convert_coreml.py` on a Mac, then `validate_coreml.py`. Then add the two packages to
-  the Xcode target. `ios/README.md` under "Live Core ML" has the steps. The Swift provider
+- Run `convert_coreml.py` on a Mac, then `validate_coreml.py`. The Xcode project
+  already references both packages in `exports/efficientvit-sam-l0-fp32/` and
+  compiles them into the app automatically. No manual model setup in Xcode is
+  needed. `ios/README.md` under "Live Core ML" has the steps. The Swift provider
   implements the contract above.
 - For compression experiments, try FP16, then `coremltools.optimize` palettization and
   quantization. Record size, IoU, and latency for each.

@@ -76,7 +76,11 @@ def main():
                 walk_group(child, folder)
         elif obj.get("sourceTree") == "<group>":
             path = parent / obj["path"]
-            hint = " Run python3 model-ios/convert_coreml.py from the repository root to generate the FP32 packages." if path.suffix == ".mlpackage" else ""
+            hint = ""
+            if path.suffix == ".mlpackage":
+                hint = " Run python3 model-ios/convert_coreml.py from the repository root to generate the packages."
+            elif path.name == "testset":
+                hint = " Run python3 model-ios/benchmark/prepare_testset.py from the repository root."
             assert path.exists(), f"Missing project file: {path}.{hint}"
 
     root = objects[project["rootObject"]]
@@ -94,20 +98,25 @@ def main():
     test_sources = objects[tests["buildPhases"][0]]["files"]
     app_paths = [objects[objects[ref]["fileRef"]]["path"] for ref in app_sources]
     assert len(app_paths) == len(set(app_paths)), "Duplicate app build inputs"
-    assert len([path for path in app_paths if path.endswith(".swift")]) == len(list((ROOT / "MISO").rglob("*.swift"))) == 9
+    assert len([path for path in app_paths if path.endswith(".swift")]) == len(list((ROOT / "MISO").rglob("*.swift"))) == 15
     model_names = {"ImageEncoder.mlpackage", "MaskDecoder.mlpackage"}
     assert {path for path in app_paths if path.endswith(".mlpackage")} == model_names
-    assert len(app_sources) == 11, "Expected 9 Swift files plus 2 Core ML compilation inputs"
+    assert len(app_sources) == 17, "Expected 15 Swift files plus 2 Core ML compilation inputs"
     model_group = objects["000000000000000000000090"]
-    assert model_group["path"] == "../model-ios/exports/efficientvit-sam-l0-fp32"
+    assert re.fullmatch(r"\.\./model-ios/exports/efficientvit-sam-l0-fp(32|16)", model_group["path"]), model_group["path"]
     for name in model_names:
         package = ROOT / model_group["path"] / name
         manifest = json.loads((package / "Manifest.json").read_text())
         for entry in manifest["itemInfoEntries"].values():
             assert (package / "Data" / entry["path"]).exists(), f"Missing model component: {entry['path']}"
-    assert len(test_sources) == len(list((ROOT / "MISOTests").glob("*.swift"))) == 5
+    assert len(test_sources) == len(list((ROOT / "MISOTests").glob("*.swift"))) == 6
     resources = objects[app["buildPhases"][2]]["files"]
-    assert len(resources) == 2
+    assert len(resources) == 3
+    testset = ROOT / "../model-ios/benchmark/testset"
+    assert any(objects[objects[ref]["fileRef"]].get("name") == "testset" for ref in resources), "Benchmark test set must be bundled"
+    testset_doc = json.loads((testset / "testset.json").read_text())
+    missing = [e["png"] for e in testset_doc["images"] if not (testset / "images" / e["png"]).is_file()]
+    assert not missing, f"{len(missing)} benchmark PNGs missing. Run python3 model-ios/benchmark/prepare_testset.py from the repository root."
     assert all(objects[objects[ref]["fileRef"]]["path"] not in model_names for ref in resources), "Models must be compiled, not copied as raw resources"
     scheme = ET.parse(ROOT / "MISO.xcodeproj/xcshareddata/xcschemes/MISO.xcscheme")
     for ref in scheme.findall(".//BuildableReference"):
@@ -125,8 +134,9 @@ def main():
     assert png_info(icon)[:2] == (1024, 1024)
     assert png_info(icon)[3] == 2, "App icon must have no alpha channel"
     print("PASS: Xcode project parsed; all object references and file paths resolve.")
-    print("PASS: 9 app sources, 5 test sources, resource phases and shared scheme agree.")
-    print("PASS: both FP32 model packages resolve by relative path, have their model components, and compile with the app.")
+    print("PASS: 15 app sources, 6 test sources, resource phases and shared scheme agree.")
+    print(f"PASS: benchmark test set bundled ({testset_doc['counts']['images']} images, {testset_doc['counts']['objects']} objects, all PNGs present).")
+    print(f"PASS: model packages ({model_group['path'].rsplit('-', 1)[-1].upper()}) resolve by relative path, have their model components, and compile with the app.")
     print("PASS: camera and add-only Photos privacy messages present in every app build configuration; no microphone or full Photos access requested.")
     print("PASS: asset catalogs, 1024x1024 sample photo, and no fixed sample mask.")
     print("NOT RUN: Swift compilation, XCTest, simulator, device or Core ML inference.")

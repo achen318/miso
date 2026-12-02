@@ -172,6 +172,7 @@ def convert(model_name: str, checkpoint: str, precision: str, output_dir: str) -
         compute_precision=compute_precision,
     )
     encoder_ml.short_description = f"{model_name} image encoder. Input: 0-255 RGB, long side {size}, top-left, mean-colour padding."
+    encoder_ml.user_defined_metadata.update({"model": model_name, "precision": precision})
     encoder_ml.save(os.path.join(output_dir, "ImageEncoder.mlpackage"))
 
     print("[2/2] Tracing and converting the mask decoder (2 prompt points)...")
@@ -197,6 +198,7 @@ def convert(model_name: str, checkpoint: str, precision: str, output_dir: str) -
         f"{model_name} mask decoder. Points are in the {cfg['prompt_input_size']}-long-side prompt frame; "
         "tap=[pt:1, pad:-1], box=[tl:2, br:3]. Output: best low-res mask logits."
     )
+    decoder_ml.user_defined_metadata.update({"model": model_name, "precision": precision})
     decoder_ml.save(os.path.join(output_dir, "MaskDecoder.mlpackage"))
 
     with open(os.path.join(output_dir, "model_config.json"), "w") as f:

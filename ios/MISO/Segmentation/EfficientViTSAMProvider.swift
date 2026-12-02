@@ -102,8 +102,11 @@ enum MaskPostprocessor {
     /// Resize crop logits to the original photo and convert them to premultiplied white RGBA.
     /// Logit 0 (the model's threshold) maps to alpha 0.5. Logits beyond ±1 become fully
     /// opaque or transparent, so only the boundary pixel is softened.
+    /// If `binary` is given (w * h bytes), it receives 1 where logit > 0 (the model's
+    /// threshold, as in PyTorch) and 0 elsewhere, computed in the same pass.
     static func alphaMask(logits: [Float], width cw: Int, height ch: Int,
-                          outputWidth w: Int, outputHeight h: Int) -> (image: CGImage, coverage: Double)? {
+                          outputWidth w: Int, outputHeight h: Int,
+                          binary: UnsafeMutablePointer<UInt8>? = nil) -> (image: CGImage, coverage: Double)? {
         let xs = Axis(outputCount: w, inputCount: cw, scale: Double(cw) / Double(w))
         let ys = Axis(outputCount: h, inputCount: ch, scale: Double(ch) / Double(h))
         var bytes = [UInt8](repeating: 0, count: w * h * 4)
@@ -118,6 +121,7 @@ enum MaskPostprocessor {
                         let bottom = src[r1 + c0] + (src[r1 + c1] - src[r1 + c0]) * wx
                         let logit = top + (bottom - top) * wy
                         if logit > 0 { covered += 1 }
+                        binary?[y * w + x] = logit > 0 ? 1 : 0
                         let alpha = UInt8(max(0, min(1, 0.5 + 0.5 * logit)) * 255 + 0.5)
                         let o = (y * w + x) * 4
                         dst[o] = alpha; dst[o + 1] = alpha; dst[o + 2] = alpha; dst[o + 3] = alpha
@@ -177,6 +181,38 @@ actor LiveCoreMLProvider: SegmentationProvider {
     }
 
     func predict(photo: SourcePhoto, prompt: ImagePrompt) async throws -> MaskPrediction {
+        try await run(photo: photo, prompt: prompt, keepBinaryMask: false).prediction
+    }
+
+    /// Benchmark entry point: the same pipeline as `predict`, plus the thresholded mask
+    /// (row-major, 1 = object) and the postprocessing time.
+    func predictForBenchmark(photo: SourcePhoto, prompt: ImagePrompt)
+        async throws -> (prediction: MaskPrediction, binaryMask: [UInt8], postprocessMilliseconds: Double) {
+        let result = try await run(photo: photo, prompt: prompt, keepBinaryMask: true)
+        return (result.prediction, result.binaryMask ?? [], result.postprocessMilliseconds)
+    }
+
+    /// Loads the models if needed. Returns the load time in ms, or nil if already loaded.
+    func prepare() async throws -> Double? {
+        if models != nil { return nil }
+        let start = ProcessInfo.processInfo.systemUptime
+        _ = try await loadModels()
+        return (ProcessInfo.processInfo.systemUptime - start) * 1000
+    }
+
+    /// Descriptions and metadata of the loaded models (loads them if needed).
+    func modelDescriptions() async throws -> (encoder: MLModelDescription, decoder: MLModelDescription) {
+        let models = try await loadModels()
+        return (models.encoder.modelDescription, models.decoder.modelDescription)
+    }
+
+    /// URLs of the compiled models in the bundle, for size reporting.
+    nonisolated func compiledModelURLs() -> [URL] {
+        [Self.encoderName, Self.decoderName].compactMap { Self.modelURL($0, bundle: bundle) }
+    }
+
+    private func run(photo: SourcePhoto, prompt: ImagePrompt, keepBinaryMask: Bool)
+        async throws -> (prediction: MaskPrediction, binaryMask: [UInt8]?, postprocessMilliseconds: Double) {
         let models = try await loadModels()
         let start = ProcessInfo.processInfo.systemUptime
         let width = photo.pixels.width, height = photo.pixels.height
@@ -225,8 +261,18 @@ actor LiveCoreMLProvider: SegmentationProvider {
         let crop = SAMContract.resizedShape(width: width, height: height, longSide: SAMContract.promptFrameSize)
         let cropLogits = MaskPostprocessor.upsampleAndCrop(lowRes: lowRes, size: n, frame: SAMContract.promptFrameSize,
                                                            cropWidth: crop.width, cropHeight: crop.height)
-        guard let mask = MaskPostprocessor.alphaMask(logits: cropLogits, width: crop.width, height: crop.height,
-                                                     outputWidth: width, outputHeight: height) else {
+        var binary: [UInt8]? = keepBinaryMask ? [UInt8](repeating: 0, count: width * height) : nil
+        let rendered: (image: CGImage, coverage: Double)?
+        if binary != nil {
+            rendered = binary!.withUnsafeMutableBufferPointer { buffer in
+                MaskPostprocessor.alphaMask(logits: cropLogits, width: crop.width, height: crop.height,
+                                            outputWidth: width, outputHeight: height, binary: buffer.baseAddress)
+            }
+        } else {
+            rendered = MaskPostprocessor.alphaMask(logits: cropLogits, width: crop.width, height: crop.height,
+                                                   outputWidth: width, outputHeight: height)
+        }
+        guard let mask = rendered else {
             throw MISOError.inferenceFailed("The mask image could not be created.")
         }
         let postMs = (ProcessInfo.processInfo.systemUptime - postStart) * 1000
@@ -237,10 +283,11 @@ actor LiveCoreMLProvider: SegmentationProvider {
         let encoderLog = encoderMs ?? 0
         let scoreLog = score ?? -1
         logger.info("\(phase, privacy: .public): total \(total, format: .fixed(precision: 1)) ms | encoder \(encoderLog, format: .fixed(precision: 1)) ms | decoder \(decoderMs, format: .fixed(precision: 1)) ms | postprocess \(postMs, format: .fixed(precision: 1)) ms | image \(width)x\(height) | coverage \(mask.coverage, format: .fixed(precision: 3)) | predicted IoU \(scoreLog, format: .fixed(precision: 3)) | footprint \(footprint, format: .fixed(precision: 0)) MB")
-        return MaskPrediction(alphaMask: mask.image, label: "EfficientViT-SAM",
-                              cacheHit: encoderMs == nil, milliseconds: total,
-                              encoderMilliseconds: encoderMs, decoderMilliseconds: decoderMs,
-                              predictedIoU: score.map { Double($0) })
+        let prediction = MaskPrediction(alphaMask: mask.image, label: "EfficientViT-SAM",
+                                        cacheHit: encoderMs == nil, milliseconds: total,
+                                        encoderMilliseconds: encoderMs, decoderMilliseconds: decoderMs,
+                                        predictedIoU: score.map { Double($0) })
+        return (prediction, binary, postMs)
     }
 
     // MARK: - Model loading
@@ -351,5 +398,18 @@ actor LiveCoreMLProvider: SegmentationProvider {
             }
         }
         return result == KERN_SUCCESS ? Double(info.phys_footprint) / 1_048_576 : -1
+    }
+
+    /// Current and lifetime-peak physical footprint in MiB (the peak is since process launch).
+    static func memoryFootprint() -> (current: Double, peak: Double)? {
+        var info = task_vm_info_data_t()
+        var count = mach_msg_type_number_t(MemoryLayout<task_vm_info_data_t>.size / MemoryLayout<natural_t>.size)
+        let result = withUnsafeMutablePointer(to: &info) {
+            $0.withMemoryRebound(to: integer_t.self, capacity: Int(count)) {
+                task_info(mach_task_self_, task_flavor_t(TASK_VM_INFO), $0, &count)
+            }
+        }
+        guard result == KERN_SUCCESS else { return nil }
+        return (Double(info.phys_footprint) / 1_048_576, Double(info.ledger_phys_footprint_peak) / 1_048_576)
     }
 }

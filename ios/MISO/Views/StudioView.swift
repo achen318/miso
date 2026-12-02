@@ -13,6 +13,7 @@ struct StudioView: View {
     @State private var requestingCamera = false
     @State private var cameraError: String?
     @State private var cameraNeedsSettings = false
+    @State private var showBenchmark = false
     @Environment(\.openURL) private var openURL
 
     var body: some View {
@@ -124,10 +125,15 @@ struct StudioView: View {
                             Task { await model.useSample() }
                         }
                         .disabled(model.isImporting || exporter.isExporting)
+                        Button("Run benchmark", systemImage: "speedometer") {
+                            showBenchmark = true
+                        }
+                        .disabled(model.isPredicting || exporter.isExporting)
+                        .accessibilityIdentifier("openBenchmark")
                     } label: {
                         Image(systemName: "slider.horizontal.3")
                     }
-                    .accessibilityLabel("Sample photo options")
+                    .accessibilityLabel("Sample photo and benchmark options")
                 }
                 ToolbarItem(placement: .topBarTrailing) {
                     Menu {
@@ -150,6 +156,9 @@ struct StudioView: View {
                     .accessibilityIdentifier("openPhoto")
                     .disabled(model.isImporting || requestingCamera || exporter.isExporting)
                 }
+            }
+            .sheet(isPresented: $showBenchmark) {
+                BenchmarkView()
             }
             .photosPicker(isPresented: $showPhotoLibrary, selection: $pickedPhoto,
                           matching: .images, preferredItemEncoding: .current)
