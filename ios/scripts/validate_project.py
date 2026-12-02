@@ -4,7 +4,6 @@ from pathlib import Path
 import re
 import struct
 import xml.etree.ElementTree as ET
-import zlib
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -58,22 +57,6 @@ def png_info(path):
     return struct.unpack(">IIBBBBB", data[16:29])
 
 
-def mask_alpha(path, x, y):
-    data = path.read_bytes()
-    cursor, compressed = 8, bytearray()
-    while cursor < len(data):
-        size = struct.unpack(">I", data[cursor:cursor + 4])[0]
-        kind = data[cursor + 4:cursor + 8]
-        body = data[cursor + 8:cursor + 8 + size]
-        if kind == b"IDAT":
-            compressed.extend(body)
-        cursor += 12 + size
-    raw = zlib.decompress(compressed)
-    stride = 1024 * 4 + 1
-    assert raw[y * stride] == 0, "Mask writer uses PNG filter zero"
-    return raw[y * stride + 1 + x * 4 + 3]
-
-
 def main():
     project = OpenStepParser((ROOT / "MISO.xcodeproj/project.pbxproj").read_text()).parse()
     objects = project["objects"]
@@ -92,7 +75,9 @@ def main():
             for child in obj["children"]:
                 walk_group(child, folder)
         elif obj.get("sourceTree") == "<group>":
-            assert (parent / obj["path"]).exists(), f"Missing project file: {obj['path']}"
+            path = parent / obj["path"]
+            hint = " Run python3 model-ios/convert_coreml.py from the repository root to generate the FP32 packages." if path.suffix == ".mlpackage" else ""
+            assert path.exists(), f"Missing project file: {path}.{hint}"
 
     root = objects[project["rootObject"]]
     walk_group(root["mainGroup"], ROOT)
@@ -102,13 +87,28 @@ def main():
     for configuration_id in app_configurations:
         settings = objects[configuration_id]["buildSettings"]
         assert settings.get("INFOPLIST_KEY_NSCameraUsageDescription"), "Camera privacy message required"
+        assert settings.get("INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription"), "Saving cutouts needs an add-only Photos privacy message"
+        assert "INFOPLIST_KEY_NSPhotoLibraryUsageDescription" not in settings, "Export needs add-only access, not full library access"
         assert "INFOPLIST_KEY_NSMicrophoneUsageDescription" not in settings, "Photo capture needs no microphone"
     app_sources = objects[app["buildPhases"][0]]["files"]
     test_sources = objects[tests["buildPhases"][0]]["files"]
-    assert len(app_sources) == len(list((ROOT / "MISO").rglob("*.swift"))) == 7
-    assert len(test_sources) == len(list((ROOT / "MISOTests").glob("*.swift"))) == 3
+    app_paths = [objects[objects[ref]["fileRef"]]["path"] for ref in app_sources]
+    assert len(app_paths) == len(set(app_paths)), "Duplicate app build inputs"
+    assert len([path for path in app_paths if path.endswith(".swift")]) == len(list((ROOT / "MISO").rglob("*.swift"))) == 9
+    model_names = {"ImageEncoder.mlpackage", "MaskDecoder.mlpackage"}
+    assert {path for path in app_paths if path.endswith(".mlpackage")} == model_names
+    assert len(app_sources) == 11, "Expected 9 Swift files plus 2 Core ML compilation inputs"
+    model_group = objects["000000000000000000000090"]
+    assert model_group["path"] == "../model-ios/exports/efficientvit-sam-l0-fp32"
+    for name in model_names:
+        package = ROOT / model_group["path"] / name
+        manifest = json.loads((package / "Manifest.json").read_text())
+        for entry in manifest["itemInfoEntries"].values():
+            assert (package / "Data" / entry["path"]).exists(), f"Missing model component: {entry['path']}"
+    assert len(test_sources) == len(list((ROOT / "MISOTests").glob("*.swift"))) == 5
     resources = objects[app["buildPhases"][2]]["files"]
-    assert len(resources) == 3
+    assert len(resources) == 2
+    assert all(objects[objects[ref]["fileRef"]]["path"] not in model_names for ref in resources), "Models must be compiled, not copied as raw resources"
     scheme = ET.parse(ROOT / "MISO.xcodeproj/xcshareddata/xcschemes/MISO.xcscheme")
     for ref in scheme.findall(".//BuildableReference"):
         assert ref.attrib["BlueprintIdentifier"] in objects
@@ -119,19 +119,16 @@ def main():
             assert (path.parent / image["filename"]).is_file()
 
     photo = ROOT / "MISO/Resources/ReferencePhoto.png"
-    mask = ROOT / "MISO/Resources/ReferenceMask.png"
     icon = ROOT / "MISO/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon.png"
-    assert png_info(photo)[:2] == png_info(mask)[:2] == (1024, 1024)
-    assert png_info(mask)[2:4] == (8, 6), "Mask needs 8-bit RGBA alpha coverage"
+    assert png_info(photo)[:2] == (1024, 1024)
+    assert not (ROOT / "MISO/Resources/ReferenceMask.png").exists(), "Fixed sample mask must not ship"
     assert png_info(icon)[:2] == (1024, 1024)
     assert png_info(icon)[3] == 2, "App icon must have no alpha channel"
-    assert mask_alpha(mask, 512, 518) == 255
-    for x, y in [(0, 0), (1023, 0), (0, 1023), (1023, 1023)]:
-        assert mask_alpha(mask, x, y) == 0
     print("PASS: Xcode project parsed; all object references and file paths resolve.")
-    print("PASS: 7 app sources, 3 test sources, resource phases and shared scheme agree.")
-    print("PASS: camera privacy message present for every app build configuration; no microphone requested.")
-    print("PASS: asset catalogs, 1024x1024 photo/mask alignment and mask alpha coverage.")
+    print("PASS: 9 app sources, 5 test sources, resource phases and shared scheme agree.")
+    print("PASS: both FP32 model packages resolve by relative path, have their model components, and compile with the app.")
+    print("PASS: camera and add-only Photos privacy messages present in every app build configuration; no microphone or full Photos access requested.")
+    print("PASS: asset catalogs, 1024x1024 sample photo, and no fixed sample mask.")
     print("NOT RUN: Swift compilation, XCTest, simulator, device or Core ML inference.")
 
 

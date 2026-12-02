@@ -1,0 +1,9 @@
+# Export/validation environment for the iOS Core ML models (Python 3.10-3.13).
+# torch is pinned to the newest version coremltools 9 is tested with.
+torch==2.7.0
+torchvision==0.22.0
+coremltools==9.0
+numpy>=1.26,<2.3   # numpy >= 2.3 breaks coremltools' torch int-cast conversion
+pillow
+omegaconf
+segment-anything

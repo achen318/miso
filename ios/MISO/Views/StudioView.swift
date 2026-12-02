@@ -5,6 +5,7 @@ import UIKit
 
 struct StudioView: View {
     @StateObject private var model = StudioModel()
+    @StateObject private var exporter = CutoutExporter()
     @State private var mode = SelectionMode.tap
     @State private var pickedPhoto: PhotosPickerItem?
     @State private var showPhotoLibrary = false
@@ -18,8 +19,7 @@ struct StudioView: View {
         NavigationStack {
             VStack(spacing: 16) {
                 HStack {
-                    Label(model.providerChoice == .reference ? "SAMPLE" : "LIVE CORE ML",
-                          systemImage: model.providerChoice == .reference ? "viewfinder" : "cpu")
+                    Label("LIVE CORE ML", systemImage: "cpu")
                         .font(.caption.weight(.semibold))
                     Spacer()
                     if let photo = model.photo {
@@ -32,7 +32,7 @@ struct StudioView: View {
                 if let photo = model.photo {
                     ImageStage(photo: photo, prompt: model.prompt,
                                mask: model.showMask ? model.prediction?.alphaMask : nil,
-                               mode: mode, isBusy: model.isPredicting || model.isImporting,
+                               mode: mode, isBusy: model.isPredicting || model.isImporting || exporter.isExporting,
                                onPrompt: model.predict)
                         .clipShape(RoundedRectangle(cornerRadius: 12))
                         .frame(minHeight: 120)
@@ -53,6 +53,31 @@ struct StudioView: View {
                 }
 
                 status
+                if let photo = model.photo, let prediction = model.prediction {
+                    HStack(spacing: 16) {
+                        Button {
+                            Task { await exporter.export(photo: photo, prediction: prediction, action: .copy) }
+                        } label: {
+                            Label("Copy cutout", systemImage: "doc.on.doc")
+                        }
+                        .accessibilityIdentifier("copyCutout")
+                        Button {
+                            Task { await exporter.export(photo: photo, prediction: prediction, action: .save) }
+                        } label: {
+                            Label("Save cutout", systemImage: "square.and.arrow.down")
+                        }
+                        .accessibilityIdentifier("saveCutout")
+                    }
+                    .buttonStyle(.bordered)
+                    .disabled(model.isPredicting || model.isImporting)
+                }
+                if exporter.isExporting {
+                    HStack(spacing: 8) {
+                        ProgressView()
+                        Text("Exporting cutout…").font(.footnote)
+                    }
+                    .accessibilityIdentifier("exportProgress")
+                }
                 HStack(spacing: 16) {
                     Picker("Selection mode", selection: $mode) {
                         ForEach(SelectionMode.allCases) { mode in
@@ -84,6 +109,7 @@ struct StudioView: View {
                     .font(.footnote)
                     .foregroundStyle(MISOTheme.secondaryText)
             }
+            .disabled(exporter.isExporting)
             .padding()
             .foregroundStyle(MISOTheme.text)
             .background(MISOTheme.background.ignoresSafeArea())
@@ -94,20 +120,14 @@ struct StudioView: View {
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
                     Menu {
-                        Picker("Inference provider",
-                               selection: Binding(get: { model.providerChoice }, set: model.selectProvider)) {
-                            ForEach(ProviderChoice.allCases) { choice in
-                                Text(choice.rawValue).tag(choice)
-                            }
-                        }
                         Button("Use sample photo", systemImage: "photo") {
                             Task { await model.useSample() }
                         }
-                        .disabled(model.isImporting)
+                        .disabled(model.isImporting || exporter.isExporting)
                     } label: {
                         Image(systemName: "slider.horizontal.3")
                     }
-                    .accessibilityLabel("Provider and sample photo")
+                    .accessibilityLabel("Sample photo options")
                 }
                 ToolbarItem(placement: .topBarTrailing) {
                     Menu {
@@ -128,7 +148,7 @@ struct StudioView: View {
                     }
                     .accessibilityLabel("Take photo or choose from library")
                     .accessibilityIdentifier("openPhoto")
-                    .disabled(model.isImporting || requestingCamera)
+                    .disabled(model.isImporting || requestingCamera || exporter.isExporting)
                 }
             }
             .photosPicker(isPresented: $showPhotoLibrary, selection: $pickedPhoto,
@@ -161,6 +181,21 @@ struct StudioView: View {
                 Button("OK", role: .cancel) { cameraError = nil }
             } message: {
                 Text(cameraError ?? "")
+            }
+            .alert("Cutout", isPresented: Binding(
+                get: { exporter.message != nil },
+                set: { if !$0 { exporter.message = nil } }
+            )) {
+                if exporter.needsSettings {
+                    Button("Open Settings") {
+                        if let url = URL(string: UIApplication.openSettingsURLString) {
+                            openURL(url)
+                        }
+                    }
+                }
+                Button("OK", role: .cancel) { exporter.message = nil }
+            } message: {
+                Text(exporter.message ?? "")
             }
             .onChange(of: pickedPhoto) { _, item in
                 guard let item else { return }
@@ -226,9 +261,7 @@ struct StudioView: View {
                 .foregroundStyle(MISOTheme.secondaryText)
                 .frame(maxWidth: .infinity, alignment: .leading)
         } else {
-            Text(model.photo?.isReference == true
-                 ? "Sample mask · no model inference"
-                 : "Photo ready · segmentation requires the Core ML runtime")
+            Text("Tap an object or draw a box · runs on device")
                 .font(.caption)
                 .foregroundStyle(MISOTheme.secondaryText)
                 .frame(maxWidth: .infinity, alignment: .leading)

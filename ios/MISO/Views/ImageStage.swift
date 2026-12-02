@@ -80,8 +80,8 @@ struct ImageStage: View {
                     }
             )
             .accessibilityLabel("Photo selection area")
-            .accessibilityHint(mode == .tap ? "Tap inside the orange for its reference mask."
-                                            : "Drag a box around the orange.")
+            .accessibilityHint(mode == .tap ? "Tap an object to segment it on device."
+                                            : "Drag a box around an object to segment it on device.")
         }
         .onChange(of: photo.id) { _, _ in drag = nil }
         .onChange(of: mode) { _, _ in drag = nil }

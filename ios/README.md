@@ -9,14 +9,14 @@ service, JavaScript runtime or third-party dependencies are needed.
 1. Open `ios/MISO.xcodeproj` in Xcode (Xcode 26 with the iOS 26 simulator is
    appropriate for iPhone 17; the app's minimum deployment target is iOS 17).
 2. Select the **MISO** scheme and an iPhone simulator. Press **Run**.
-3. The bundled orange photo opens in **Sample mask** mode. Tap the orange
-   or draw a box around it. The result is visibly labeled **Reference mask**.
+3. Add the two Core ML packages as described below. The bundled orange photo
+   opens in **Live Core ML**. Tap an object or draw a box to run real inference.
 4. Open the photo button's menu and choose **Take Photo** or **Choose from Library**.
    Camera capture lets you retake the photo before confirming it. Canceling either leaves
    the current photo and selection untouched. The upper-left menu restores
-   the sample or changes providers. Both sources use the same orientation-correct
-   full-resolution decoding and tap/box selection flow. Neither can receive
-   the sample's fixed mask; new-photo segmentation requires the Core ML runtime.
+    the sample photo. Both sources use the same orientation-correct
+    full-resolution decoding and tap/box selection flow. Every photo uses the
+    Core ML runtime; there is no fixed mask or fallback segmentation provider.
 5. Press **Command-U** to run the included XCTest target.
 
 For a physical device, select your signing team in Xcode. No signing team or
@@ -55,19 +55,16 @@ dark appearances; changing the action tint does not change the mask color.
 - Tap markers and boxes use original-image pixel coordinates, origin top left.
   Padding taps are ignored. Boxes normalize either drag direction, clamp to the
   image, and reject empty/subpixel rectangles.
-- A full-resolution bundled alpha mask matches only the sample photo and a tap
-  inside its traced object or a roughly enclosing box. Other prompts show a
-  readable, retryable error. It is an approximate traced ellipse, not learned
-  pixel-perfect ground truth.
-- A single prediction may run at a time. Changing the photo/provider or clearing
+- Every mask is produced by EfficientViT-SAM. The orange is only a convenient
+  input photo. Missing model packages produce a readable error, never a sample mask.
+- A single prediction may run at a time. Changing the photo or clearing
   the selection invalidates the request generation, so old results cannot appear.
   The gate stays closed until any old request actually finishes.
 - Import decodes orientation-corrected full-size pixels off the main thread.
   Failed or canceled imports preserve the current image.
-- Providers run on independent actors; synchronous image decoding runs in
+- The Core ML provider runs on its own actor; synchronous image decoding runs in
   detached work. The main actor manages UI state only.
-- Reference cache/timing logs explicitly say **fixture only, no embedding or
-  model inference**. Timings measure actual fixture loading/reuse; there are no
+- Timings measure real inference and postprocessing; there are no
   fabricated model timings or intentional inference delays.
 
 ## Provider contract and live integration
@@ -79,45 +76,103 @@ Coordinates are in original photo pixels with a top-left origin.
 It asynchronously returns `MaskPrediction` with an **alpha mask CGImage exactly
 matching the source dimensions**. The UI verifies dimensions before displaying
 anything. Errors are surfaced as readable text. `invalidate()` must clear cached
-image state. The photo/provider transition invokes it; changing only the prompt
+image state. Changing the photo invokes it; changing only the prompt
 does not.
 
-`ReferenceMaskProvider` caches the loaded reference mask keyed by photo ID. This
-is **not an embedding cache**: no real model packages have been supplied.
+### Live Core ML (EfficientViT-SAM)
 
-`LiveCoreMLProvider` is an explicit unavailable provider, not fake inference:
-selecting live immediately displays an error. The placeholder bundle lookup uses
-`ImageEncoder.mlmodelc` and `MaskDecoder.mlmodelc`; these are integration slots,
-**not a claim about the real package filenames or tensor schema**.
+`LiveCoreMLProvider` (`Segmentation/EfficientViTSAMProvider.swift`) runs the
+EfficientViT-SAM encoder and decoder produced by `model-ios/convert_coreml.py`.
 
-When the actual model packages arrive:
+To enable it:
 
-1. Inspect their `MLModelDescription`, actual input/output names, shapes, data
-   types, normalization, prompt encoding and mask decoding requirements. Do not
-   guess these from the reference provider.
-2. Add the packages to the native target and implement the live actor using
-   Core ML. Retain the fixture for development.
-3. Perform resizing/letterboxing, prompt projection, model execution, inverse
-   padding removal and source-size mask reconstruction **inside the provider**.
-4. Cache the image encoder output by `(photo.id, model identity/version)`.
-   Prompt-only changes must reuse it; image/model changes and `invalidate()` must
-   release it. Log first-mask and cached-embedding timings separately.
-5. Test on the target iPhone in airplane mode with Wi-Fi off. No network-based
-   fallback is permitted.
+1. Run `python3 model-ios/convert_coreml.py` from the repository root, or download
+   the FP32 packages into `model-ios/exports/efficientvit-sam-l0-fp32/`.
+2. Open the Xcode project. Its **Core ML Models** group already references
+   `ImageEncoder.mlpackage` and `MaskDecoder.mlpackage` in that folder by relative
+   path. Both are app compilation inputs: Xcode automatically compiles and bundles
+   them as `.mlmodelc`. No dragging, copying, or target-membership setup is needed.
+   The large packages remain gitignored; only their project references are committed.
+   Missing packages cause a build error. Keep `ios/` and `model-ios/` side by side.
+3. Run the app, then tap or draw a box. Live Core ML is the only segmentation mode.
+
+If updating a Mac checkout with manually added model references, use this updated
+`MISO.xcodeproj/project.pbxproj` rather than adding a second pair of references.
+Back up your local project first and reselect your signing team afterward if
+needed. Existing FP32 packages in the expected folder need no re-export.
+Remove `ReferenceMask.png` from disk if it remains; it is no longer used.
+
+`--precision fp16` creates a separate, smaller export. The app project deliberately
+references FP32 by default; creating FP16 exports does not switch the app to them.
+
+What the provider does. These steps match the official predictor at mask IoU 1.0 in
+`model-ios/make_fixture.py`, and `SAMContractTests` checks the Swift math against PyTorch.
+
+- Resizes the photo's long side to 512 and places it top-left on a 512×512 canvas
+  padded with the mean colour. Normalization is inside the model.
+- Runs the encoder **once per photo**. Later prompts reuse the 1×256×64×64 embedding
+  until the photo changes or `invalidate()` runs.
+- Scales prompts into the **1024** frame. A tap becomes `[pt:1, pad:-1]` and a box
+  becomes `[top-left:2, bottom-right:3]`.
+- Upsamples the 256×256 logits, crops away the padding, resizes to the original photo,
+  and uses logit 0 as the edge.
+- Checks the model's input and output names and shapes when loading. A mismatched
+  export produces a readable error instead of a wrong mask.
+
+Timing: the status line shows the total time, encoder time (first mask only), decoder
+time and the model's predicted IoU. Each prediction also writes a log line in the
+**LiveCoreML** category, visible in the Xcode console or Console.app. It lists total,
+encoder, decoder and postprocess milliseconds, mask coverage and the app's memory
+footprint. Model loading time is logged separately and excluded from mask timings.
+Measure latency with a **Release** build: Debug builds don't optimize the per-pixel
+mask code.
 
 ## Acceptance evidence
 
 | Check | Implementation | Verification in this environment |
 |---|---|---|
-| Sample screen in simulator | Native SwiftUI + bundled reference fixture | Not run: no Xcode/simulator |
+| Initial photo screen | Native SwiftUI + bundled orange input photo, live inference only | Not run: no Xcode/simulator |
 | Center/edge mapping, padding, resize alignment | Shared geometry helpers + XCTest cases | Tests written, not executed without Apple SDKs |
-| Offline live mask on iPhone 17 | Live unavailable error is implemented | Blocked: no model packages or device |
-| Repeated prompts reuse image state; photo changes clear it | Reference-mask cache + invalidation, single-flight/stale-result guards | XCTest cases written; no live embedding cache exists yet |
+| Offline live mask on iPhone 17 | EfficientViT-SAM Core ML provider | Python pipeline verified on Linux; Swift not compiled here, needs Xcode and device |
+| Repeated prompts reuse image state; photo changes clear it | Embedding cache keyed by photo ID + invalidation, single-flight/stale-result guards | XCTest cases written (live test skips without bundled models) |
 | Orientation-corrected import | ImageIO transform + EXIF rotation test | Test written, not executed without Apple SDKs |
 
-The bundled mask can be regenerated with
-`python3 ios/scripts/generate_reference_mask.py`. It is traced specifically for
-the bundled 1024 × 1024 image. Cutout export and text prompts are out of scope.
+There is no bundled mask or mask-generation script. Text prompts are out of scope.
+
+## Copy and save cutouts
+
+After inference, **Copy cutout** and **Save cutout** appear below the image.
+Both apply the mask to the photo's alpha and crop to the smallest pixel-aligned
+rectangle containing the visible result. The subject retains its original colors
+and pixel resolution (it is not resized), without the full photo's empty margins.
+The background within the crop is transparent. Every nonzero alpha pixel,
+including soft mask edges, is included. An empty result shows an error instead
+of copying or saving a blank image.
+The green overlay and prompt markers are not exported. Hiding the overlay does
+not change the export.
+
+- **Copy cutout** writes PNG data to the clipboard for pasting into compatible apps.
+  No Photos permission is needed. The receiving app controls how it displays transparency.
+- **Save cutout** requests add-only Photos access, then saves a new transparent PNG.
+  It never overwrites the original. A denied request offers an Open Settings action;
+  copying remains available. Photos may display transparency against a solid background.
+- Export runs off the main thread, prevents repeated taps, and reports success only
+  after the clipboard write or Photos save completes.
+
+When updating an existing Mac checkout, copy the updated `StudioView.swift`, add
+`Models/CutoutExporter.swift` to the **MISO** target, and add
+`CutoutRendererTests.swift` to **MISOTests**. Preserve your local model references.
+In the MISO target's **Info** tab, add **Privacy - Photo Library Additions Usage
+Description** (`NSPhotoLibraryAddUsageDescription`) with:
+“MISO saves your selected object as a cutout image to your photo library when you
+tap Save cutout.” This setting is already present in this workspace's Xcode project.
+Do not request full photo-library read access.
+
+Renderer tests cover PNG encoding, original colors, tight crop dimensions,
+asymmetric mask alignment, transparent/partial-alpha pixels, single-pixel
+selections at image edges, empty selections, and invalid mask dimensions.
+These tests and the native copy/save permission flow require Xcode; they have not
+been run in this Linux environment.
 
 Portable project/resource checks (not a Swift build):
 

@@ -11,18 +11,14 @@ final class StudioModel: ObservableObject {
     @Published private(set) var isPredicting = false
     @Published private(set) var isImporting = false
     @Published private(set) var errorMessage: String?
-    @Published private(set) var providerChoice: ProviderChoice = .reference
     @Published var showMask = true
 
-    private let reference: any SegmentationProvider
     private let live: any SegmentationProvider
     private var generation = 0
     private var importID: UUID?
 
-    init(reference: any SegmentationProvider = ReferenceMaskProvider(),
-         live: any SegmentationProvider = LiveCoreMLProvider(),
+    init(live: any SegmentationProvider = LiveCoreMLProvider(),
          loadSample: Bool = true) {
-        self.reference = reference
         self.live = live
         if loadSample {
             Task { await useSample() }
@@ -31,31 +27,26 @@ final class StudioModel: ObservableObject {
 
     var timingDescription: String? {
         guard let prediction else { return nil }
-        return String(format: "%.2f ms · %@ · sample, no inference",
-                      prediction.milliseconds,
-                      prediction.cacheHit ? "cached mask" : "first mask")
-    }
-
-    func selectProvider(_ choice: ProviderChoice) {
-        guard choice != providerChoice else { return }
-        generation += 1
-        providerChoice = choice
-        clearSelection()
-        Task {
-            await reference.invalidate()
-            await live.invalidate()
+        var parts = [String(format: "%.0f ms", prediction.milliseconds)]
+        if let encoder = prediction.encoderMilliseconds {
+            parts.append(String(format: "first mask (encoder %.0f ms)", encoder))
+        } else {
+            parts.append("cached embedding")
         }
-        if choice == .live {
-            errorMessage = LiveCoreMLProvider.availabilityError.localizedDescription
+        if let decoder = prediction.decoderMilliseconds {
+            parts.append(String(format: "decoder %.0f ms", decoder))
         }
+        if let iou = prediction.predictedIoU {
+            parts.append(String(format: "score %.2f", iou))
+        }
+        return parts.joined(separator: " · ")
     }
 
     func clearSelection() {
         generation += 1
         prompt = nil
         prediction = nil
-        errorMessage = providerChoice == .live
-            ? LiveCoreMLProvider.availabilityError.localizedDescription : nil
+        errorMessage = LiveCoreMLProvider.availabilityError?.localizedDescription
         // Do not release the single-prediction gate while old work is still running.
     }
 
@@ -124,7 +115,6 @@ final class StudioModel: ObservableObject {
         generation += 1
         photo = decoded
         clearSelection()
-        await reference.invalidate()
         await live.invalidate()
     }
 
@@ -143,7 +133,7 @@ final class StudioModel: ObservableObject {
         prediction = nil
         errorMessage = nil
         let requestGeneration = generation
-        let provider = providerChoice == .reference ? reference : live
+        let provider = live
         Task {
             defer { isPredicting = false }
             do {

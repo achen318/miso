@@ -2,61 +2,60 @@ import XCTest
 @testable import MISO
 
 final class ProviderTests: XCTestCase {
-    func testReferenceCacheAndInvalidation() async throws {
-        let photo = try PhotoDecoder.reference()
-        let provider = ReferenceMaskProvider()
-        let prompt = ImagePrompt.point(CGPoint(x: 512, y: 518))
-        let first = try await provider.predict(photo: photo, prompt: prompt)
-        let next = try await provider.predict(photo: photo, prompt: prompt)
-        XCTAssertFalse(first.cacheHit)
-        XCTAssertTrue(next.cacheHit)
-        XCTAssertEqual(first.label, "Reference mask")
-        XCTAssertEqual(first.alphaMask.width, photo.pixels.width)
-        XCTAssertEqual(first.alphaMask.height, photo.pixels.height)
-        await provider.invalidate()
-        let afterReset = try await provider.predict(photo: photo, prompt: prompt)
-        XCTAssertFalse(afterReset.cacheHit)
-    }
-
-    func testUnmatchedPromptsAndImportedPhotoAreRejected() async throws {
-        let photo = try PhotoDecoder.reference()
-        let provider = ReferenceMaskProvider()
-        XCTAssertTrue(ReferenceMaskProvider.matches(.point(CGPoint(x: 512, y: 518))))
-        XCTAssertTrue(ReferenceMaskProvider.matches(.box(CGRect(x: 300, y: 300, width: 430, height: 440))))
-        XCTAssertFalse(ReferenceMaskProvider.matches(.point(.zero)))
-        do {
-            _ = try await provider.predict(photo: photo, prompt: .point(.zero))
-            XCTFail("An unrelated point must not return the fixture.")
-        } catch MISOError.unmatchedPrompt {
-            // Expected.
+    @MainActor
+    func testDefaultProviderRequiresRealModels() async throws {
+        try XCTSkipIf(LiveCoreMLProvider.availabilityError == nil, "Models are bundled; use the live inference test.")
+        let model = StudioModel(loadSample: false)
+        await model.useSample()
+        XCTAssertNil(model.prediction)
+        model.predict(.point(CGPoint(x: 512, y: 518)))
+        for _ in 0..<200 {
+            if !model.isPredicting { break }
+            try await Task.sleep(nanoseconds: 5_000_000)
         }
-        let imported = SourcePhoto(id: UUID(), pixels: photo.pixels, name: "Imported", isReference: false)
-        do {
-            _ = try await provider.predict(photo: imported, prompt: .point(CGPoint(x: 512, y: 518)))
-            XCTFail("Imported photos must not receive the reference mask.")
-        } catch MISOError.referencePhotoOnly {
-            // Expected.
-        }
+        XCTAssertFalse(model.isPredicting)
+        XCTAssertNil(model.prediction, "Default mode must not return a fixed mask when models are missing.")
+        XCTAssertEqual(model.errorMessage, MISOError.missingModels.localizedDescription)
     }
 
     func testMissingLiveModelNeverReturnsFixture() async throws {
         let photo = try PhotoDecoder.reference()
+        // An empty bundle has no compiled models, so live mode must fail explicitly.
+        let empty = Bundle(for: ProviderTests.self)
+        try XCTSkipIf(empty.url(forResource: "ImageEncoder", withExtension: "mlmodelc") != nil)
         do {
-            _ = try await LiveCoreMLProvider().predict(photo: photo, prompt: .point(.zero))
+            _ = try await LiveCoreMLProvider(bundle: empty).predict(photo: photo, prompt: .point(.zero))
             XCTFail("No live model was supplied.")
         } catch MISOError.missingModels {
-            // Expected for this source-only fixture build.
-        } catch MISOError.modelAdapterRequired {
-            // Also explicit if packages are later added before an adapter.
+            // Expected.
         } catch {
             XCTFail("Unexpected live-provider error: \(error)")
         }
     }
 
+    /// Runs only when the Core ML packages are in the app target. Uses the bundled orange,
+    /// where PyTorch gives ~12.5% coverage for a tap on the fruit (model-ios fixtures).
+    func testLiveModelSegmentsOrangeAndReusesEmbedding() async throws {
+        try XCTSkipIf(LiveCoreMLProvider.availabilityError != nil, "Core ML packages not bundled.")
+        let photo = try PhotoDecoder.reference()
+        let provider = LiveCoreMLProvider()
+        let first = try await provider.predict(photo: photo, prompt: .point(CGPoint(x: 512, y: 518)))
+        let second = try await provider.predict(photo: photo, prompt: .box(CGRect(x: 300, y: 305, width: 424, height: 425)))
+        XCTAssertFalse(first.cacheHit)
+        XCTAssertNotNil(first.encoderMilliseconds)
+        XCTAssertTrue(second.cacheHit, "A new prompt on the same photo must reuse the embedding.")
+        XCTAssertNil(second.encoderMilliseconds)
+        XCTAssertEqual(first.alphaMask.width, 1024)
+        XCTAssertEqual(first.alphaMask.height, 1024)
+        await provider.invalidate()
+        let afterReset = try await provider.predict(photo: photo, prompt: .point(CGPoint(x: 512, y: 518)))
+        XCTAssertFalse(afterReset.cacheHit)
+    }
+
     @MainActor
     func testPhotoChangeDiscardsPendingResultAndPreservesSingleFlight() async throws {
         let gate = GatedProvider()
-        let model = StudioModel(reference: gate, loadSample: false)
+        let model = StudioModel(live: gate, loadSample: false)
         await model.useSample()
         model.predict(.point(CGPoint(x: 512, y: 518)))
         for _ in 0..<200 {
