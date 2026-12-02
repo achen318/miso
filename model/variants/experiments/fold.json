@@ -1,0 +1,10 @@
+{
+ "recipe": "fold",
+ "bn_folded": 36,
+ "stored_MB": 69.585568,
+ "stored_MB_if_sparse": 69.585568,
+ "encoder_weight_sparsity": 0.0,
+ "reference_fp32_MB": 139.171136,
+ "reference_fp16_MB": 69.585568,
+ "bits_per_layer": {}
+}

@@ -1,0 +1,59 @@
+{
+  "model": "efficientvit-sam-l0",
+  "precision": "fp16",
+  "gpu": "NVIDIA L40S",
+  "torch": "2.14.1+cu130",
+  "images": [
+    "bear.jpeg",
+    "cat.jpg",
+    "city.png",
+    "girl.png",
+    "indoor.jpg"
+  ],
+  "warmup": 5,
+  "runs_per_image": 20,
+  "latency": {
+    "preprocess": {
+      "median_ms": 3.996521991211921,
+      "p95_ms": 9.198904503136873,
+      "mean_ms": 5.492862208047882,
+      "n": 100
+    },
+    "encoder": {
+      "median_ms": 4.187319485936314,
+      "p95_ms": 4.247697250684723,
+      "mean_ms": 4.191203149966896,
+      "n": 100
+    },
+    "set_image_total": {
+      "median_ms": 8.537246496416628,
+      "p95_ms": 15.422594908159226,
+      "mean_ms": 11.886160273570567,
+      "n": 100
+    },
+    "predict_point": {
+      "median_ms": 3.2922925311140716,
+      "p95_ms": 3.4872481832280755,
+      "mean_ms": 3.3596407354343683,
+      "n": 100
+    },
+    "predict_box": {
+      "median_ms": 3.0383464763872325,
+      "p95_ms": 3.218028153060004,
+      "mean_ms": 3.070565031375736,
+      "n": 100
+    }
+  },
+  "initial_latency_median_ms": 11.8295390275307,
+  "gpu_memory_MB": {
+    "weights": 140.34432,
+    "peak": 199.654912
+  },
+  "size": {
+    "params_total_M": 34.792784,
+    "params_encoder_M": 30.728224,
+    "params_prompt_and_decoder_M": 4.06456,
+    "param_bytes_MB": 139.171136,
+    "checkpoint_file_MB": 139.410184
+  }
+}
