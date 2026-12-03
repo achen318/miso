@@ -530,7 +530,7 @@ class LiteMLA(nn.Module):
         act_func=(None, None),
         kernel_func="relu",
         scales: tuple[int, ...] = (5,),
-        eps=1.0e-15,
+        eps=1.0e-4,
     ):
         super(LiteMLA, self).__init__()
         self.eps = eps
