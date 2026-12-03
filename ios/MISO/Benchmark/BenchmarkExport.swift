@@ -31,6 +31,8 @@ enum BenchmarkExport {
             "run": [
                 "tag": r.tag, "model": r.model, "precision": r.precision,
                 "precision_source": r.precisionSource,
+                "variant": jsonValue(r.exportFolder),
+                "compute_precision": jsonValue(r.computePrecision), "weights": jsonValue(r.weights),
                 "device": "iphone-coreml-\(r.computeUnits)", "hardware": r.hardware, "host": "iPhone",
                 "os": "iOS \(r.osVersion)", "torch": NSNull(), "cuda": NSNull(),
                 "coreml_compute_units": r.computeUnits,
@@ -47,7 +49,7 @@ enum BenchmarkExport {
                 ] as [String: Any],
                 "image_root": "model-ios/benchmark/testset/images",
                 "annotation_json_file": NSNull(),
-                "checkpoint": "Core ML: ImageEncoder.mlmodelc + MaskDecoder.mlmodelc",
+                "checkpoint": "Core ML: \(r.exportFolder ?? "bundled") ImageEncoder + MaskDecoder (compiled on device)",
                 "efficientvit_root": NSNull(),
                 "warmup": r.settings.warmup, "repeats": r.settings.repeats,
                 "cached_repeats": r.settings.cachedRepeats
@@ -68,7 +70,8 @@ enum BenchmarkExport {
                     "postprocess": BenchmarkMetrics.Stats(t.postprocess).json,
                     "overlay": BenchmarkMetrics.Stats(t.overlay).json
                 ] as [String: Any],
-                "model_load": jsonValue(r.modelLoadMs)
+                "model_load": jsonValue(r.modelLoadMs),
+                "model_compile": jsonValue(r.modelCompileMs)
             ] as [String: Any],
             "size": [
                 "params_M": NSNull(), "fp32_weights_MiB": NSNull(),
@@ -123,7 +126,7 @@ enum BenchmarkExport {
         var lines = [
             "EfficientViT-SAM benchmark — \(r.runName)",
             "Device: \(r.hardware), iOS \(r.osVersion), compute units \(r.computeUnits), \(r.conditions.debugBuild ? "DEBUG build" : "release build")",
-            "Model: \(r.model) \(r.precision) (\(r.precisionSource)), Core ML \(String(format: "%.1f", r.coreMLSizeMiB)) MiB",
+            "Model: \(r.model) \(r.precision) (\(r.precisionSource))\(r.weights.map { ", \($0) weights" } ?? "")\(r.computePrecision.map { ", \($0) compute" } ?? ""), Core ML \(String(format: "%.1f", r.coreMLSizeMiB)) MiB",
             "Images / objects: \(r.counts.images) / \(r.objects.count)",
             "",
             "Accuracy (mean IoU, %)"

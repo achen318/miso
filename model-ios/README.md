@@ -18,7 +18,8 @@ curl -L -o model-ios/checkpoints/efficientvit_sam_l0.pt \
 
 | Script | Runs on | What it does |
 |---|---|---|
-| `convert_coreml.py` | Linux or macOS | Writes `exports/<model>-<precision>/` containing `ImageEncoder.mlpackage`, `MaskDecoder.mlpackage`, `model_config.json`, and `io_spec.txt`. Options: `--precision fp16` and `--model efficientvit-sam-l1`. |
+| `convert_coreml.py` | Linux or macOS | Writes `exports/<model>-<variant>/` containing `ImageEncoder.mlpackage`, `MaskDecoder.mlpackage`, `model_config.json`, and `io_spec.txt`. Options: `--precision fp16`, `--model efficientvit-sam-l1`, `--checkpoint`, `--compress --variant NAME` (store a compressed checkpoint's weights as real int8/int4), `--eps` (attention eps). The app offers every export in this folder. |
+| `build_variants.py` | Linux or macOS | Rebuilds the team's compressed weights (`model/compress.py` on the `tracey` branch, final INT8 and INT4-mixed recipes) into `checkpoints/variants/`, checks them against the recorded recipes, and with `--export` converts them. |
 | `make_fixture.py` | Linux or macOS | Runs the app's pre- and post-processing in PyTorch and compares masks with `EfficientViTSamPredictor`. Writes test fixtures to `fixtures/<image>/`. |
 | `benchmark/` | Mac + iPhone | On-device version of the team's GPU benchmark (100 COCO images, 262 prompts). See `benchmark/README.md`. |
 | `validate_coreml.py` | **macOS only** | Runs the `.mlpackage` files and reports embedding error, mask IoU against PyTorch, and median encoder and decoder latency. Option: `--compute-units all\|cpu\|gpu\|ane`. |
@@ -33,6 +34,35 @@ curl -L -o model-ios/checkpoints/efficientvit_sam_l0.pt \
   1.0000 against best-of-3 for a tap on the orange, a box around it, and a background tap.
 - Not yet measured: running the Core ML models. That needs a Mac (`validate_coreml.py`)
   and the iPhone.
+
+## Compressed variants (team recipes)
+
+`model/compress.py` (Tracey, `tracey` branch) writes fake-quantized weights: every encoder
+weight is rounded to its int8 / int4 grid but saved as float, so the `.pt` is the same
+139 MB as the original. The `.pt` files are not in git. To rebuild and export them:
+
+```sh
+git fetch origin tracey && git worktree add ../miso-tracey origin/tracey   # once
+python3 model-ios/build_variants.py --team-repo ../miso-tracey --export
+```
+
+| Variant | Recipe | Core ML encoder + decoder |
+|---|---|---|
+| `int8` (`l0_int8_final`) | BN folded, int8 per channel, bias correction, layers ≤150k weights kept fp16 | 32 + 12 MB |
+| `int4mixed` (`l0_int4mixed_final`) | as above, int4 per block of 16, the 20 most sensitive layers int8 | 27 + 12 MB |
+
+Rebuilt here on 2 Dec 2026: both match the recorded recipes exactly, and Tracey's
+`check.py` gives the same embedding error as her results (int8 0.0153, int4mixed 0.0527;
+mask agreement with the original 96.0% and 92.3%). `convert_coreml.py --compress` stores
+the 34 on-grid layers as real int8 (and 14 as int4 for int4mixed); decompressing them
+gives back the original values (max change 1e-3 of the layer's max, i.e. fp16 rounding).
+Compute is FP16. The prompt encoder and mask decoder are not compressed.
+
+FP16 note: LiteMLA's eps (1e-15) underflows in FP16. `diag_fp16.py` shows that PyTorch
+FP16 then returns NaN. Core ML's converter instead stores it as the smallest FP16 value
+(6e-8), so the exports don't divide by zero, but the Neural Engine may still flush it to 0.
+If FP16/INT8 masks on the phone come out empty or garbage, re-export with `--eps 1e-4`
+(Tracey's fix; 97% agreement in her FP16 simulation).
 
 ## Contract the Swift provider must follow
 

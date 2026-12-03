@@ -3,9 +3,13 @@ import SwiftUI
 
 /// Runs the team's COCO benchmark on this iPhone and shows the results.
 struct BenchmarkView: View {
-    @StateObject private var model = BenchmarkModel()
+    @StateObject private var model: BenchmarkModel
     @Environment(\.dismiss) private var dismiss
     @State private var copied = false
+
+    init(initialVariant: ModelVariant?) {
+        _model = StateObject(wrappedValue: BenchmarkModel(initialVariant: initialVariant))
+    }
 
     private struct UnitChoice: Identifiable {
         let units: MLComputeUnits
@@ -72,6 +76,18 @@ struct BenchmarkView: View {
                     .font(.footnote)
                     .foregroundStyle(MISOTheme.secondaryText)
 
+                Picker("Model", selection: Binding(
+                    get: { model.variant?.id ?? "" },
+                    set: { id in model.variant = model.variants.first { $0.id == id } }
+                )) {
+                    ForEach(model.variants) { variant in
+                        Text("\(variant.title) · \(variant.detail)").tag(variant.id)
+                    }
+                }
+                .pickerStyle(.menu)
+                .disabled(model.isRunning || model.variants.isEmpty)
+                .accessibilityIdentifier("benchmarkModel")
+
                 Picker("Compute units", selection: $model.computeUnits) {
                     ForEach(unitChoices) { choice in
                         Text(choice.label).tag(choice.units)
@@ -82,7 +98,7 @@ struct BenchmarkView: View {
                 .disabled(model.isRunning)
                 .accessibilityIdentifier("benchmarkComputeUnits")
 
-                TextField("Run name (default: l0_<precision>)", text: $model.tag)
+                TextField("Run name (default: \(model.variant?.runTag ?? "l0_<variant>"))", text: $model.tag)
                     .textInputAutocapitalization(.never)
                     .autocorrectionDisabled()
                     .textFieldStyle(.roundedBorder)
@@ -202,6 +218,9 @@ struct BenchmarkResultsView: View {
                 row("Name", report.runName)
                 row("Device", "\(report.hardware) · iOS \(report.osVersion)")
                 row("Model", "\(report.model) · \(report.precision)")
+                if let weights = report.weights, let compute = report.computePrecision {
+                    row("Weights / compute", "\(weights) / \(compute)")
+                }
                 row("Compute units", report.computeUnits)
                 row("Images / objects", "\(report.counts.images) / \(report.objects.count)")
             }
@@ -250,6 +269,7 @@ struct BenchmarkResultsView: View {
                 row("Postprocess", stats(.init(report.timings.postprocess)))
                 row("Overlay", stats(.init(report.timings.overlay)))
                 row("Model load", report.modelLoadMs.map { String(format: "%.0f ms", $0) } ?? "already loaded")
+                row("On-device compile", report.modelCompileMs.map { String(format: "%.0f ms (first use)", $0) } ?? "cached")
             }
             Card {
                 Text("Size & memory").font(.headline)

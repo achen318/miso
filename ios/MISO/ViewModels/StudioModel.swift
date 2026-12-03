@@ -12,17 +12,44 @@ final class StudioModel: ObservableObject {
     @Published private(set) var isImporting = false
     @Published private(set) var errorMessage: String?
     @Published var showMask = true
+    /// Bundled exports the user can pick from, and the one used for segmenting.
+    let variants: [ModelVariant]
+    @Published private(set) var variant: ModelVariant?
 
-    private let live: any SegmentationProvider
+    private var live: any SegmentationProvider
+    /// False when a test injects its own provider; then the model can't be switched.
+    private let ownsProvider: Bool
     private var generation = 0
     private var importID: UUID?
 
-    init(live: any SegmentationProvider = LiveCoreMLProvider(),
+    init(live: (any SegmentationProvider)? = nil,
+         variants: [ModelVariant] = ModelCatalog.variants(),
          loadSample: Bool = true) {
-        self.live = live
+        self.variants = variants
+        let selected = ModelCatalog.savedSelection(in: variants)
+        self.variant = selected
+        self.live = live ?? LiveCoreMLProvider(variant: selected)
+        self.ownsProvider = live == nil
         if loadSample {
             Task { await useSample() }
         }
+    }
+
+    /// Switch the model used for segmenting. The current photo stays; the selection is
+    /// cleared because its mask came from the previous model.
+    func select(_ newVariant: ModelVariant) {
+        guard ownsProvider, newVariant != variant, !isPredicting else { return }
+        ModelCatalog.saveSelection(newVariant)
+        variant = newVariant
+        live = LiveCoreMLProvider(variant: newVariant)
+        clearSelection()
+    }
+
+    /// Frees the loaded Core ML models (they reload on the next tap), so the benchmark
+    /// measures memory without the segmenting model also resident.
+    func releaseModels() {
+        guard ownsProvider, !isPredicting else { return }
+        live = LiveCoreMLProvider(variant: variant)
     }
 
     var timingDescription: String? {
@@ -46,7 +73,7 @@ final class StudioModel: ObservableObject {
         generation += 1
         prompt = nil
         prediction = nil
-        errorMessage = LiveCoreMLProvider.availabilityError?.localizedDescription
+        errorMessage = variant == nil ? MISOError.missingModels.localizedDescription : nil
         // Do not release the single-prediction gate while old work is still running.
     }
 

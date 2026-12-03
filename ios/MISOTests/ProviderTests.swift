@@ -3,9 +3,9 @@ import XCTest
 
 final class ProviderTests: XCTestCase {
     @MainActor
-    func testDefaultProviderRequiresRealModels() async throws {
-        try XCTSkipIf(LiveCoreMLProvider.availabilityError == nil, "Models are bundled; use the live inference test.")
-        let model = StudioModel(loadSample: false)
+    func testNoModelMeansExplicitError() async throws {
+        let model = StudioModel(variants: [], loadSample: false)
+        XCTAssertNil(model.variant)
         await model.useSample()
         XCTAssertNil(model.prediction)
         model.predict(.point(CGPoint(x: 512, y: 518)))
@@ -18,13 +18,38 @@ final class ProviderTests: XCTestCase {
         XCTAssertEqual(model.errorMessage, MISOError.missingModels.localizedDescription)
     }
 
+    func testCatalogReadsExportFolders() throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent("catalog-\(UUID())")
+        func export(_ name: String, config: [String: Any]) throws {
+            let folder = root.appendingPathComponent(name)
+            for package in ["ImageEncoder.mlpackage", "MaskDecoder.mlpackage"] {
+                try FileManager.default.createDirectory(at: folder.appendingPathComponent(package),
+                                                        withIntermediateDirectories: true)
+            }
+            try JSONSerialization.data(withJSONObject: config).write(to: folder.appendingPathComponent("model_config.json"))
+        }
+        try export("efficientvit-sam-l0-int8", config: ["model": "efficientvit-sam-l0", "precision": "fp16",
+                                                        "variant": "int8", "weights": "int4/int8"])
+        try export("efficientvit-sam-l0-fp16", config: ["model": "efficientvit-sam-l0", "precision": "fp16"])
+        defer { try? FileManager.default.removeItem(at: root) }
+
+        let int8 = try XCTUnwrap(ModelCatalog.variant(at: root.appendingPathComponent("efficientvit-sam-l0-int8")))
+        XCTAssertEqual(int8.title, "L0 · INT8")
+        XCTAssertEqual(int8.detail, "int4/int8 weights · fp16 compute")
+        XCTAssertEqual(int8.runTag, "l0_int8")
+        // Older exports have no variant field; it comes from the folder name.
+        let fp16 = try XCTUnwrap(ModelCatalog.variant(at: root.appendingPathComponent("efficientvit-sam-l0-fp16")))
+        XCTAssertEqual(fp16.variant, "fp16")
+        XCTAssertEqual(fp16.detail, "fp16 weights and compute")
+        XCTAssertNil(ModelCatalog.variant(at: root), "A folder without packages is not a model.")
+    }
+
     func testMissingLiveModelNeverReturnsFixture() async throws {
         let photo = try PhotoDecoder.reference()
-        // An empty bundle has no compiled models, so live mode must fail explicitly.
-        let empty = Bundle(for: ProviderTests.self)
-        try XCTSkipIf(empty.url(forResource: "ImageEncoder", withExtension: "mlmodelc") != nil)
+        // The test bundle has no exports, so live mode must fail explicitly.
+        XCTAssertTrue(ModelCatalog.variants(in: Bundle(for: ProviderTests.self)).isEmpty)
         do {
-            _ = try await LiveCoreMLProvider(bundle: empty).predict(photo: photo, prompt: .point(.zero))
+            _ = try await LiveCoreMLProvider(variant: nil).predict(photo: photo, prompt: .point(.zero))
             XCTFail("No live model was supplied.")
         } catch MISOError.missingModels {
             // Expected.
@@ -33,12 +58,19 @@ final class ProviderTests: XCTestCase {
         }
     }
 
-    /// Runs only when the Core ML packages are in the app target. Uses the bundled orange,
-    /// where PyTorch gives ~12.5% coverage for a tap on the fruit (model-ios fixtures).
-    func testLiveModelSegmentsOrangeAndReusesEmbedding() async throws {
-        try XCTSkipIf(LiveCoreMLProvider.availabilityError != nil, "Core ML packages not bundled.")
+    /// Runs every bundled export on the bundled orange, where PyTorch gives ~12.5% coverage
+    /// for a tap on the fruit (model-ios fixtures).
+    func testEveryBundledModelSegmentsOrangeAndReusesEmbedding() async throws {
+        let variants = ModelCatalog.variants()
+        try XCTSkipIf(variants.isEmpty, "No Core ML exports bundled.")
+        for variant in variants {
+            try await checkLiveModel(variant)
+        }
+    }
+
+    private func checkLiveModel(_ variant: ModelVariant) async throws {
         let photo = try PhotoDecoder.reference()
-        let provider = LiveCoreMLProvider()
+        let provider = LiveCoreMLProvider(variant: variant)
         let first = try await provider.predict(photo: photo, prompt: .point(CGPoint(x: 512, y: 518)))
         let second = try await provider.predict(photo: photo, prompt: .box(CGRect(x: 300, y: 305, width: 424, height: 425)))
         XCTAssertFalse(first.cacheHit)

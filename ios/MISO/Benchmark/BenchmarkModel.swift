@@ -6,6 +6,8 @@ import UIKit
 final class BenchmarkModel: ObservableObject {
     @Published private(set) var testSet: BenchmarkTestSet?
     @Published private(set) var loadError: String?
+    let variants: [ModelVariant]
+    @Published var variant: ModelVariant?
     @Published var computeUnits: MLComputeUnits = .all
     @Published var tag = ""
     @Published private(set) var isRunning = false
@@ -19,11 +21,14 @@ final class BenchmarkModel: ObservableObject {
     private var folder: URL?
     private var task: Task<Void, Never>?
 
-    init() {
+    /// Starts on the model the studio is using; the picker can change it for this run.
+    init(initialVariant: ModelVariant?, variants: [ModelVariant] = ModelCatalog.variants()) {
+        self.variants = variants
+        self.variant = variants.first { $0.id == initialVariant?.id } ?? variants.first
         Task { await loadTestSet() }
     }
 
-    var modelsAvailable: Bool { LiveCoreMLProvider.availabilityError == nil }
+    var modelsAvailable: Bool { variant != nil }
     var isDebugBuild: Bool { BenchmarkRunner.isDebugBuild }
 
     func loadTestSet() async {
@@ -45,7 +50,7 @@ final class BenchmarkModel: ObservableObject {
         exportError = nil
         progress = nil
         UIApplication.shared.isIdleTimerDisabled = true
-        let options = BenchmarkOptions(computeUnits: computeUnits,
+        let options = BenchmarkOptions(variant: variant, computeUnits: computeUnits,
                                        tag: tag.trimmingCharacters(in: .whitespacesAndNewlines))
         let runner = BenchmarkRunner(testSet: testSet, folder: folder, options: options)
         task = Task {

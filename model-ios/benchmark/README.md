@@ -31,14 +31,18 @@ on screen and can be exported as a zip in the GPU run format.
    few minutes; the screen stays awake. Results appear on screen.
 5. **Save / Export** shares a zip (Save to Files, Mail, etc.). **Copy summary** copies the
    text summary and a Markdown table row.
-6. FP16: `python3 model-ios/convert_coreml.py --precision fp16` (if not done), then
-   `python3 ios/scripts/use_model.py fp16`, clean the build folder (Shift-Command-K),
-   build, relaunch, run again. `use_model.py fp32` switches back.
+6. Other models: every export in `model-ios/exports/` is bundled. Pick one with the
+   **Model** picker on the benchmark screen (FP32, FP16, INT8, INT4 mixed). The default run
+   name follows it (`l0_fp16`, `l0_int8`, ...). The first run of a model compiles it on the
+   phone (reported as "On-device compile", not counted in latency). For clean memory
+   numbers, relaunch the app between models.
 7. On the Mac:
    ```sh
    python3 model-ios/benchmark/iphone_results.py import ~/Downloads/l0_fp32_iphone_coreml-all.zip
    python3 model-ios/benchmark/iphone_results.py import ~/Downloads/l0_fp16_iphone_coreml-all.zip
+   python3 model-ios/benchmark/iphone_results.py import ~/Downloads/l0_int8_iphone_coreml-all.zip
    python3 model-ios/benchmark/iphone_results.py agree l0_fp16_iphone_coreml-all l0_fp32_iphone_coreml-all
+   python3 model-ios/benchmark/iphone_results.py agree l0_int8_iphone_coreml-all l0_fp32_iphone_coreml-all
    python3 model-ios/benchmark/iphone_results.py table
    ```
    `import` fails if any IoU or summary number the app reported does not match its masks.

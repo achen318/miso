@@ -20,8 +20,7 @@ struct StudioView: View {
         NavigationStack {
             VStack(spacing: 16) {
                 HStack {
-                    Label("LIVE CORE ML", systemImage: "cpu")
-                        .font(.caption.weight(.semibold))
+                    modelMenu
                     Spacer()
                     if let photo = model.photo {
                         Text("\(photo.pixels.width) × \(photo.pixels.height)")
@@ -126,6 +125,7 @@ struct StudioView: View {
                         }
                         .disabled(model.isImporting || exporter.isExporting)
                         Button("Run benchmark", systemImage: "speedometer") {
+                            model.releaseModels()
                             showBenchmark = true
                         }
                         .disabled(model.isPredicting || exporter.isExporting)
@@ -158,7 +158,7 @@ struct StudioView: View {
                 }
             }
             .sheet(isPresented: $showBenchmark) {
-                BenchmarkView()
+                BenchmarkView(initialVariant: model.variant)
             }
             .photosPicker(isPresented: $showPhotoLibrary, selection: $pickedPhoto,
                           matching: .images, preferredItemEncoding: .current)
@@ -238,6 +238,36 @@ struct StudioView: View {
             return
         }
         showCamera = true
+    }
+
+    /// Shows which export is segmenting and lets the user switch to another bundled one.
+    private var modelMenu: some View {
+        Menu {
+            Picker("Model", selection: Binding(
+                get: { model.variant?.id ?? "" },
+                set: { id in
+                    if let picked = model.variants.first(where: { $0.id == id }) { model.select(picked) }
+                }
+            )) {
+                ForEach(model.variants) { variant in
+                    VStack {
+                        Text(variant.title)
+                        Text(variant.detail)
+                    }
+                    .tag(variant.id)
+                }
+            }
+        } label: {
+            HStack(spacing: 4) {
+                Label("LIVE CORE ML · \(model.variant?.title ?? "NO MODEL")", systemImage: "cpu")
+                Image(systemName: "chevron.up.chevron.down").imageScale(.small)
+            }
+            .font(.caption.weight(.semibold))
+            .foregroundStyle(MISOTheme.text)
+        }
+        .disabled(model.variants.count < 2 || model.isPredicting || model.isImporting || exporter.isExporting)
+        .accessibilityLabel("Model: \(model.variant?.title ?? "none"). Choose another model")
+        .accessibilityIdentifier("modelPicker")
     }
 
     @ViewBuilder

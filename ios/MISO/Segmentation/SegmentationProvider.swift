@@ -39,7 +39,7 @@ enum MISOError: LocalizedError {
         case .assetMissing(let name): return "The bundled asset \(name) is missing."
         case .invalidPhoto: return "This photo could not be decoded. Try another image."
         case .missingModels:
-            return "Core ML models are missing. Add ImageEncoder.mlpackage and MaskDecoder.mlpackage from model-ios/exports to the MISO target. Segmentation requires both models."
+            return "No Core ML models are bundled. Export at least one with python3 model-ios/convert_coreml.py (it writes to model-ios/exports, which the app bundles), then rebuild."
         case .modelIncompatible(let detail):
             return "The bundled Core ML models don't match MISO's EfficientViT-SAM contract. \(detail) Re-export them with model-ios/convert_coreml.py."
         case .inferenceFailed(let detail):

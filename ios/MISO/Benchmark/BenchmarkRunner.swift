@@ -6,6 +6,7 @@ import UniformTypeIdentifiers
 
 /// Settings chosen on the benchmark screen.
 struct BenchmarkOptions: Sendable {
+    var variant: ModelVariant?
     var computeUnits: MLComputeUnits = .all
     var tag: String = ""
 
@@ -79,6 +80,13 @@ struct BenchmarkReport: Sendable {
     let conditions: Conditions
     /// Temporary folder holding masks/<image>_<ann>.png, written during the run.
     let outputFolder: URL
+    /// Export folder (e.g. efficientvit-sam-l0-int8); `precision` holds its variant name.
+    var exportFolder: String? = nil
+    /// Precision Core ML computes in, and how the weights are stored.
+    var computePrecision: String? = nil
+    var weights: String? = nil
+    /// On-device compilation of the .mlpackage files; nil when a cached build was reused.
+    var modelCompileMs: Double? = nil
 
     var accuracy: [String: BenchmarkMetrics.Group] { BenchmarkMetrics.accuracy(objects) }
     var agreement: BenchmarkMetrics.Agreement? { BenchmarkMetrics.agreement(objects) }
@@ -129,14 +137,18 @@ final class BenchmarkRunner: @unchecked Sendable {
         try FileManager.default.createDirectory(at: maskFolder, withIntermediateDirectories: true)
 
         // Model load (first load includes on-device specialization); not part of mask timings.
-        report("Loading models", 0)
+        report("Loading models (the first run of a model also compiles it)", 0)
         let beforeLoad = LiveCoreMLProvider.memoryFootprint()
-        let provider = LiveCoreMLProvider(bundle: bundle, computeUnits: options.computeUnits)
-        let loadMs = try await provider.prepare()
+        guard let variant = options.variant else { throw MISOError.missingModels }
+        let provider = LiveCoreMLProvider(variant: variant, computeUnits: options.computeUnits)
+        let loadTiming = try await provider.prepare()
         let afterLoad = LiveCoreMLProvider.memoryFootprint()
         let descriptions = try await provider.modelDescriptions()
-        let sizes = Self.modelSizes(provider.compiledModelURLs())
-        let (precision, precisionSource) = Self.precision(descriptions.encoder, totalMiB: sizes.values.reduce(0, +))
+        let sizes = Self.modelSizes(await provider.compiledModelURLs())
+        let metadata = descriptions.encoder.metadata[.creatorDefinedKey] as? [String: String]
+        let (precision, precisionSource) = metadata?["variant"] != nil
+            ? (variant.variant, "model metadata")
+            : Self.precision(descriptions.encoder, totalMiB: sizes.values.reduce(0, +))
         let modelName = (descriptions.encoder.metadata[.creatorDefinedKey] as? [String: String])?["model"]
             ?? "efficientvit-sam-l0"
         var sampledMax = afterLoad?.current ?? 0
@@ -228,7 +240,7 @@ final class BenchmarkRunner: @unchecked Sendable {
 
         let end = LiveCoreMLProvider.memoryFootprint()
         return BenchmarkReport(
-            tag: options.tag.isEmpty ? "l0_\(precision)" : options.tag,
+            tag: options.tag.isEmpty ? "\(variant.modelShortName.lowercased())_\(precision)" : options.tag,
             model: modelName, precision: precision, precisionSource: precisionSource,
             computeUnits: BenchmarkOptions.label(options.computeUnits),
             hardware: Self.hardwareIdentifier(), osVersion: info.operatingSystemVersionString,
@@ -236,13 +248,14 @@ final class BenchmarkRunner: @unchecked Sendable {
             manifest: testSet.manifest, manifestMeta: testSet.manifestMeta,
             referenceTag: testSet.reference?.tag, referenceFolder: testSet.reference?.folder,
             referenceAccuracy: testSet.reference?.accuracy, counts: testSet.counts,
-            objects: results, timings: timings, modelLoadMs: loadMs, modelSizesMiB: sizes,
+            objects: results, timings: timings, modelLoadMs: loadTiming?.loadMs, modelSizesMiB: sizes,
             memory: .init(beforeLoadMiB: beforeLoad?.current, afterLoadMiB: afterLoad?.current,
                           sampledMaxMiB: sampledMax, processPeakMiB: end?.peak),
             conditions: .init(thermalStart: thermalStart, thermalEnd: noteThermal(), thermalWorst: worstThermal,
                               lowPowerStart: lowPowerStart, lowPowerEnd: info.isLowPowerModeEnabled,
                               debugBuild: Self.isDebugBuild),
-            outputFolder: output)
+            outputFolder: output, exportFolder: variant.id, computePrecision: variant.computePrecision,
+            weights: variant.weights, modelCompileMs: loadTiming?.compileMs)
     }
 
     // MARK: - Helpers
@@ -306,7 +319,9 @@ final class BenchmarkRunner: @unchecked Sendable {
                     bytes += (try? file.resourceValues(forKeys: [.fileSizeKey]).fileSize) ?? 0
                 }
             }
-            sizes[url.deletingPathExtension().lastPathComponent] = Double(bytes) / 1_048_576
+            // Compiled models are cached as <Name>-<hash>.mlmodelc.
+            let name = url.deletingPathExtension().lastPathComponent
+            sizes[name.components(separatedBy: "-").first ?? name] = Double(bytes) / 1_048_576
         }
         return sizes
     }

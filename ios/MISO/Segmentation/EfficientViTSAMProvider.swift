@@ -139,25 +139,20 @@ enum MaskPostprocessor {
     }
 }
 
-/// Runs EfficientViT-SAM on device with Core ML. The image encoder runs once per
-/// photo; later prompts on the same photo reuse the cached embedding and run
-/// only the decoder.
+/// Runs one EfficientViT-SAM export (a `ModelVariant`) on device with Core ML. The image
+/// encoder runs once per photo; later prompts on the same photo reuse the cached embedding
+/// and run only the decoder. The bundled .mlpackage files are compiled on first use.
 actor LiveCoreMLProvider: SegmentationProvider {
-    static let encoderName = "ImageEncoder"
-    static let decoderName = "MaskDecoder"
-
-    /// nil when both compiled models are in the app bundle.
-    static var availabilityError: MISOError? {
-        modelURL(encoderName) == nil || modelURL(decoderName) == nil ? .missingModels : nil
-    }
-
-    private static func modelURL(_ name: String, bundle: Bundle = .main) -> URL? {
-        bundle.url(forResource: name, withExtension: "mlmodelc")
+    /// Time spent getting the models ready (compile is nil when the cached build was reused).
+    struct LoadTiming: Sendable {
+        let compileMs: Double?
+        let loadMs: Double
     }
 
     private struct Models {
         let encoder: MLModel
         let decoder: MLModel
+        let compiledURLs: [URL]
     }
 
     private struct CachedEmbedding {
@@ -165,14 +160,16 @@ actor LiveCoreMLProvider: SegmentationProvider {
         let embeddings: MLMultiArray
     }
 
-    private let bundle: Bundle
+    nonisolated let variant: ModelVariant?
     private let computeUnits: MLComputeUnits
     private var models: Models?
+    private var lastLoad: LoadTiming?
     private var cache: CachedEmbedding?
     private let logger = Logger(subsystem: "com.achen318.miso", category: "LiveCoreML")
 
-    init(bundle: Bundle = .main, computeUnits: MLComputeUnits = .all) {
-        self.bundle = bundle
+    /// `variant` nil means no model is available; every prediction then fails with `.missingModels`.
+    init(variant: ModelVariant?, computeUnits: MLComputeUnits = .all) {
+        self.variant = variant
         self.computeUnits = computeUnits
     }
 
@@ -192,12 +189,11 @@ actor LiveCoreMLProvider: SegmentationProvider {
         return (result.prediction, result.binaryMask ?? [], result.postprocessMilliseconds)
     }
 
-    /// Loads the models if needed. Returns the load time in ms, or nil if already loaded.
-    func prepare() async throws -> Double? {
+    /// Loads the models if needed. Returns the compile/load times, or nil if already loaded.
+    func prepare() async throws -> LoadTiming? {
         if models != nil { return nil }
-        let start = ProcessInfo.processInfo.systemUptime
         _ = try await loadModels()
-        return (ProcessInfo.processInfo.systemUptime - start) * 1000
+        return lastLoad
     }
 
     /// Descriptions and metadata of the loaded models (loads them if needed).
@@ -206,9 +202,9 @@ actor LiveCoreMLProvider: SegmentationProvider {
         return (models.encoder.modelDescription, models.decoder.modelDescription)
     }
 
-    /// URLs of the compiled models in the bundle, for size reporting.
-    nonisolated func compiledModelURLs() -> [URL] {
-        [Self.encoderName, Self.decoderName].compactMap { Self.modelURL($0, bundle: bundle) }
+    /// URLs of the compiled models (after loading), for size reporting.
+    func compiledModelURLs() -> [URL] {
+        models?.compiledURLs ?? []
     }
 
     private func run(photo: SourcePhoto, prompt: ImagePrompt, keepBinaryMask: Bool)
@@ -283,7 +279,7 @@ actor LiveCoreMLProvider: SegmentationProvider {
         let encoderLog = encoderMs ?? 0
         let scoreLog = score ?? -1
         logger.info("\(phase, privacy: .public): total \(total, format: .fixed(precision: 1)) ms | encoder \(encoderLog, format: .fixed(precision: 1)) ms | decoder \(decoderMs, format: .fixed(precision: 1)) ms | postprocess \(postMs, format: .fixed(precision: 1)) ms | image \(width)x\(height) | coverage \(mask.coverage, format: .fixed(precision: 3)) | predicted IoU \(scoreLog, format: .fixed(precision: 3)) | footprint \(footprint, format: .fixed(precision: 0)) MB")
-        let prediction = MaskPrediction(alphaMask: mask.image, label: "EfficientViT-SAM",
+        let prediction = MaskPrediction(alphaMask: mask.image, label: "EfficientViT-SAM \(variant?.title ?? "")",
                                         cacheHit: encoderMs == nil, milliseconds: total,
                                         encoderMilliseconds: encoderMs, decoderMilliseconds: decoderMs,
                                         predictedIoU: score.map { Double($0) })
@@ -294,19 +290,22 @@ actor LiveCoreMLProvider: SegmentationProvider {
 
     private func loadModels() async throws -> Models {
         if let models { return models }
-        guard let encoderURL = Self.modelURL(Self.encoderName, bundle: bundle),
-              let decoderURL = Self.modelURL(Self.decoderName, bundle: bundle) else {
-            throw MISOError.missingModels
-        }
+        guard let variant else { throw MISOError.missingModels }
+        let encoderFile = try await ModelCompiler.compiledModel(for: variant.encoderPackage, variantID: variant.id)
+        let decoderFile = try await ModelCompiler.compiledModel(for: variant.decoderPackage, variantID: variant.id)
+        let compileMs: Double? = encoderFile.compileMs == nil && decoderFile.compileMs == nil
+            ? nil : (encoderFile.compileMs ?? 0) + (decoderFile.compileMs ?? 0)
         let start = ProcessInfo.processInfo.systemUptime
         let configuration = MLModelConfiguration()
         configuration.computeUnits = computeUnits
-        let encoder = try await MLModel.load(contentsOf: encoderURL, configuration: configuration)
-        let decoder = try await MLModel.load(contentsOf: decoderURL, configuration: configuration)
+        let encoder = try await MLModel.load(contentsOf: encoderFile.url, configuration: configuration)
+        let decoder = try await MLModel.load(contentsOf: decoderFile.url, configuration: configuration)
         try Self.validate(encoder: encoder, decoder: decoder)
         let elapsed = (ProcessInfo.processInfo.systemUptime - start) * 1000
-        logger.info("Loaded Core ML models in \(elapsed, format: .fixed(precision: 1)) ms (not counted in mask timings)")
-        let loaded = Models(encoder: encoder, decoder: decoder)
+        let compileLog = compileMs ?? 0
+        logger.info("\(variant.id, privacy: .public): compiled in \(compileLog, format: .fixed(precision: 1)) ms, loaded in \(elapsed, format: .fixed(precision: 1)) ms (not counted in mask timings)")
+        let loaded = Models(encoder: encoder, decoder: decoder, compiledURLs: [encoderFile.url, decoderFile.url])
+        lastLoad = LoadTiming(compileMs: compileMs, loadMs: elapsed)
         models = loaded
         return loaded
     }

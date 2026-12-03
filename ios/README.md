@@ -86,24 +86,21 @@ EfficientViT-SAM encoder and decoder produced by `model-ios/convert_coreml.py`.
 
 To enable it:
 
-1. Run `python3 model-ios/convert_coreml.py` from the repository root, or download
-   the FP32 packages into `model-ios/exports/efficientvit-sam-l0-fp32/`.
-2. Open the Xcode project. Its **Core ML Models** group already references
-   `ImageEncoder.mlpackage` and `MaskDecoder.mlpackage` in that folder by relative
-   path. Both are app compilation inputs: Xcode automatically compiles and bundles
-   them as `.mlmodelc`. No dragging, copying, or target-membership setup is needed.
-   The large packages remain gitignored; only their project references are committed.
-   Missing packages cause a build error. Keep `ios/` and `model-ios/` side by side.
-3. Run the app, then tap or draw a box. Live Core ML is the only segmentation mode.
+1. Export at least one model from the repository root, e.g.
+   `python3 model-ios/convert_coreml.py` (FP32) and `--precision fp16` (FP16). The
+   team's compressed variants come from `python3 model-ios/build_variants.py --team-repo
+   <checkout of the tracey branch> --export` (INT8 and INT4-mixed; see `model-ios/README.md`).
+2. Open the Xcode project. The `exports` folder reference bundles **every** folder of
+   `model-ios/exports/` that has `ImageEncoder.mlpackage`, `MaskDecoder.mlpackage` and
+   `model_config.json`. Nothing else to add: export a model, rebuild, and it shows up.
+   Delete an export folder to leave it out of the app. Keep `ios/` and `model-ios/`
+   side by side.
+3. Run the app. The **LIVE CORE ML · L0 · FP32** label at the top is a menu: pick the model
+   to segment with. The choice is remembered. Switching keeps the photo and clears the mask.
 
-If updating a Mac checkout with manually added model references, use this updated
-`MISO.xcodeproj/project.pbxproj` rather than adding a second pair of references.
-Back up your local project first and reselect your signing team afterward if
-needed. Existing FP32 packages in the expected folder need no re-export.
-Remove `ReferenceMask.png` from disk if it remains; it is no longer used.
-
-`--precision fp16` creates a separate, smaller export. The app project deliberately
-references FP32 by default; creating FP16 exports does not switch the app to them.
+The packages are bundled as-is and compiled on the phone the first time each model is
+used (a few seconds; the compiled copy is cached in Application Support and rebuilt
+automatically when an export changes). INT4 exports need iOS 18 or later.
 
 What the provider does. These steps match the official predictor at mask IoU 1.0 in
 `model-ios/make_fixture.py`, and `SAMContractTests` checks the Swift math against PyTorch.
@@ -133,8 +130,8 @@ The top-left menu's **Run benchmark** runs the team's COCO benchmark (100 images
 prompts) with live Core ML and shows accuracy, agreement with the GPU FP32 run, latency,
 size and memory. **Save / Export** shares the results in the GPU run format. Run
 `python3 model-ios/benchmark/prepare_testset.py` before building so the test images are
-bundled, and use a Release build. `python3 ios/scripts/use_model.py fp16|fp32` switches the
-bundled models. Full steps: `model-ios/benchmark/README.md`.
+bundled, and use a Release build. The benchmark screen has its own **Model** picker
+(starts on the model you are segmenting with). Full steps: `model-ios/benchmark/README.md`.
 
 ## Acceptance evidence
 
