@@ -148,6 +148,25 @@ def set_attention_eps(sam, eps: float) -> int:
     return count
 
 
+def keep_fp32(op) -> bool:
+    """Ops the FP16 encoder still computes in FP32: LiteMLA's linear attention and the final
+    LayerNorm. MIT's code casts the attention to float32 under fp16 (ops.py relu_linear_att);
+    its v·kᵀ·q sums and normaliser get tiny (~1e-4 on the sample photo) and eps (1e-15) is 0
+    in fp16, so on the Neural Engine, which flushes fp16 subnormals to zero, the division
+    turns into 0/0."""
+    if op.op_type in ("matmul", "real_div", "reduce_mean", "sqrt"):
+        return True
+    if op.op_type == "slice_by_index":
+        source = op.x.op
+        return source is not None and source.op_type == "matmul"
+    if op.op_type == "add":
+        for value in (op.x, op.y):
+            const = value.val if value.op is not None and value.op.op_type == "const" else None
+            if const is not None and np.size(const) == 1 and 0 < abs(float(np.asarray(const).ravel()[0])) < 1e-3:
+                return True  # the attention's "+ eps"
+    return False
+
+
 def _on_grid(w: np.ndarray, bits: int, block) -> bool:
     """True if w is symmetric `bits`-bit quantized with one scale (= max|w| / qmax) per
     output channel, or per `block` consecutive weights of an output channel (compress.py's
@@ -232,16 +251,28 @@ def model_config(sam, model_name: str, precision: str) -> dict:
 
 
 def convert(model_name: str, checkpoint: str, precision: str, output_dir: str, variant: str,
-            compress: bool = False, eps=None) -> None:
+            compress: bool = False, eps=None, fp32_attention: bool = False) -> None:
     sam = load_sam(model_name, checkpoint)
     if eps is not None:
         print(f"      LiteMLA eps set to {eps:g} in {set_attention_eps(sam, eps)} attention blocks")
     cfg = model_config(sam, model_name, precision)
     weights = "int4/int8" if compress else precision
+    from efficientvit.models.nn.ops import LiteMLA
+    model_eps = sorted({m.eps for m in sam.modules() if isinstance(m, LiteMLA)})
     cfg.update(variant=variant, checkpoint=os.path.basename(checkpoint), weights=weights,
-               attention_eps=eps if eps is not None else 1e-15)
+               attention_eps=model_eps[0] if len(model_eps) == 1 else model_eps,
+               fp32_attention=fp32_attention and precision == "fp16", decoder_precision="fp32")
     size = cfg["encoder_input_size"]
-    compute_precision = ct.precision.FLOAT16 if precision == "fp16" else ct.precision.FLOAT32
+    # Encoder: all FP16 by default (the team's fix is LiteMLA eps=1e-4 in the vendored repo,
+    # so the attention's "+ eps" survives FP16). --fp32-attention keeps the keep_fp32 ops in FP32.
+    if precision != "fp16":
+        encoder_precision = ct.precision.FLOAT32
+    elif fp32_attention:
+        encoder_precision = ct.transform.FP16ComputePrecision(op_selector=lambda op: not keep_fp32(op))
+    else:
+        encoder_precision = ct.precision.FLOAT16
+    if precision == "fp16":
+        print(f"      LiteMLA eps = {cfg['attention_eps']} (FP16 needs >= ~6e-5; the repo default was 1e-15)")
     target = ct.target.iOS18 if compress else ct.target.iOS17  # int4 / per-block scales need iOS 18
     metadata = {"model": model_name, "precision": precision, "variant": variant, "weights": weights}
     os.makedirs(output_dir, exist_ok=True)
@@ -263,9 +294,10 @@ def convert(model_name: str, checkpoint: str, precision: str, output_dir: str, v
     encoder_ml = ct.convert(
         traced_encoder,
         inputs=[ct.ImageType(name="image", shape=image.shape, color_layout=ct.colorlayout.RGB, scale=1.0)],
-        outputs=[ct.TensorType(name="image_embeddings")],
+        # FP32 output so the decoder's FP32 input takes it as-is.
+        outputs=[ct.TensorType(name="image_embeddings", dtype=np.float32)],
         minimum_deployment_target=target,
-        compute_precision=compute_precision,
+        compute_precision=encoder_precision,
     )
     if compress:
         encoder_ml, cfg["compressed_weights"] = compress_grid_weights(encoder_ml)
@@ -290,7 +322,11 @@ def convert(model_name: str, checkpoint: str, precision: str, output_dir: str, v
         ],
         outputs=[ct.TensorType(name="masks"), ct.TensorType(name="iou_predictions")],
         minimum_deployment_target=target,
-        compute_precision=compute_precision,
+        # Always FP32: the decoder is small (one run per tap), and its softmax attention over
+        # 4096 tokens and LayerNorms are where an all-FP16 Neural Engine run loses precision
+        # (PyTorch's FP16 CPU kernels accumulate those in FP32, so a PyTorch simulation can't
+        # show it). The FP16 exports first gave partial/noisy masks on the iPhone.
+        compute_precision=ct.precision.FLOAT32,
     )
     decoder_ml.short_description = (
         f"{model_name} mask decoder. Points are in the {cfg['prompt_input_size']}-long-side prompt frame; "
@@ -315,7 +351,9 @@ def main() -> None:
     parser.add_argument("--precision", default="fp32", choices=["fp32", "fp16"], help="compute precision")
     parser.add_argument("--compress", action="store_true", help="store on-grid weights as real int8 / int4 (see above)")
     parser.add_argument("--variant", help="name shown in the app and used for the folder (default: the precision)")
-    parser.add_argument("--eps", type=float, help="override LiteMLA's attention eps (default: keep the repo's 1e-15)")
+    parser.add_argument("--eps", type=float, help="override LiteMLA's attention eps (default: the vendored repo's value)")
+    parser.add_argument("--fp32-attention", action="store_true",
+                        help="FP16 only: keep LiteMLA linear attention + final LayerNorm in FP32")
     parser.add_argument("--output-dir", help="Default: model-ios/exports/<model>-<variant>")
     args = parser.parse_args()
     checkpoint = args.checkpoint or DEFAULT_CHECKPOINTS[args.model]
@@ -323,7 +361,7 @@ def main() -> None:
     if args.compress and not args.variant:
         parser.error("--compress needs --variant (e.g. int8 or int4mixed)")
     output_dir = args.output_dir or os.path.join(REPO_ROOT, "model-ios", "exports", f"{args.model}-{variant}")
-    convert(args.model, checkpoint, args.precision, output_dir, variant, args.compress, args.eps)
+    convert(args.model, checkpoint, args.precision, output_dir, variant, args.compress, args.eps, args.fp32_attention)
 
 
 if __name__ == "__main__":

@@ -7,7 +7,10 @@ final class BenchmarkModel: ObservableObject {
     @Published private(set) var testSet: BenchmarkTestSet?
     @Published private(set) var loadError: String?
     let variants: [ModelVariant]
-    @Published var variant: ModelVariant?
+    /// Picking a model resets the compute units to that model's preferred chips.
+    @Published var variant: ModelVariant? {
+        didSet { if variant?.id != oldValue?.id { computeUnits = variant?.preferredComputeUnits ?? .all } }
+    }
     @Published var computeUnits: MLComputeUnits = .all
     @Published var tag = ""
     @Published private(set) var isRunning = false
@@ -25,6 +28,7 @@ final class BenchmarkModel: ObservableObject {
     init(initialVariant: ModelVariant?, variants: [ModelVariant] = ModelCatalog.variants()) {
         self.variants = variants
         self.variant = variants.first { $0.id == initialVariant?.id } ?? variants.first
+        self.computeUnits = variant?.preferredComputeUnits ?? .all
         Task { await loadTestSet() }
     }
 

@@ -240,33 +240,55 @@ struct StudioView: View {
         showCamera = true
     }
 
-    /// Shows which export is segmenting and lets the user switch to another bundled one.
+    /// Shows which export and chips are segmenting and lets the user switch either.
     private var modelMenu: some View {
         Menu {
-            Picker("Model", selection: Binding(
-                get: { model.variant?.id ?? "" },
-                set: { id in
-                    if let picked = model.variants.first(where: { $0.id == id }) { model.select(picked) }
-                }
-            )) {
-                ForEach(model.variants) { variant in
-                    VStack {
-                        Text(variant.title)
-                        Text(variant.detail)
+            Section("Model") {
+                Picker("Model", selection: Binding(
+                    get: { model.variant?.id ?? "" },
+                    set: { id in
+                        if let picked = model.variants.first(where: { $0.id == id }) { model.select(picked) }
                     }
-                    .tag(variant.id)
+                )) {
+                    ForEach(model.variants) { variant in
+                        VStack {
+                            Text(variant.title)
+                            Text(variant.detail)
+                        }
+                        .tag(variant.id)
+                    }
+                }
+            }
+            Section("Compute") {
+                Picker("Compute", selection: Binding(
+                    get: { model.compute },
+                    set: { model.select(compute: $0) }
+                )) {
+                    ForEach(ComputeChoice.allCases) { choice in
+                        VStack {
+                            Text(choice.label)
+                            if choice == .auto {
+                                Text("FP16 models on GPU, others on All")
+                            } else if (choice == .cpuAndNeuralEngine || choice == .all)
+                                        && model.variant?.computePrecision == "fp16" {
+                                Text("FP16 masks are wrong on the Neural Engine")
+                            }
+                        }
+                        .tag(choice)
+                    }
                 }
             }
         } label: {
             HStack(spacing: 4) {
-                Label("LIVE CORE ML · \(model.variant?.title ?? "NO MODEL")", systemImage: "cpu")
+                Label("LIVE CORE ML · \(model.variant?.title ?? "NO MODEL") · \(model.computeShortName)",
+                      systemImage: "cpu")
                 Image(systemName: "chevron.up.chevron.down").imageScale(.small)
             }
             .font(.caption.weight(.semibold))
             .foregroundStyle(MISOTheme.text)
         }
-        .disabled(model.variants.count < 2 || model.isPredicting || model.isImporting || exporter.isExporting)
-        .accessibilityLabel("Model: \(model.variant?.title ?? "none"). Choose another model")
+        .disabled(model.variants.isEmpty || model.isPredicting || model.isImporting || exporter.isExporting)
+        .accessibilityLabel("Model: \(model.variant?.title ?? "none"), compute \(model.compute.label). Choose another model or compute")
         .accessibilityIdentifier("modelPicker")
     }
 

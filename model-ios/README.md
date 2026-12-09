@@ -22,6 +22,7 @@ curl -L -o model-ios/checkpoints/efficientvit_sam_l0.pt \
 | `build_variants.py` | Linux or macOS | Rebuilds the team's compressed weights (`model/compress.py` on the `tracey` branch, final INT8 and INT4-mixed recipes) into `checkpoints/variants/`, checks them against the recorded recipes, and with `--export` converts them. |
 | `make_fixture.py` | Linux or macOS | Runs the app's pre- and post-processing in PyTorch and compares masks with `EfficientViTSamPredictor`. Writes test fixtures to `fixtures/<image>/`. |
 | `benchmark/` | Mac + iPhone | On-device version of the team's GPU benchmark (100 COCO images, 262 prompts). See `benchmark/README.md`. |
+| `diagnose_fp16.py` | `export`: any OS; `run`: **macOS only** | Finds where the FP16 encoder goes wrong. `export` writes `debug/` (encoder probes with an output after every block and each attention denominator, FP16 and FP32, plus PyTorch reference values). `run` executes them on CPU, GPU, Neural Engine and all, and prints the error per layer and per chip. |
 | `validate_coreml.py` | **macOS only** | Runs the `.mlpackage` files and reports embedding error, mask IoU against PyTorch, and median encoder and decoder latency. Option: `--compute-units all\|cpu\|gpu\|ane`. |
 
 ## Results so far (Linux, 2 Dec 2026)
@@ -58,11 +59,21 @@ the 34 on-grid layers as real int8 (and 14 as int4 for int4mixed); decompressing
 gives back the original values (max change 1e-3 of the layer's max, i.e. fp16 rounding).
 Compute is FP16. The prompt encoder and mask decoder are not compressed.
 
-FP16 note: LiteMLA's eps (1e-15) underflows in FP16. `diag_fp16.py` shows that PyTorch
-FP16 then returns NaN. Core ML's converter instead stores it as the smallest FP16 value
-(6e-8), so the exports don't divide by zero, but the Neural Engine may still flush it to 0.
-If FP16/INT8 masks on the phone come out empty or garbage, re-export with `--eps 1e-4`
-(Tracey's fix; 97% agreement in her FP16 simulation).
+FP16 note: LiteMLA's attention divides by a sum plus eps. MIT's default eps (1e-15) is 0 in
+FP16, so on the Neural Engine the division can become 0/0, and the first FP16 / INT8 / INT4
+exports gave broken masks on the iPhone (FP32 was fine). Tracey's fix on `main` sets eps to
+1e-4 in the vendored `efficientvit/` (97% agreement in her FP16 simulation), and
+`convert_coreml.py` uses the repo's value. FP16-compute exports now run the whole encoder in
+FP16 with eps 1e-4 and the mask decoder in FP32. `--fp32-attention` keeps the attention in FP32
+instead (an earlier attempt, which did not fix the phone on its own). `int8-fp32` and
+`int4mixed-fp32` store the compressed weights but compute in FP32; they work on the iPhone.
+
+Root cause (`diagnose_fp16.py run` on an M-series Mac, 3 Dec 2026): FP16 is fine on the CPU and
+GPU (GPU embedding error 3%, mask IoU 1.000 vs PyTorch) and fails only on the **Neural Engine**
+(embedding error 147%, tap-on-orange IoU 0.10). The error is already 4× the GPU's after the first
+stage-3 MBConv block and grows through every later block, so it is not the attention eps. The
+app therefore runs FP16-compute models on CPU + GPU by default (the benchmark can still pick the
+Neural Engine).
 
 ## Contract the Swift provider must follow
 

@@ -27,7 +27,8 @@ struct ModelVariant: Identifiable, Hashable, Sendable {
 
     /// "L0 · INT8"
     var title: String {
-        let names = ["fp32": "FP32", "fp16": "FP16", "int8": "INT8", "int4mixed": "INT4 mixed"]
+        let names = ["fp32": "FP32", "fp16": "FP16", "int8": "INT8", "int4mixed": "INT4 mixed",
+                     "int8-fp32": "INT8 · FP32 compute", "int4mixed-fp32": "INT4 mixed · FP32 compute"]
         return "\(modelShortName) · \(names[variant] ?? variant.uppercased())"
     }
 
@@ -36,11 +37,17 @@ struct ModelVariant: Identifiable, Hashable, Sendable {
         weights == computePrecision ? "\(weights) weights and compute" : "\(weights) weights · \(computePrecision) compute"
     }
 
+    /// Chips to run on by default. FP16-compute models give wrong masks on the Neural Engine
+    /// (diagnose_fp16.py: the encoder's error grows from stage 3 on, embedding error 147% vs 3% on
+    /// the GPU), so they run on the GPU, which still computes in FP16. FP32 models never use the
+    /// Neural Engine anyway (it is FP16 only).
+    var preferredComputeUnits: MLComputeUnits { computePrecision == "fp16" ? .cpuAndGPU : .all }
+
     /// Default benchmark run name, e.g. "l0_int8".
-    var runTag: String { "\(modelShortName.lowercased())_\(variant)" }
+    var runTag: String { "\(modelShortName.lowercased())_\(variant.replacingOccurrences(of: "-", with: "_"))" }
 
     fileprivate var sortKey: (Int, String) {
-        let order = ["fp32", "fp16", "int8", "int4mixed"]
+        let order = ["fp32", "fp16", "int8", "int4mixed", "int8-fp32", "int4mixed-fp32"]
         return (order.firstIndex(of: variant) ?? order.count, id)
     }
 }
@@ -86,6 +93,52 @@ enum ModelCatalog {
     static func saveSelection(_ variant: ModelVariant) {
         UserDefaults.standard.set(variant.id, forKey: selectionKey)
     }
+}
+
+/// Which chips Core ML may use for segmenting (MLModelConfiguration.computeUnits). The CPU is
+/// always allowed as a fallback; Core ML places each layer itself within the allowed set.
+enum ComputeChoice: String, CaseIterable, Identifiable, Sendable {
+    /// The model's preferred chips: CPU + GPU for FP16-compute models, All otherwise.
+    case auto, all, cpuAndNeuralEngine, cpuAndGPU, cpuOnly
+
+    var id: String { rawValue }
+
+    var label: String {
+        switch self {
+        case .auto: return "Auto"
+        case .all: return "All (Core ML picks)"
+        case .cpuAndNeuralEngine: return "CPU + Neural Engine"
+        case .cpuAndGPU: return "CPU + GPU"
+        case .cpuOnly: return "CPU only"
+        }
+    }
+
+    func units(for variant: ModelVariant?) -> MLComputeUnits {
+        switch self {
+        case .auto: return variant?.preferredComputeUnits ?? .all
+        case .all: return .all
+        case .cpuAndNeuralEngine: return .cpuAndNeuralEngine
+        case .cpuAndGPU: return .cpuAndGPU
+        case .cpuOnly: return .cpuOnly
+        }
+    }
+
+    /// Short name of the chips actually used, e.g. "GPU" for Auto on an FP16 model.
+    static func shortName(_ units: MLComputeUnits) -> String {
+        switch units {
+        case .all: return "ALL"
+        case .cpuAndNeuralEngine: return "NE"
+        case .cpuAndGPU: return "GPU"
+        case .cpuOnly: return "CPU"
+        @unknown default: return "?"
+        }
+    }
+
+    private static let key = "MISO.computeChoice"
+    static var saved: ComputeChoice {
+        UserDefaults.standard.string(forKey: key).flatMap(ComputeChoice.init(rawValue:)) ?? .auto
+    }
+    func save() { UserDefaults.standard.set(rawValue, forKey: Self.key) }
 }
 
 /// Compiles bundled .mlpackage files on device once and keeps the .mlmodelc in

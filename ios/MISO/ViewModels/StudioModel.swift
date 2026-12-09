@@ -1,3 +1,4 @@
+import CoreML
 import Combine
 import Foundation
 import PhotosUI
@@ -15,6 +16,12 @@ final class StudioModel: ObservableObject {
     /// Bundled exports the user can pick from, and the one used for segmenting.
     let variants: [ModelVariant]
     @Published private(set) var variant: ModelVariant?
+    /// Chips Core ML may use (Auto = the model's preferred ones). Saved across launches.
+    @Published private(set) var compute: ComputeChoice
+    /// The compute units in effect for the current model.
+    var computeUnits: MLComputeUnits { compute.units(for: variant) }
+    /// "GPU", "NE", "ALL" or "CPU", for the model menu label.
+    var computeShortName: String { ComputeChoice.shortName(computeUnits) }
 
     private var live: any SegmentationProvider
     /// False when a test injects its own provider; then the model can't be switched.
@@ -28,7 +35,9 @@ final class StudioModel: ObservableObject {
         self.variants = variants
         let selected = ModelCatalog.savedSelection(in: variants)
         self.variant = selected
-        self.live = live ?? LiveCoreMLProvider(variant: selected)
+        let compute = ComputeChoice.saved
+        self.compute = compute
+        self.live = live ?? LiveCoreMLProvider(variant: selected, computeUnits: compute.units(for: selected))
         self.ownsProvider = live == nil
         if loadSample {
             Task { await useSample() }
@@ -41,7 +50,17 @@ final class StudioModel: ObservableObject {
         guard ownsProvider, newVariant != variant, !isPredicting else { return }
         ModelCatalog.saveSelection(newVariant)
         variant = newVariant
-        live = LiveCoreMLProvider(variant: newVariant)
+        live = LiveCoreMLProvider(variant: newVariant, computeUnits: computeUnits)
+        clearSelection()
+    }
+
+    /// Switch the chips Core ML may use. Reloads the model on the next tap; the selection is
+    /// cleared because its mask came from the previous setting.
+    func select(compute newCompute: ComputeChoice) {
+        guard ownsProvider, newCompute != compute, !isPredicting else { return }
+        newCompute.save()
+        compute = newCompute
+        live = LiveCoreMLProvider(variant: variant, computeUnits: computeUnits)
         clearSelection()
     }
 
@@ -49,7 +68,7 @@ final class StudioModel: ObservableObject {
     /// measures memory without the segmenting model also resident.
     func releaseModels() {
         guard ownsProvider, !isPredicting else { return }
-        live = LiveCoreMLProvider(variant: variant)
+        live = LiveCoreMLProvider(variant: variant, computeUnits: computeUnits)
     }
 
     var timingDescription: String? {

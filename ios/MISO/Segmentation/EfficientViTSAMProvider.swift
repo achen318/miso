@@ -168,9 +168,10 @@ actor LiveCoreMLProvider: SegmentationProvider {
     private let logger = Logger(subsystem: "com.achen318.miso", category: "LiveCoreML")
 
     /// `variant` nil means no model is available; every prediction then fails with `.missingModels`.
-    init(variant: ModelVariant?, computeUnits: MLComputeUnits = .all) {
+    /// `computeUnits` nil = the variant's preferred chips (GPU for FP16-compute models).
+    init(variant: ModelVariant?, computeUnits: MLComputeUnits? = nil) {
         self.variant = variant
-        self.computeUnits = computeUnits
+        self.computeUnits = computeUnits ?? variant?.preferredComputeUnits ?? .all
     }
 
     func invalidate() async {
@@ -228,8 +229,9 @@ actor LiveCoreMLProvider: SegmentationProvider {
                   value.shape.map(\.intValue) == SAMContract.embeddingShape else {
                 throw MISOError.modelIncompatible("Encoder did not return a 1×256×64×64 image_embeddings array.")
             }
-            embeddings = value
-            cache = CachedEmbedding(photoID: photo.id, embeddings: value)
+            // Older FP16 exports return FP16 embeddings; the decoder takes FP32.
+            embeddings = try Self.float32Contiguous(value)
+            cache = CachedEmbedding(photoID: photo.id, embeddings: embeddings)
             encoderMs = (ProcessInfo.processInfo.systemUptime - encodeStart) * 1000
         }
 
@@ -365,6 +367,41 @@ actor LiveCoreMLProvider: SegmentationProvider {
     }
 
     /// Reads a 1×1×n×n logits array, respecting strides (Neural Engine outputs may be padded).
+    /// A contiguous Float32 copy of `array` (returned unchanged if it already is one).
+    static func float32Contiguous(_ array: MLMultiArray) throws -> MLMultiArray {
+        let shape = array.shape.map(\.intValue)
+        var expected = 1
+        let contiguous = zip(shape, array.strides.map(\.intValue)).reversed().allSatisfy { dim, stride in
+            defer { expected *= dim }
+            return dim == 1 || stride == expected
+        }
+        if array.dataType == .float32 && contiguous { return array }
+        let out = try MLMultiArray(shape: array.shape, dataType: .float32)
+        let dst = out.dataPointer.assumingMemoryBound(to: Float.self)
+        let strides = array.strides.map(\.intValue)
+        let count = shape.reduce(1, *)
+        func copy<T>(_ type: T.Type, _ convert: (T) -> Float) {
+            let src = array.dataPointer.assumingMemoryBound(to: T.self)
+            for linear in 0..<count {
+                var rest = linear, offset = 0
+                for axis in stride(from: shape.count - 1, through: 0, by: -1) {
+                    offset += (rest % shape[axis]) * strides[axis]
+                    rest /= shape[axis]
+                }
+                dst[linear] = convert(src[offset])
+            }
+        }
+        switch array.dataType {
+        case .float32: copy(Float.self) { $0 }
+        case .double: copy(Double.self) { Float($0) }
+        #if arch(arm64)
+        case .float16: copy(Float16.self) { Float($0) }
+        #endif
+        default: throw MISOError.modelIncompatible("Unsupported embedding data type.")
+        }
+        return out
+    }
+
     static func readLogits(_ array: MLMultiArray, size n: Int) throws -> [Float] {
         let shape = array.shape.map(\.intValue)
         guard shape.count == 4, shape[2] == n, shape[3] == n else {

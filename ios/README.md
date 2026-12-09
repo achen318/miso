@@ -95,8 +95,11 @@ To enable it:
    `model_config.json`. Nothing else to add: export a model, rebuild, and it shows up.
    Delete an export folder to leave it out of the app. Keep `ios/` and `model-ios/`
    side by side.
-3. Run the app. The **LIVE CORE ML · L0 · FP32** label at the top is a menu: pick the model
-   to segment with. The choice is remembered. Switching keeps the photo and clears the mask.
+3. Run the app. The **LIVE CORE ML · L0 · FP32 · ALL** label at the top is a menu: pick the
+   model to segment with and the **Compute** chips (Auto, All, CPU + Neural Engine, CPU + GPU,
+   CPU only). Auto runs FP16-compute models on CPU + GPU, because they give wrong masks on the
+   Neural Engine (`model-ios/diagnose_fp16.py`), and everything else on All. Both choices are
+   remembered. Switching keeps the photo and clears the mask.
 
 The packages are bundled as-is and compiled on the phone the first time each model is
 used (a few seconds; the compiled copy is cached in Application Support and rebuilt

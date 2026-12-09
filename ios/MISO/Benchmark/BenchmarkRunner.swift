@@ -240,7 +240,7 @@ final class BenchmarkRunner: @unchecked Sendable {
 
         let end = LiveCoreMLProvider.memoryFootprint()
         return BenchmarkReport(
-            tag: options.tag.isEmpty ? "\(variant.modelShortName.lowercased())_\(precision)" : options.tag,
+            tag: options.tag.isEmpty ? variant.runTag : options.tag,
             model: modelName, precision: precision, precisionSource: precisionSource,
             computeUnits: BenchmarkOptions.label(options.computeUnits),
             hardware: Self.hardwareIdentifier(), osVersion: info.operatingSystemVersionString,
