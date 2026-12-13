@@ -1,0 +1,6 @@
+checkpoints/
+exports/
+__pycache__/
+coco/
+benchmark/testset/images/
+debug/

@@ -1,0 +1,100 @@
+{
+  "run": {
+    "tag": "l0_fp16_node3510",
+    "model": "efficientvit-sam-l0",
+    "precision": "fp16-autocast",
+    "device": "cuda:0",
+    "hardware": "NVIDIA L40S",
+    "os": "Linux-4.18.0-553.147.1.el8_10.x86_64-x86_64-with-glibc2.28",
+    "torch": "2.14.1+cu130",
+    "cuda": "13.0",
+    "time": "2026-12-02 13:52:27",
+    "command": "benchmarks/benchmark_efficientvit_sam_model.py --image_root /home/rgao21/6.5940/coco/val2017 --annotation_json_file /home/rgao21/6.5940/coco/annotations/instances_val2017.json --tag l0_fp16_node3510 --fp16 --weight_bits 16 --reference benchmarks/results/l0_fp32_node3510_cuda_fp32/masks.npz --overwrite"
+  },
+  "config": {
+    "manifest": "/home/rgao21/6.5940/miso/benchmarks/results/manifest.json",
+    "manifest_meta": {
+      "version": 2,
+      "seed": 0,
+      "num_images": 100,
+      "max_objects": 3,
+      "annotation_sha256": "e8c7f7908f1d7278341fae127d0da654f102f11bd7b21d8aeefa635b8c810b6f"
+    },
+    "image_root": "/home/rgao21/6.5940/coco/val2017",
+    "annotation_json_file": "/home/rgao21/6.5940/coco/annotations/instances_val2017.json",
+    "checkpoint": "/home/rgao21/6.5940/miso/efficientvit/assets/checkpoints/efficientvit_sam/efficientvit_sam_l0.pt",
+    "efficientvit_root": "/home/rgao21/6.5940/miso/efficientvit",
+    "warmup": 5,
+    "repeats": 3,
+    "cached_repeats": 3
+  },
+  "counts": {
+    "images": 100,
+    "objects": 262,
+    "point": 134,
+    "box": 128
+  },
+  "accuracy": {
+    "all": {
+      "miou": 0.6686532633599627,
+      "n": 262
+    },
+    "point": {
+      "miou": 0.5528681232366821,
+      "n": 134
+    },
+    "box": {
+      "miou": 0.789865831926522,
+      "n": 128
+    },
+    "small": {
+      "miou": 0.5861035314892349,
+      "n": 84
+    },
+    "medium": {
+      "miou": 0.7150481575092638,
+      "n": 91
+    },
+    "large": {
+      "miou": 0.6998284600215114,
+      "n": 87
+    }
+  },
+  "agreement": {
+    "reference": "/home/rgao21/6.5940/miso/benchmarks/results/l0_fp32_node3510_cuda_fp32/masks.npz",
+    "n": 262,
+    "unmatched": 0,
+    "mean_iou": 0.9893546784443026,
+    "median_iou": 0.9970286532315453,
+    "min_iou": 0.7155727155727156,
+    "frac_ge_0.99": 0.7786259541984732
+  },
+  "latency_ms": {
+    "initial": {
+      "median": 13.343537983018905,
+      "p95": 17.649287002859637,
+      "n": 300
+    },
+    "initial_set_image": {
+      "median": 8.552579558454454,
+      "p95": 9.445489052450286,
+      "n": 300
+    },
+    "cached": {
+      "median": 4.382352984976023,
+      "p95": 6.909833464305848,
+      "n": 786
+    }
+  },
+  "size": {
+    "params_M": 34.792784,
+    "fp32_weights_MiB": 132.72393798828125,
+    "weight_bits": 16.0,
+    "estimated_MiB": 66.36196899414062,
+    "checkpoint_file_MiB": 132.95191192626953,
+    "checkpoint_sha256": "c4f994b01a16d48bcf2fbbb089448cfbf58fae5811edfa8113c953b8b8cc64b8"
+  },
+  "memory": {
+    "cuda_peak_allocated_MiB": 185.53076171875
+  }
+}

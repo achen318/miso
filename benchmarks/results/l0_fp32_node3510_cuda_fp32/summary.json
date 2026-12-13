@@ -1,0 +1,92 @@
+{
+  "run": {
+    "tag": "l0_fp32_node3510",
+    "model": "efficientvit-sam-l0",
+    "precision": "fp32",
+    "device": "cuda:0",
+    "hardware": "NVIDIA L40S",
+    "os": "Linux-4.18.0-553.147.1.el8_10.x86_64-x86_64-with-glibc2.28",
+    "torch": "2.14.1+cu130",
+    "cuda": "13.0",
+    "time": "2026-12-02 11:56:53",
+    "command": "benchmarks/benchmark_efficientvit_sam_model.py --image_root /home/rgao21/6.5940/coco/val2017 --annotation_json_file /home/rgao21/6.5940/coco/annotations/instances_val2017.json --tag l0_fp32_node3510 --overwrite"
+  },
+  "config": {
+    "manifest": "/home/rgao21/6.5940/miso/benchmarks/results/manifest.json",
+    "manifest_meta": {
+      "version": 2,
+      "seed": 0,
+      "num_images": 100,
+      "max_objects": 3,
+      "annotation_sha256": "e8c7f7908f1d7278341fae127d0da654f102f11bd7b21d8aeefa635b8c810b6f"
+    },
+    "image_root": "/home/rgao21/6.5940/coco/val2017",
+    "annotation_json_file": "/home/rgao21/6.5940/coco/annotations/instances_val2017.json",
+    "checkpoint": "/home/rgao21/6.5940/miso/efficientvit/assets/checkpoints/efficientvit_sam/efficientvit_sam_l0.pt",
+    "efficientvit_root": "/home/rgao21/6.5940/miso/efficientvit",
+    "warmup": 5,
+    "repeats": 3,
+    "cached_repeats": 3
+  },
+  "counts": {
+    "images": 100,
+    "objects": 262,
+    "point": 134,
+    "box": 128
+  },
+  "accuracy": {
+    "all": {
+      "miou": 0.6690044463054832,
+      "n": 262
+    },
+    "point": {
+      "miou": 0.5530512427827949,
+      "n": 134
+    },
+    "box": {
+      "miou": 0.7903929562432974,
+      "n": 128
+    },
+    "small": {
+      "miou": 0.5862517980697333,
+      "n": 84
+    },
+    "medium": {
+      "miou": 0.7182712538536231,
+      "n": 91
+    },
+    "large": {
+      "miou": 0.697371606821831,
+      "n": 87
+    }
+  },
+  "agreement": null,
+  "latency_ms": {
+    "initial": {
+      "median": 11.897173942998052,
+      "p95": 17.723606177605696,
+      "n": 300
+    },
+    "initial_set_image": {
+      "median": 7.8592715435661376,
+      "p95": 12.761038239114002,
+      "n": 300
+    },
+    "cached": {
+      "median": 3.5613669897429645,
+      "p95": 5.958470253972337,
+      "n": 786
+    }
+  },
+  "size": {
+    "params_M": 34.792784,
+    "fp32_weights_MiB": 132.72393798828125,
+    "weight_bits": null,
+    "estimated_MiB": null,
+    "checkpoint_file_MiB": 132.95191192626953,
+    "checkpoint_sha256": "c4f994b01a16d48bcf2fbbb089448cfbf58fae5811edfa8113c953b8b8cc64b8"
+  },
+  "memory": {
+    "cuda_peak_allocated_MiB": 222.9677734375
+  }
+}

@@ -1,0 +1,2622 @@
+[
+ {
+  "image_id": 323496,
+  "ann_id": 505672,
+  "category_id": 1,
+  "prompt_type": "point",
+  "area": 2240.620000000001,
+  "size": "medium",
+  "iou": 0.8137254901960784,
+  "agreement_iou": 0.9925705794947994
+ },
+ {
+  "image_id": 323496,
+  "ann_id": 517471,
+  "category_id": 1,
+  "prompt_type": "box",
+  "area": 2280.7503500000007,
+  "size": "medium",
+  "iou": 0.793574297188755,
+  "agreement_iou": 0.9959035047792444
+ },
+ {
+  "image_id": 323496,
+  "ann_id": 659662,
+  "category_id": 43,
+  "prompt_type": "box",
+  "area": 630.4318999999999,
+  "size": "small",
+  "iou": 0.906832298136646,
+  "agreement_iou": 0.9868421052631579
+ },
+ {
+  "image_id": 479155,
+  "ann_id": 261796,
+  "category_id": 1,
+  "prompt_type": "box",
+  "area": 1156.1828500000001,
+  "size": "medium",
+  "iou": 0.8600823045267489,
+  "agreement_iou": 0.9927862939585211
+ },
+ {
+  "image_id": 479155,
+  "ann_id": 190767,
+  "category_id": 1,
+  "prompt_type": "point",
+  "area": 978.2902000000009,
+  "size": "small",
+  "iou": 0.18661257606490872,
+  "agreement_iou": 1.0
+ },
+ {
+  "image_id": 479155,
+  "ann_id": 256256,
+  "category_id": 1,
+  "prompt_type": "point",
+  "area": 2040.0935500000005,
+  "size": "medium",
+  "iou": 0.5919732441471572,
+  "agreement_iou": 0.9914728682170543
+ },
+ {
+  "image_id": 68078,
+  "ann_id": 1131095,
+  "category_id": 81,
+  "prompt_type": "point",
+  "area": 15565.433,
+  "size": "large",
+  "iou": 0.006496012348855158,
+  "agreement_iou": 0.9900990099009901
+ },
+ {
+  "image_id": 68078,
+  "ann_id": 371902,
+  "category_id": 44,
+  "prompt_type": "point",
+  "area": 1316.6684500000003,
+  "size": "medium",
+  "iou": 0.6659090909090909,
+  "agreement_iou": 0.9988649262202043
+ },
+ {
+  "image_id": 68078,
+  "ann_id": 9024,
+  "category_id": 18,
+  "prompt_type": "point",
+  "area": 5478.6852,
+  "size": "medium",
+  "iou": 0.9361930294906167,
+  "agreement_iou": 0.9901560178306092
+ },
+ {
+  "image_id": 340451,
+  "ann_id": 2164049,
+  "category_id": 1,
+  "prompt_type": "box",
+  "area": 27749.79434999999,
+  "size": "large",
+  "iou": 0.9506053787635272,
+  "agreement_iou": 0.9989212513484358
+ },
+ {
+  "image_id": 340451,
+  "ann_id": 572044,
+  "category_id": 15,
+  "prompt_type": "point",
+  "area": 40303.182700000005,
+  "size": "large",
+  "iou": 0.5925543170689698,
+  "agreement_iou": 0.99668995954395
+ },
+ {
+  "image_id": 378605,
+  "ann_id": 414539,
+  "category_id": 67,
+  "prompt_type": "point",
+  "area": 169507.05395,
+  "size": "large",
+  "iou": 0.21915278932993554,
+  "agreement_iou": 0.9997309006754393
+ },
+ {
+  "image_id": 378605,
+  "ann_id": 1080864,
+  "category_id": 60,
+  "prompt_type": "box",
+  "area": 37808.9868,
+  "size": "large",
+  "iou": 0.9539219776781057,
+  "agreement_iou": 0.9997038153962142
+ },
+ {
+  "image_id": 378605,
+  "ann_id": 390386,
+  "category_id": 67,
+  "prompt_type": "box",
+  "area": 33043.298849999985,
+  "size": "large",
+  "iou": 0.8539638025499208,
+  "agreement_iou": 0.9995566913528737
+ },
+ {
+  "image_id": 156071,
+  "ann_id": 2157401,
+  "category_id": 1,
+  "prompt_type": "point",
+  "area": 418.009,
+  "size": "small",
+  "iou": 0.36114732724902215,
+  "agreement_iou": 0.990506329113924
+ },
+ {
+  "image_id": 156071,
+  "ann_id": 1818289,
+  "category_id": 20,
+  "prompt_type": "point",
+  "area": 2232.376200000001,
+  "size": "medium",
+  "iou": 0.765769088897086,
+  "agreement_iou": 0.9898714452668484
+ },
+ {
+  "image_id": 156071,
+  "ann_id": 1740502,
+  "category_id": 1,
+  "prompt_type": "box",
+  "area": 1760.9962000000005,
+  "size": "medium",
+  "iou": 0.8291457286432161,
+  "agreement_iou": 0.9925690021231423
+ },
+ {
+  "image_id": 555050,
+  "ann_id": 101248,
+  "category_id": 62,
+  "prompt_type": "point",
+  "area": 379.13390000000015,
+  "size": "small",
+  "iou": 0.4171632896305125,
+  "agreement_iou": 0.9717444717444718
+ },
+ {
+  "image_id": 555050,
+  "ann_id": 101212,
+  "category_id": 62,
+  "prompt_type": "point",
+  "area": 348.6345499999999,
+  "size": "small",
+  "iou": 0.36297071129707115,
+  "agreement_iou": 0.9772727272727273
+ },
+ {
+  "image_id": 555050,
+  "ann_id": 184327,
+  "category_id": 1,
+  "prompt_type": "point",
+  "area": 485.51655000000017,
+  "size": "small",
+  "iou": 0.03353235212440989,
+  "agreement_iou": 0.9990980364948311
+ },
+ {
+  "image_id": 228144,
+  "ann_id": 387794,
+  "category_id": 62,
+  "prompt_type": "box",
+  "area": 62533.58265,
+  "size": "large",
+  "iou": 0.7956627347632126,
+  "agreement_iou": 0.9416882015268381
+ },
+ {
+  "image_id": 228144,
+  "ann_id": 388140,
+  "category_id": 62,
+  "prompt_type": "box",
+  "area": 17402.101250000003,
+  "size": "large",
+  "iou": 0.6321662177760677,
+  "agreement_iou": 0.979071661237785
+ },
+ {
+  "image_id": 228144,
+  "ann_id": 1614299,
+  "category_id": 67,
+  "prompt_type": "box",
+  "area": 6672.703949999999,
+  "size": "medium",
+  "iou": 0.9452408256880734,
+  "agreement_iou": 0.9994186891440198
+ },
+ {
+  "image_id": 410878,
+  "ann_id": 2173772,
+  "category_id": 15,
+  "prompt_type": "box",
+  "area": 155.31945000000064,
+  "size": "small",
+  "iou": 0.5793650793650794,
+  "agreement_iou": 0.9917355371900827
+ },
+ {
+  "image_id": 410878,
+  "ann_id": 154883,
+  "category_id": 4,
+  "prompt_type": "point",
+  "area": 69881.59885,
+  "size": "large",
+  "iou": 0.01186506175843364,
+  "agreement_iou": 0.9963855421686747
+ },
+ {
+  "image_id": 410878,
+  "ann_id": 1391566,
+  "category_id": 15,
+  "prompt_type": "point",
+  "area": 264.1576999999998,
+  "size": "small",
+  "iou": 0.8175895765472313,
+  "agreement_iou": 0.9932885906040269
+ },
+ {
+  "image_id": 173091,
+  "ann_id": 371373,
+  "category_id": 44,
+  "prompt_type": "box",
+  "area": 65178.59490000001,
+  "size": "large",
+  "iou": 0.9657781363698641,
+  "agreement_iou": 0.9974894353568589
+ },
+ {
+  "image_id": 173091,
+  "ann_id": 1906362,
+  "category_id": 53,
+  "prompt_type": "point",
+  "area": 12721.7835,
+  "size": "large",
+  "iou": 0.7082767978290366,
+  "agreement_iou": 0.9988011645829765
+ },
+ {
+  "image_id": 173091,
+  "ann_id": 2132161,
+  "category_id": 67,
+  "prompt_type": "box",
+  "area": 343056.29735,
+  "size": "large",
+  "iou": 0.9827517433142624,
+  "agreement_iou": 0.9997455877219451
+ },
+ {
+  "image_id": 382111,
+  "ann_id": 1797778,
+  "category_id": 8,
+  "prompt_type": "box",
+  "area": 610.2794499999994,
+  "size": "small",
+  "iou": 0.7692307692307693,
+  "agreement_iou": 0.9912663755458515
+ },
+ {
+  "image_id": 382111,
+  "ann_id": 59341,
+  "category_id": 19,
+  "prompt_type": "box",
+  "area": 7666.344650000002,
+  "size": "medium",
+  "iou": 0.4004101283880171,
+  "agreement_iou": 0.9444239518013033
+ },
+ {
+  "image_id": 382111,
+  "ann_id": 2051323,
+  "category_id": 8,
+  "prompt_type": "point",
+  "area": 6111.858700000002,
+  "size": "medium",
+  "iou": 0.22457282343368593,
+  "agreement_iou": 0.9978902953586498
+ },
+ {
+  "image_id": 563349,
+  "ann_id": 438675,
+  "category_id": 1,
+  "prompt_type": "box",
+  "area": 12116.345800000005,
+  "size": "large",
+  "iou": 0.9168421052631579,
+  "agreement_iou": 0.9977539737387698
+ },
+ {
+  "image_id": 563349,
+  "ann_id": 615428,
+  "category_id": 36,
+  "prompt_type": "point",
+  "area": 3368.366500000001,
+  "size": "medium",
+  "iou": 0.940847557386698,
+  "agreement_iou": 0.9990694789081885
+ },
+ {
+  "image_id": 111207,
+  "ann_id": 578330,
+  "category_id": 15,
+  "prompt_type": "point",
+  "area": 4521.9304,
+  "size": "medium",
+  "iou": 0.0690261595955155,
+  "agreement_iou": 0.9914772727272727
+ },
+ {
+  "image_id": 111207,
+  "ann_id": 436909,
+  "category_id": 1,
+  "prompt_type": "box",
+  "area": 9098.432,
+  "size": "medium",
+  "iou": 0.8392262895174709,
+  "agreement_iou": 0.9988370740783812
+ },
+ {
+  "image_id": 111207,
+  "ann_id": 1244151,
+  "category_id": 1,
+  "prompt_type": "point",
+  "area": 13703.817699999994,
+  "size": "large",
+  "iou": 0.46848876935378353,
+  "agreement_iou": 0.999227202472952
+ },
+ {
+  "image_id": 166277,
+  "ann_id": 1511365,
+  "category_id": 47,
+  "prompt_type": "point",
+  "area": 7182.063399999998,
+  "size": "medium",
+  "iou": 0.9515622868058398,
+  "agreement_iou": 0.9983129481231547
+ },
+ {
+  "image_id": 166277,
+  "ann_id": 46582,
+  "category_id": 17,
+  "prompt_type": "point",
+  "area": 112266.10609999999,
+  "size": "large",
+  "iou": 0.8855339685682465,
+  "agreement_iou": 0.9994361515861946
+ },
+ {
+  "image_id": 166277,
+  "ann_id": 1506565,
+  "category_id": 47,
+  "prompt_type": "box",
+  "area": 26192.279099999996,
+  "size": "large",
+  "iou": 0.9358754108156558,
+  "agreement_iou": 0.9992598652175607
+ },
+ {
+  "image_id": 17714,
+  "ann_id": 1545967,
+  "category_id": 52,
+  "prompt_type": "box",
+  "area": 802.5652500000001,
+  "size": "small",
+  "iou": 0.8342665173572228,
+  "agreement_iou": 0.9976190476190476
+ },
+ {
+  "image_id": 17714,
+  "ann_id": 1545032,
+  "category_id": 52,
+  "prompt_type": "box",
+  "area": 779.6114999999998,
+  "size": "small",
+  "iou": 0.8509316770186336,
+  "agreement_iou": 0.9971988795518207
+ },
+ {
+  "image_id": 17714,
+  "ann_id": 1072602,
+  "category_id": 59,
+  "prompt_type": "box",
+  "area": 28204.1199,
+  "size": "large",
+  "iou": 0.8895205798257863,
+  "agreement_iou": 0.9987080103359173
+ },
+ {
+  "image_id": 519208,
+  "ann_id": 583683,
+  "category_id": 22,
+  "prompt_type": "box",
+  "area": 184564.74300000002,
+  "size": "large",
+  "iou": 0.972297214218126,
+  "agreement_iou": 0.9996147522748607
+ },
+ {
+  "image_id": 519208,
+  "ann_id": 444656,
+  "category_id": 1,
+  "prompt_type": "point",
+  "area": 72668.5224,
+  "size": "large",
+  "iou": 0.6848429713913291,
+  "agreement_iou": 0.9998830386557243
+ },
+ {
+  "image_id": 140583,
+  "ann_id": 65232,
+  "category_id": 20,
+  "prompt_type": "point",
+  "area": 793.2281999999992,
+  "size": "small",
+  "iou": 0.8968824940047961,
+  "agreement_iou": 0.9949302915082383
+ },
+ {
+  "image_id": 140583,
+  "ann_id": 1820769,
+  "category_id": 21,
+  "prompt_type": "box",
+  "area": 569.0183999999999,
+  "size": "small",
+  "iou": 0.6574307304785895,
+  "agreement_iou": 0.9919354838709677
+ },
+ {
+  "image_id": 140583,
+  "ann_id": 1820797,
+  "category_id": 21,
+  "prompt_type": "box",
+  "area": 799.4403999999998,
+  "size": "small",
+  "iou": 0.8544018058690744,
+  "agreement_iou": 0.9870588235294118
+ },
+ {
+  "image_id": 98392,
+  "ann_id": 360786,
+  "category_id": 3,
+  "prompt_type": "box",
+  "area": 865.832249999999,
+  "size": "small",
+  "iou": 0.8425742574257425,
+  "agreement_iou": 0.9920318725099602
+ },
+ {
+  "image_id": 98392,
+  "ann_id": 1228105,
+  "category_id": 1,
+  "prompt_type": "box",
+  "area": 342.5266000000004,
+  "size": "small",
+  "iou": 0.744131455399061,
+  "agreement_iou": 0.98989898989899
+ },
+ {
+  "image_id": 98392,
+  "ann_id": 360889,
+  "category_id": 3,
+  "prompt_type": "box",
+  "area": 1653.8575999999946,
+  "size": "medium",
+  "iou": 0.8778014941302028,
+  "agreement_iou": 0.9983757444504602
+ },
+ {
+  "image_id": 531135,
+  "ann_id": 1690338,
+  "category_id": 1,
+  "prompt_type": "point",
+  "area": 590.6115999999995,
+  "size": "small",
+  "iou": 0.24873096446700507,
+  "agreement_iou": 0.9865771812080537
+ },
+ {
+  "image_id": 531135,
+  "ann_id": 1859094,
+  "category_id": 40,
+  "prompt_type": "box",
+  "area": 12.345549999999959,
+  "size": "small",
+  "iou": 0.7222222222222222,
+  "agreement_iou": 1.0
+ },
+ {
+  "image_id": 531135,
+  "ann_id": 1256739,
+  "category_id": 1,
+  "prompt_type": "point",
+  "area": 868.2530999999999,
+  "size": "small",
+  "iou": 0.6925996204933587,
+  "agreement_iou": 0.955649419218585
+ },
+ {
+  "image_id": 274219,
+  "ann_id": 430890,
+  "category_id": 1,
+  "prompt_type": "point",
+  "area": 202379.03894999996,
+  "size": "large",
+  "iou": 0.9621397908004221,
+  "agreement_iou": 0.9995266260638713
+ },
+ {
+  "image_id": 274219,
+  "ann_id": 297519,
+  "category_id": 32,
+  "prompt_type": "box",
+  "area": 2043.7235999999996,
+  "size": "medium",
+  "iou": 0.9506810709253171,
+  "agreement_iou": 0.9962085308056872
+ },
+ {
+  "image_id": 60507,
+  "ann_id": 1273651,
+  "category_id": 1,
+  "prompt_type": "point",
+  "area": 673.3287499999997,
+  "size": "small",
+  "iou": 0.7329624478442281,
+  "agreement_iou": 0.9948542024013722
+ },
+ {
+  "image_id": 60507,
+  "ann_id": 1322396,
+  "category_id": 1,
+  "prompt_type": "point",
+  "area": 444.0922500000001,
+  "size": "small",
+  "iou": 0.5530474040632054,
+  "agreement_iou": 0.9416342412451362
+ },
+ {
+  "image_id": 60507,
+  "ann_id": 2019376,
+  "category_id": 1,
+  "prompt_type": "point",
+  "area": 1942.757,
+  "size": "medium",
+  "iou": 0.6073825503355704,
+  "agreement_iou": 0.9832402234636871
+ },
+ {
+  "image_id": 524108,
+  "ann_id": 152816,
+  "category_id": 4,
+  "prompt_type": "point",
+  "area": 100652.26830000001,
+  "size": "large",
+  "iou": 0.1677525724047515,
+  "agreement_iou": 0.9715271786022434
+ },
+ {
+  "image_id": 524108,
+  "ann_id": 155237,
+  "category_id": 4,
+  "prompt_type": "point",
+  "area": 4688.673049999999,
+  "size": "medium",
+  "iou": 0.677465010221733,
+  "agreement_iou": 0.9890054972513743
+ },
+ {
+  "image_id": 524108,
+  "ann_id": 1361219,
+  "category_id": 4,
+  "prompt_type": "point",
+  "area": 11711.236799999999,
+  "size": "large",
+  "iou": 0.648729446935725,
+  "agreement_iou": 0.946094106898127
+ },
+ {
+  "image_id": 485844,
+  "ann_id": 1049052,
+  "category_id": 53,
+  "prompt_type": "point",
+  "area": 184.6536,
+  "size": "small",
+  "iou": 0.28760330578512394,
+  "agreement_iou": 0.9983164983164983
+ },
+ {
+  "image_id": 485844,
+  "ann_id": 1892258,
+  "category_id": 49,
+  "prompt_type": "point",
+  "area": 207.68595000000002,
+  "size": "small",
+  "iou": 0.867579908675799,
+  "agreement_iou": 1.0
+ },
+ {
+  "image_id": 485844,
+  "ann_id": 2217655,
+  "category_id": 53,
+  "prompt_type": "box",
+  "area": 57.12069999999999,
+  "size": "small",
+  "iou": 0.8356164383561644,
+  "agreement_iou": 0.9857142857142858
+ },
+ {
+  "image_id": 546823,
+  "ann_id": 1286926,
+  "category_id": 1,
+  "prompt_type": "point",
+  "area": 528.8229999999998,
+  "size": "small",
+  "iou": 0.5324909747292419,
+  "agreement_iou": 0.9908256880733946
+ },
+ {
+  "image_id": 546823,
+  "ann_id": 1313349,
+  "category_id": 1,
+  "prompt_type": "box",
+  "area": 89.10824999999991,
+  "size": "small",
+  "iou": 0.6949152542372882,
+  "agreement_iou": 1.0
+ },
+ {
+  "image_id": 546823,
+  "ann_id": 1429845,
+  "category_id": 31,
+  "prompt_type": "point",
+  "area": 43.8836,
+  "size": "small",
+  "iou": 0.09953703703703703,
+  "agreement_iou": 0.9930715935334873
+ },
+ {
+  "image_id": 280891,
+  "ann_id": 1433784,
+  "category_id": 31,
+  "prompt_type": "box",
+  "area": 1594.3603500000013,
+  "size": "medium",
+  "iou": 0.6363095238095238,
+  "agreement_iou": 0.9854824935952178
+ },
+ {
+  "image_id": 280891,
+  "ann_id": 1558499,
+  "category_id": 55,
+  "prompt_type": "box",
+  "area": 7208.6446499999975,
+  "size": "medium",
+  "iou": 0.9269894411537472,
+  "agreement_iou": 1.0
+ },
+ {
+  "image_id": 280891,
+  "ann_id": 1555776,
+  "category_id": 55,
+  "prompt_type": "box",
+  "area": 5541.4141,
+  "size": "medium",
+  "iou": 0.9005786428195687,
+  "agreement_iou": 0.9977345667358882
+ },
+ {
+  "image_id": 133631,
+  "ann_id": 581715,
+  "category_id": 22,
+  "prompt_type": "point",
+  "area": 109647.58849999998,
+  "size": "large",
+  "iou": 0.3151701995694845,
+  "agreement_iou": 0.9949665885620064
+ },
+ {
+  "image_id": 571313,
+  "ann_id": 2228054,
+  "category_id": 78,
+  "prompt_type": "point",
+  "area": 9938.6544,
+  "size": "large",
+  "iou": 0.3511141786629856,
+  "agreement_iou": 0.9799736495388669
+ },
+ {
+  "image_id": 571313,
+  "ann_id": 1971896,
+  "category_id": 74,
+  "prompt_type": "point",
+  "area": 397.4797500000003,
+  "size": "small",
+  "iou": 0.8159203980099502,
+  "agreement_iou": 1.0
+ },
+ {
+  "image_id": 571313,
+  "ann_id": 1933585,
+  "category_id": 62,
+  "prompt_type": "point",
+  "area": 12118.930550000001,
+  "size": "large",
+  "iou": 0.9397434863273373,
+  "agreement_iou": 0.999244966442953
+ },
+ {
+  "image_id": 91500,
+  "ann_id": 2230794,
+  "category_id": 44,
+  "prompt_type": "box",
+  "area": 411.3465999999999,
+  "size": "small",
+  "iou": 0.7878787878787878,
+  "agreement_iou": 1.0
+ },
+ {
+  "image_id": 91500,
+  "ann_id": 80998,
+  "category_id": 44,
+  "prompt_type": "box",
+  "area": 813.1146500000018,
+  "size": "small",
+  "iou": 0.9413173652694611,
+  "agreement_iou": 1.0
+ },
+ {
+  "image_id": 91500,
+  "ann_id": 2124274,
+  "category_id": 62,
+  "prompt_type": "box",
+  "area": 2297.3857499999995,
+  "size": "medium",
+  "iou": 0.47815459822792544,
+  "agreement_iou": 0.983477576711251
+ },
+ {
+  "image_id": 397133,
+  "ann_id": 2139366,
+  "category_id": 79,
+  "prompt_type": "point",
+  "area": 7249.863299999998,
+  "size": "medium",
+  "iou": 0.5653680385362968,
+  "agreement_iou": 0.9920063246661982
+ },
+ {
+  "image_id": 397133,
+  "ann_id": 82445,
+  "category_id": 44,
+  "prompt_type": "point",
+  "area": 1481.3806499999994,
+  "size": "medium",
+  "iou": 0.3873144399460189,
+  "agreement_iou": 0.9982608695652174
+ },
+ {
+  "image_id": 397133,
+  "ann_id": 2196309,
+  "category_id": 81,
+  "prompt_type": "box",
+  "area": 2287.9704499999984,
+  "size": "medium",
+  "iou": 0.8648648648648649,
+  "agreement_iou": 0.9946524064171123
+ },
+ {
+  "image_id": 412531,
+  "ann_id": 355328,
+  "category_id": 3,
+  "prompt_type": "point",
+  "area": 2443.1682,
+  "size": "medium",
+  "iou": 0.13752052545155993,
+  "agreement_iou": 0.9910714285714286
+ },
+ {
+  "image_id": 412531,
+  "ann_id": 354061,
+  "category_id": 3,
+  "prompt_type": "box",
+  "area": 10031.19885,
+  "size": "large",
+  "iou": 0.9341208105253049,
+  "agreement_iou": 0.9968282287640003
+ },
+ {
+  "image_id": 412531,
+  "ann_id": 418439,
+  "category_id": 14,
+  "prompt_type": "point",
+  "area": 8332.78585,
+  "size": "medium",
+  "iou": 0.6705563316624209,
+  "agreement_iou": 0.9991686757003907
+ },
+ {
+  "image_id": 98853,
+  "ann_id": 386709,
+  "category_id": 62,
+  "prompt_type": "point",
+  "area": 1249.82175,
+  "size": "medium",
+  "iou": 0.4992138364779874,
+  "agreement_iou": 0.9984939759036144
+ },
+ {
+  "image_id": 98853,
+  "ann_id": 2010552,
+  "category_id": 1,
+  "prompt_type": "point",
+  "area": 3201.3756999999996,
+  "size": "medium",
+  "iou": 0.160625,
+  "agreement_iou": 1.0
+ },
+ {
+  "image_id": 98853,
+  "ann_id": 2120254,
+  "category_id": 62,
+  "prompt_type": "box",
+  "area": 308.8719500000003,
+  "size": "small",
+  "iou": 0.27654867256637167,
+  "agreement_iou": 0.9987951807228915
+ },
+ {
+  "image_id": 212800,
+  "ann_id": 257842,
+  "category_id": 1,
+  "prompt_type": "box",
+  "area": 1839.4473999999998,
+  "size": "medium",
+  "iou": 0.8812949640287769,
+  "agreement_iou": 0.9815718157181572
+ },
+ {
+  "image_id": 212800,
+  "ann_id": 1427386,
+  "category_id": 28,
+  "prompt_type": "point",
+  "area": 3081.3427,
+  "size": "medium",
+  "iou": 0.7602541883304448,
+  "agreement_iou": 0.9943615257048093
+ },
+ {
+  "image_id": 212800,
+  "ann_id": 263982,
+  "category_id": 1,
+  "prompt_type": "box",
+  "area": 967.7378000000001,
+  "size": "small",
+  "iou": 0.7052980132450332,
+  "agreement_iou": 0.986351228389445
+ },
+ {
+  "image_id": 229311,
+  "ann_id": 2214914,
+  "category_id": 47,
+  "prompt_type": "box",
+  "area": 404.19774999999987,
+  "size": "small",
+  "iou": 0.9174757281553398,
+  "agreement_iou": 0.9922077922077922
+ },
+ {
+  "image_id": 229311,
+  "ann_id": 1130747,
+  "category_id": 81,
+  "prompt_type": "point",
+  "area": 13790.22825,
+  "size": "large",
+  "iou": 0.4434647668759258,
+  "agreement_iou": 0.9977912755383765
+ },
+ {
+  "image_id": 229311,
+  "ann_id": 93409,
+  "category_id": 44,
+  "prompt_type": "box",
+  "area": 781.0032499999999,
+  "size": "small",
+  "iou": 0.6310380267214799,
+  "agreement_iou": 0.97352587244284
+ },
+ {
+  "image_id": 55150,
+  "ann_id": 1984241,
+  "category_id": 84,
+  "prompt_type": "box",
+  "area": 627.7488500000005,
+  "size": "small",
+  "iou": 0.6644736842105263,
+  "agreement_iou": 0.9865921787709497
+ },
+ {
+  "image_id": 55150,
+  "ann_id": 433085,
+  "category_id": 1,
+  "prompt_type": "box",
+  "area": 6043.251199999999,
+  "size": "medium",
+  "iou": 0.8328534626458555,
+  "agreement_iou": 0.9971896181186973
+ },
+ {
+  "image_id": 55150,
+  "ann_id": 349134,
+  "category_id": 3,
+  "prompt_type": "box",
+  "area": 6768.513950000001,
+  "size": "medium",
+  "iou": 0.8329361927455653,
+  "agreement_iou": 0.9976056338028169
+ },
+ {
+  "image_id": 127517,
+  "ann_id": 1481527,
+  "category_id": 42,
+  "prompt_type": "point",
+  "area": 5469.4991999999975,
+  "size": "medium",
+  "iou": 0.8389415223783078,
+  "agreement_iou": 0.9977632484514797
+ },
+ {
+  "image_id": 127517,
+  "ann_id": 1426364,
+  "category_id": 28,
+  "prompt_type": "box",
+  "area": 13282.281350000003,
+  "size": "large",
+  "iou": 0.7458320421444066,
+  "agreement_iou": 0.9939871726349546
+ },
+ {
+  "image_id": 127517,
+  "ann_id": 1481360,
+  "category_id": 42,
+  "prompt_type": "box",
+  "area": 6318.712700000003,
+  "size": "medium",
+  "iou": 0.8621568921553923,
+  "agreement_iou": 0.9998356344510191
+ },
+ {
+  "image_id": 99242,
+  "ann_id": 605960,
+  "category_id": 35,
+  "prompt_type": "box",
+  "area": 569.8403499999996,
+  "size": "small",
+  "iou": 0.2492354740061162,
+  "agreement_iou": 0.9590163934426229
+ },
+ {
+  "image_id": 99242,
+  "ann_id": 483992,
+  "category_id": 1,
+  "prompt_type": "point",
+  "area": 9589.294600000003,
+  "size": "large",
+  "iou": 0.42561606327958623,
+  "agreement_iou": 0.9979950991312097
+ },
+ {
+  "image_id": 513688,
+  "ann_id": 381781,
+  "category_id": 62,
+  "prompt_type": "point",
+  "area": 106728.56799999998,
+  "size": "large",
+  "iou": 0.4930543212879206,
+  "agreement_iou": 0.7686680025709857
+ },
+ {
+  "image_id": 513688,
+  "ann_id": 1098482,
+  "category_id": 73,
+  "prompt_type": "box",
+  "area": 18013.894400000005,
+  "size": "large",
+  "iou": 0.9466104479246523,
+  "agreement_iou": 0.9988034869807988
+ },
+ {
+  "image_id": 513688,
+  "ann_id": 1961842,
+  "category_id": 67,
+  "prompt_type": "box",
+  "area": 116458.18225000001,
+  "size": "large",
+  "iou": 0.1343574006291842,
+  "agreement_iou": 0.7548906789413119
+ },
+ {
+  "image_id": 133969,
+  "ann_id": 1323243,
+  "category_id": 1,
+  "prompt_type": "point",
+  "area": 4804.102400000004,
+  "size": "medium",
+  "iou": 0.49896949711459193,
+  "agreement_iou": 0.9975747776879548
+ },
+ {
+  "image_id": 133969,
+  "ann_id": 1325706,
+  "category_id": 1,
+  "prompt_type": "box",
+  "area": 14224.766449999997,
+  "size": "large",
+  "iou": 0.8976264997391757,
+  "agreement_iou": 0.9969733656174334
+ },
+ {
+  "image_id": 133969,
+  "ann_id": 628922,
+  "category_id": 39,
+  "prompt_type": "box",
+  "area": 771.4554999999986,
+  "size": "small",
+  "iou": 0.926829268292683,
+  "agreement_iou": 0.9925925925925926
+ },
+ {
+  "image_id": 298904,
+  "ann_id": 1152710,
+  "category_id": 86,
+  "prompt_type": "box",
+  "area": 149017.3516,
+  "size": "large",
+  "iou": 0.9345337443792094,
+  "agreement_iou": 0.9995088207605092
+ },
+ {
+  "image_id": 567197,
+  "ann_id": 2018715,
+  "category_id": 1,
+  "prompt_type": "box",
+  "area": 95.75629999999964,
+  "size": "small",
+  "iou": 0.7153846153846154,
+  "agreement_iou": 1.0
+ },
+ {
+  "image_id": 567197,
+  "ann_id": 2040864,
+  "category_id": 3,
+  "prompt_type": "box",
+  "area": 566.7919,
+  "size": "small",
+  "iou": 0.8516228748068007,
+  "agreement_iou": 0.9968253968253968
+ },
+ {
+  "image_id": 567197,
+  "ann_id": 1243723,
+  "category_id": 1,
+  "prompt_type": "point",
+  "area": 183.35429999999994,
+  "size": "small",
+  "iou": 0.5856164383561644,
+  "agreement_iou": 1.0
+ },
+ {
+  "image_id": 356248,
+  "ann_id": 542388,
+  "category_id": 1,
+  "prompt_type": "point",
+  "area": 5402.259699999997,
+  "size": "medium",
+  "iou": 0.3548089348347794,
+  "agreement_iou": 0.9953464322647363
+ },
+ {
+  "image_id": 356248,
+  "ann_id": 1504456,
+  "category_id": 47,
+  "prompt_type": "point",
+  "area": 1086.44525,
+  "size": "medium",
+  "iou": 0.7742230347349177,
+  "agreement_iou": 0.9941724941724942
+ },
+ {
+  "image_id": 356248,
+  "ann_id": 1718496,
+  "category_id": 1,
+  "prompt_type": "point",
+  "area": 25161.898050000003,
+  "size": "large",
+  "iou": 0.9116099481394556,
+  "agreement_iou": 0.9893780848963475
+ },
+ {
+  "image_id": 107851,
+  "ann_id": 515734,
+  "category_id": 1,
+  "prompt_type": "point",
+  "area": 61.38969999999994,
+  "size": "small",
+  "iou": 0.04630969609261939,
+  "agreement_iou": 0.9978292329956585
+ },
+ {
+  "image_id": 107851,
+  "ann_id": 552436,
+  "category_id": 1,
+  "prompt_type": "box",
+  "area": 327.32039999999984,
+  "size": "small",
+  "iou": 0.6343283582089553,
+  "agreement_iou": 0.9876923076923076
+ },
+ {
+  "image_id": 107851,
+  "ann_id": 530285,
+  "category_id": 1,
+  "prompt_type": "box",
+  "area": 1348.0671,
+  "size": "medium",
+  "iou": 0.6800634584875727,
+  "agreement_iou": 0.9720880300590445
+ },
+ {
+  "image_id": 534639,
+  "ann_id": 1386783,
+  "category_id": 10,
+  "prompt_type": "box",
+  "area": 738.1359999999977,
+  "size": "small",
+  "iou": 0.8458390177353342,
+  "agreement_iou": 0.9904306220095693
+ },
+ {
+  "image_id": 534639,
+  "ann_id": 174946,
+  "category_id": 7,
+  "prompt_type": "point",
+  "area": 3590.3828500000072,
+  "size": "medium",
+  "iou": 0.0416435313714603,
+  "agreement_iou": 1.0
+ },
+ {
+  "image_id": 534639,
+  "ann_id": 1386125,
+  "category_id": 10,
+  "prompt_type": "box",
+  "area": 112.32869999999993,
+  "size": "small",
+  "iou": 0.819672131147541,
+  "agreement_iou": 0.9739130434782609
+ },
+ {
+  "image_id": 411530,
+  "ann_id": 2073097,
+  "category_id": 27,
+  "prompt_type": "box",
+  "area": 91.87034999999995,
+  "size": "small",
+  "iou": 0.6229508196721312,
+  "agreement_iou": 0.9908256880733946
+ },
+ {
+  "image_id": 411530,
+  "ann_id": 1208393,
+  "category_id": 1,
+  "prompt_type": "box",
+  "area": 701.8278499999999,
+  "size": "small",
+  "iou": 0.3575476558475013,
+  "agreement_iou": 0.9953222453222453
+ },
+ {
+  "image_id": 411530,
+  "ann_id": 497311,
+  "category_id": 1,
+  "prompt_type": "point",
+  "area": 4293.5185,
+  "size": "medium",
+  "iou": 0.9021490626428899,
+  "agreement_iou": 0.9908799605619916
+ },
+ {
+  "image_id": 545730,
+  "ann_id": 1413114,
+  "category_id": 24,
+  "prompt_type": "box",
+  "area": 1767.8152999999998,
+  "size": "medium",
+  "iou": 0.8819599109131403,
+  "agreement_iou": 0.9957002457002457
+ },
+ {
+  "image_id": 545730,
+  "ann_id": 1412367,
+  "category_id": 24,
+  "prompt_type": "point",
+  "area": 1817.2890999999977,
+  "size": "medium",
+  "iou": 0.8340966921119592,
+  "agreement_iou": 0.998314606741573
+ },
+ {
+  "image_id": 545730,
+  "ann_id": 1413395,
+  "category_id": 24,
+  "prompt_type": "point",
+  "area": 1400.0894499999995,
+  "size": "medium",
+  "iou": 0.7576747224036577,
+  "agreement_iou": 0.9969111969111969
+ },
+ {
+  "image_id": 154431,
+  "ann_id": 1631668,
+  "category_id": 75,
+  "prompt_type": "point",
+  "area": 556.4868000000005,
+  "size": "small",
+  "iou": 0.811965811965812,
+  "agreement_iou": 0.9862204724409449
+ },
+ {
+  "image_id": 154431,
+  "ann_id": 1144981,
+  "category_id": 84,
+  "prompt_type": "box",
+  "area": 649.5896000000007,
+  "size": "small",
+  "iou": 0.9037356321839081,
+  "agreement_iou": 0.9853801169590644
+ },
+ {
+  "image_id": 154431,
+  "ann_id": 1669361,
+  "category_id": 86,
+  "prompt_type": "point",
+  "area": 2531.0258499999995,
+  "size": "medium",
+  "iou": 0.8959025470653378,
+  "agreement_iou": 0.993140243902439
+ },
+ {
+  "image_id": 82085,
+  "ann_id": 2018018,
+  "category_id": 1,
+  "prompt_type": "point",
+  "area": 44.880749999999956,
+  "size": "small",
+  "iou": 0.07641921397379912,
+  "agreement_iou": 1.0
+ },
+ {
+  "image_id": 82085,
+  "ann_id": 266167,
+  "category_id": 1,
+  "prompt_type": "point",
+  "area": 22.21600000000005,
+  "size": "small",
+  "iou": 0.03925233644859813,
+  "agreement_iou": 1.0
+ },
+ {
+  "image_id": 82085,
+  "ann_id": 171971,
+  "category_id": 7,
+  "prompt_type": "point",
+  "area": 121466.15664999999,
+  "size": "large",
+  "iou": 0.0021163062632783805,
+  "agreement_iou": 0.9961240310077519
+ },
+ {
+  "image_id": 76468,
+  "ann_id": 2123317,
+  "category_id": 62,
+  "prompt_type": "box",
+  "area": 3986.3019000000018,
+  "size": "medium",
+  "iou": 0.6785450970754485,
+  "agreement_iou": 0.7155727155727156
+ },
+ {
+  "image_id": 76468,
+  "ann_id": 657106,
+  "category_id": 43,
+  "prompt_type": "point",
+  "area": 815.3907499999999,
+  "size": "small",
+  "iou": 0.12091571279916753,
+  "agreement_iou": 0.9971603320227174
+ },
+ {
+  "image_id": 76468,
+  "ann_id": 1593264,
+  "category_id": 62,
+  "prompt_type": "point",
+  "area": 4513.043900000002,
+  "size": "medium",
+  "iou": 0.7466926913901539,
+  "agreement_iou": 0.9997178329571106
+ },
+ {
+  "image_id": 251065,
+  "ann_id": 1093584,
+  "category_id": 70,
+  "prompt_type": "box",
+  "area": 70780.41359999997,
+  "size": "large",
+  "iou": 0.972427033193289,
+  "agreement_iou": 0.9997185516668777
+ },
+ {
+  "image_id": 254016,
+  "ann_id": 1083274,
+  "category_id": 60,
+  "prompt_type": "point",
+  "area": 1798.5166,
+  "size": "medium",
+  "iou": 0.909433962264151,
+  "agreement_iou": 0.9994269340974212
+ },
+ {
+  "image_id": 254016,
+  "ann_id": 1708416,
+  "category_id": 1,
+  "prompt_type": "box",
+  "area": 9292.406549999994,
+  "size": "large",
+  "iou": 0.716553901668922,
+  "agreement_iou": 0.9935543278084714
+ },
+ {
+  "image_id": 254016,
+  "ann_id": 1082095,
+  "category_id": 60,
+  "prompt_type": "box",
+  "area": 817.5929500000007,
+  "size": "small",
+  "iou": 0.8321759259259259,
+  "agreement_iou": 0.9986928104575163
+ },
+ {
+  "image_id": 411665,
+  "ann_id": 52181,
+  "category_id": 17,
+  "prompt_type": "box",
+  "area": 35141.86810000001,
+  "size": "large",
+  "iou": 0.5043376874888841,
+  "agreement_iou": 0.7789465645940322
+ },
+ {
+  "image_id": 411665,
+  "ann_id": 49170,
+  "category_id": 17,
+  "prompt_type": "point",
+  "area": 99870.88930000001,
+  "size": "large",
+  "iou": 0.9428174579885361,
+  "agreement_iou": 0.9995944808848427
+ },
+ {
+  "image_id": 376310,
+  "ann_id": 1136682,
+  "category_id": 81,
+  "prompt_type": "point",
+  "area": 2544.009899999998,
+  "size": "medium",
+  "iou": 0.9446153846153846,
+  "agreement_iou": 0.9992044550517104
+ },
+ {
+  "image_id": 376310,
+  "ann_id": 1136803,
+  "category_id": 81,
+  "prompt_type": "box",
+  "area": 3107.830249999999,
+  "size": "medium",
+  "iou": 0.9318181818181818,
+  "agreement_iou": 0.9996761658031088
+ },
+ {
+  "image_id": 376310,
+  "ann_id": 2133633,
+  "category_id": 70,
+  "prompt_type": "point",
+  "area": 480.60819999999933,
+  "size": "small",
+  "iou": 0.8203799654576857,
+  "agreement_iou": 0.9982394366197183
+ },
+ {
+  "image_id": 380203,
+  "ann_id": 54194,
+  "category_id": 19,
+  "prompt_type": "box",
+  "area": 69758.6406,
+  "size": "large",
+  "iou": 0.9379853654433822,
+  "agreement_iou": 0.9987301679973144
+ },
+ {
+  "image_id": 421455,
+  "ann_id": 328459,
+  "category_id": 77,
+  "prompt_type": "point",
+  "area": 15209.893500000002,
+  "size": "large",
+  "iou": 0.8077339427471735,
+  "agreement_iou": 0.984754869039624
+ },
+ {
+  "image_id": 421455,
+  "ann_id": 1338190,
+  "category_id": 3,
+  "prompt_type": "box",
+  "area": 129891.13984999999,
+  "size": "large",
+  "iou": 0.8581492105728634,
+  "agreement_iou": 0.9898923156597675
+ },
+ {
+  "image_id": 421455,
+  "ann_id": 451246,
+  "category_id": 1,
+  "prompt_type": "box",
+  "area": 24734.856549999997,
+  "size": "large",
+  "iou": 0.6055820045844984,
+  "agreement_iou": 0.9986153846153846
+ },
+ {
+  "image_id": 106757,
+  "ann_id": 517707,
+  "category_id": 1,
+  "prompt_type": "point",
+  "area": 70081.46674999999,
+  "size": "large",
+  "iou": 0.5880495163973719,
+  "agreement_iou": 0.9934096751577471
+ },
+ {
+  "image_id": 106757,
+  "ann_id": 2175049,
+  "category_id": 22,
+  "prompt_type": "box",
+  "area": 121447.21969999999,
+  "size": "large",
+  "iou": 0.8767957697047216,
+  "agreement_iou": 0.9914416717658991
+ },
+ {
+  "image_id": 106757,
+  "ann_id": 2150578,
+  "category_id": 1,
+  "prompt_type": "point",
+  "area": 23.612899999999964,
+  "size": "small",
+  "iou": 4.249099190971514e-05,
+  "agreement_iou": 0.996310589033544
+ },
+ {
+  "image_id": 66135,
+  "ann_id": 169914,
+  "category_id": 7,
+  "prompt_type": "box",
+  "area": 105204.79445000002,
+  "size": "large",
+  "iou": 0.9353595367245447,
+  "agreement_iou": 0.9984215855619751
+ },
+ {
+  "image_id": 397303,
+  "ann_id": 521501,
+  "category_id": 1,
+  "prompt_type": "point",
+  "area": 3954.2839000000017,
+  "size": "medium",
+  "iou": 0.33870156014091596,
+  "agreement_iou": 0.992816091954023
+ },
+ {
+  "image_id": 397303,
+  "ann_id": 2212593,
+  "category_id": 32,
+  "prompt_type": "point",
+  "area": 3459.3277999999996,
+  "size": "medium",
+  "iou": 0.7696569920844327,
+  "agreement_iou": 0.9499561018437226
+ },
+ {
+  "image_id": 397303,
+  "ann_id": 1932433,
+  "category_id": 62,
+  "prompt_type": "point",
+  "area": 587.2890000000002,
+  "size": "small",
+  "iou": 0.5250338294993234,
+  "agreement_iou": 0.9836065573770492
+ },
+ {
+  "image_id": 206027,
+  "ann_id": 91380,
+  "category_id": 44,
+  "prompt_type": "point",
+  "area": 18649.97725,
+  "size": "large",
+  "iou": 0.9222573998693402,
+  "agreement_iou": 0.9995920448750637
+ },
+ {
+  "image_id": 206027,
+  "ann_id": 91574,
+  "category_id": 44,
+  "prompt_type": "point",
+  "area": 24891.7937,
+  "size": "large",
+  "iou": 0.8603204598244164,
+  "agreement_iou": 0.9998657597995346
+ },
+ {
+  "image_id": 206027,
+  "ann_id": 1071041,
+  "category_id": 59,
+  "prompt_type": "box",
+  "area": 54104.148700000005,
+  "size": "large",
+  "iou": 0.9027109429526503,
+  "agreement_iou": 0.9991116136326926
+ },
+ {
+  "image_id": 200421,
+  "ann_id": 479110,
+  "category_id": 1,
+  "prompt_type": "box",
+  "area": 74291.89564999999,
+  "size": "large",
+  "iou": 0.9223523651217029,
+  "agreement_iou": 0.9993993031917023
+ },
+ {
+  "image_id": 200421,
+  "ann_id": 655984,
+  "category_id": 43,
+  "prompt_type": "box",
+  "area": 92650.70814999999,
+  "size": "large",
+  "iou": 0.9749753926477511,
+  "agreement_iou": 0.9985539863226677
+ },
+ {
+  "image_id": 200421,
+  "ann_id": 1612781,
+  "category_id": 65,
+  "prompt_type": "point",
+  "area": 71018.01475,
+  "size": "large",
+  "iou": 0.7987149940638313,
+  "agreement_iou": 0.9817172311204898
+ },
+ {
+  "image_id": 427649,
+  "ann_id": 177580,
+  "category_id": 9,
+  "prompt_type": "point",
+  "area": 1539.1171000000015,
+  "size": "medium",
+  "iou": 0.0014491138111693235,
+  "agreement_iou": 0.9996554682116691
+ },
+ {
+  "image_id": 343937,
+  "ann_id": 425370,
+  "category_id": 1,
+  "prompt_type": "point",
+  "area": 26660.775849999998,
+  "size": "large",
+  "iou": 0.8505610275282318,
+  "agreement_iou": 0.9969549330085262
+ },
+ {
+  "image_id": 343937,
+  "ann_id": 1456044,
+  "category_id": 36,
+  "prompt_type": "box",
+  "area": 1151.126900000001,
+  "size": "medium",
+  "iou": 0.5174863387978142,
+  "agreement_iou": 0.9920634920634921
+ },
+ {
+  "image_id": 73153,
+  "ann_id": 484844,
+  "category_id": 1,
+  "prompt_type": "point",
+  "area": 76714.41735,
+  "size": "large",
+  "iou": 0.3028438860360243,
+  "agreement_iou": 0.9988401065383624
+ },
+ {
+  "image_id": 73153,
+  "ann_id": 328091,
+  "category_id": 77,
+  "prompt_type": "box",
+  "area": 146.7999500000001,
+  "size": "small",
+  "iou": 0.72,
+  "agreement_iou": 1.0
+ },
+ {
+  "image_id": 321214,
+  "ann_id": 423941,
+  "category_id": 1,
+  "prompt_type": "box",
+  "area": 125714.7768,
+  "size": "large",
+  "iou": 0.9070885839924173,
+  "agreement_iou": 0.9988394131939516
+ },
+ {
+  "image_id": 321214,
+  "ann_id": 2121063,
+  "category_id": 62,
+  "prompt_type": "box",
+  "area": 24743.055849999997,
+  "size": "large",
+  "iou": 0.973461523181439,
+  "agreement_iou": 0.999438472645596
+ },
+ {
+  "image_id": 321214,
+  "ann_id": 1084917,
+  "category_id": 61,
+  "prompt_type": "box",
+  "area": 33786.06925,
+  "size": "large",
+  "iou": 0.869330206486301,
+  "agreement_iou": 0.9996831934104229
+ },
+ {
+  "image_id": 15338,
+  "ann_id": 165112,
+  "category_id": 6,
+  "prompt_type": "point",
+  "area": 8207.99295,
+  "size": "medium",
+  "iou": 0.8331291077197281,
+  "agreement_iou": 0.9980577810148095
+ },
+ {
+  "image_id": 15338,
+  "ann_id": 168151,
+  "category_id": 6,
+  "prompt_type": "box",
+  "area": 3881.2101000000002,
+  "size": "medium",
+  "iou": 0.91701244813278,
+  "agreement_iou": 0.9984898061917946
+ },
+ {
+  "image_id": 15338,
+  "ann_id": 133117,
+  "category_id": 3,
+  "prompt_type": "box",
+  "area": 494.9808999999998,
+  "size": "small",
+  "iou": 0.875,
+  "agreement_iou": 0.9981060606060606
+ },
+ {
+  "image_id": 577584,
+  "ann_id": 1539634,
+  "category_id": 51,
+  "prompt_type": "box",
+  "area": 7821.2899499999985,
+  "size": "medium",
+  "iou": 0.9338780641106222,
+  "agreement_iou": 0.9899188269180413
+ },
+ {
+  "image_id": 577584,
+  "ann_id": 1118985,
+  "category_id": 78,
+  "prompt_type": "box",
+  "area": 33425.304000000004,
+  "size": "large",
+  "iou": 0.9501145935649016,
+  "agreement_iou": 0.9986312023642868
+ },
+ {
+  "image_id": 468245,
+  "ann_id": 316948,
+  "category_id": 65,
+  "prompt_type": "box",
+  "area": 59546.63419999999,
+  "size": "large",
+  "iou": 0.2060151615029664,
+  "agreement_iou": 0.9837983144434758
+ },
+ {
+  "image_id": 382743,
+  "ann_id": 1423581,
+  "category_id": 28,
+  "prompt_type": "box",
+  "area": 13642.105849999996,
+  "size": "large",
+  "iou": 0.713560592951491,
+  "agreement_iou": 0.9856637497672687
+ },
+ {
+  "image_id": 382743,
+  "ann_id": 624820,
+  "category_id": 38,
+  "prompt_type": "point",
+  "area": 307.6429500000008,
+  "size": "small",
+  "iou": 0.45171849427168576,
+  "agreement_iou": 0.9965635738831615
+ },
+ {
+  "image_id": 382743,
+  "ann_id": 623529,
+  "category_id": 38,
+  "prompt_type": "point",
+  "area": 2296.1733499999996,
+  "size": "medium",
+  "iou": 0.8480639730639731,
+  "agreement_iou": 0.995702005730659
+ },
+ {
+  "image_id": 378244,
+  "ann_id": 2200022,
+  "category_id": 35,
+  "prompt_type": "point",
+  "area": 266.4561500000005,
+  "size": "small",
+  "iou": 0.64,
+  "agreement_iou": 1.0
+ },
+ {
+  "image_id": 378244,
+  "ann_id": 618088,
+  "category_id": 36,
+  "prompt_type": "box",
+  "area": 220.58569999999986,
+  "size": "small",
+  "iou": 0.7368421052631579,
+  "agreement_iou": 1.0
+ },
+ {
+  "image_id": 378244,
+  "ann_id": 451428,
+  "category_id": 1,
+  "prompt_type": "point",
+  "area": 7647.0614,
+  "size": "medium",
+  "iou": 0.8245180425111222,
+  "agreement_iou": 0.9978932584269663
+ },
+ {
+  "image_id": 288062,
+  "ann_id": 1095087,
+  "category_id": 70,
+  "prompt_type": "box",
+  "area": 44095.86445,
+  "size": "large",
+  "iou": 0.6465081656591176,
+  "agreement_iou": 0.9974452806738935
+ },
+ {
+  "image_id": 154425,
+  "ann_id": 424068,
+  "category_id": 1,
+  "prompt_type": "point",
+  "area": 46425.45144999999,
+  "size": "large",
+  "iou": 0.04920292977165015,
+  "agreement_iou": 0.9986865148861647
+ },
+ {
+  "image_id": 154425,
+  "ann_id": 621177,
+  "category_id": 38,
+  "prompt_type": "box",
+  "area": 8025.664700000002,
+  "size": "medium",
+  "iou": 0.9101315148563078,
+  "agreement_iou": 0.9975253972388642
+ },
+ {
+  "image_id": 403353,
+  "ann_id": 316689,
+  "category_id": 65,
+  "prompt_type": "box",
+  "area": 126202.7653,
+  "size": "large",
+  "iou": 0.1139752657157533,
+  "agreement_iou": 0.9525192489531271
+ },
+ {
+  "image_id": 403353,
+  "ann_id": 1141632,
+  "category_id": 84,
+  "prompt_type": "point",
+  "area": 6640.996700000002,
+  "size": "medium",
+  "iou": 0.934125432395849,
+  "agreement_iou": 0.9987138263665595
+ },
+ {
+  "image_id": 88250,
+  "ann_id": 580782,
+  "category_id": 22,
+  "prompt_type": "box",
+  "area": 84825.84075,
+  "size": "large",
+  "iou": 0.846308372222394,
+  "agreement_iou": 0.9982425679681545
+ },
+ {
+  "image_id": 88250,
+  "ann_id": 2175183,
+  "category_id": 22,
+  "prompt_type": "point",
+  "area": 63427.66340000002,
+  "size": "large",
+  "iou": 0.891575102322238,
+  "agreement_iou": 0.9974659970385749
+ },
+ {
+  "image_id": 318138,
+  "ann_id": 1972554,
+  "category_id": 75,
+  "prompt_type": "box",
+  "area": 1823.904499999999,
+  "size": "medium",
+  "iou": 0.8760416666666667,
+  "agreement_iou": 0.9983174425126192
+ },
+ {
+  "image_id": 318138,
+  "ann_id": 2160256,
+  "category_id": 1,
+  "prompt_type": "point",
+  "area": 21718.515700000007,
+  "size": "large",
+  "iou": 0.654899159949665,
+  "agreement_iou": 0.9899113082039911
+ },
+ {
+  "image_id": 318138,
+  "ann_id": 1972494,
+  "category_id": 75,
+  "prompt_type": "box",
+  "area": 2254.935849999998,
+  "size": "medium",
+  "iou": 0.900933820544052,
+  "agreement_iou": 0.9983559391697493
+ },
+ {
+  "image_id": 273715,
+  "ann_id": 2151999,
+  "category_id": 1,
+  "prompt_type": "point",
+  "area": 1900.0891000000004,
+  "size": "medium",
+  "iou": 0.865679264555669,
+  "agreement_iou": 0.9977129788450543
+ },
+ {
+  "image_id": 273715,
+  "ann_id": 1451961,
+  "category_id": 35,
+  "prompt_type": "box",
+  "area": 64.95359999999997,
+  "size": "small",
+  "iou": 0.3916083916083916,
+  "agreement_iou": 1.0
+ },
+ {
+  "image_id": 273715,
+  "ann_id": 523581,
+  "category_id": 1,
+  "prompt_type": "box",
+  "area": 2255.6478000000006,
+  "size": "medium",
+  "iou": 0.5427335016227912,
+  "agreement_iou": 0.9906496062992126
+ },
+ {
+  "image_id": 309655,
+  "ann_id": 1260087,
+  "category_id": 1,
+  "prompt_type": "box",
+  "area": 1263.3122,
+  "size": "medium",
+  "iou": 0.7949640287769785,
+  "agreement_iou": 0.9975530179445351
+ },
+ {
+  "image_id": 309655,
+  "ann_id": 1277412,
+  "category_id": 1,
+  "prompt_type": "point",
+  "area": 481.94924999999984,
+  "size": "small",
+  "iou": 0.8364661654135338,
+  "agreement_iou": 0.98989898989899
+ },
+ {
+  "image_id": 309655,
+  "ann_id": 2163475,
+  "category_id": 1,
+  "prompt_type": "box",
+  "area": 1708.2155499999997,
+  "size": "medium",
+  "iou": 0.8981797497155859,
+  "agreement_iou": 0.9975414874001229
+ },
+ {
+  "image_id": 484760,
+  "ann_id": 334547,
+  "category_id": 85,
+  "prompt_type": "box",
+  "area": 892.3271500000002,
+  "size": "small",
+  "iou": 0.9491150442477876,
+  "agreement_iou": 0.9953917050691244
+ },
+ {
+  "image_id": 217872,
+  "ann_id": 620007,
+  "category_id": 36,
+  "prompt_type": "point",
+  "area": 978.5456000000003,
+  "size": "small",
+  "iou": 0.40183112919633773,
+  "agreement_iou": 0.99
+ },
+ {
+  "image_id": 217872,
+  "ann_id": 470880,
+  "category_id": 1,
+  "prompt_type": "box",
+  "area": 5680.9641,
+  "size": "medium",
+  "iou": 0.9571917808219178,
+  "agreement_iou": 0.9996528982992017
+ },
+ {
+  "image_id": 338428,
+  "ann_id": 1799407,
+  "category_id": 8,
+  "prompt_type": "point",
+  "area": 1242.4374000000007,
+  "size": "medium",
+  "iou": 0.7671232876712328,
+  "agreement_iou": 0.9683544303797469
+ },
+ {
+  "image_id": 338428,
+  "ann_id": 163975,
+  "category_id": 6,
+  "prompt_type": "point",
+  "area": 16395.510199999997,
+  "size": "large",
+  "iou": 0.20763228480858328,
+  "agreement_iou": 0.9795800977854472
+ },
+ {
+  "image_id": 338428,
+  "ann_id": 1797069,
+  "category_id": 8,
+  "prompt_type": "point",
+  "area": 3468.539300000001,
+  "size": "medium",
+  "iou": 0.890728476821192,
+  "agreement_iou": 0.995579133510168
+ },
+ {
+  "image_id": 68093,
+  "ann_id": 218394,
+  "category_id": 1,
+  "prompt_type": "point",
+  "area": 16767.020799999995,
+  "size": "large",
+  "iou": 0.6128803963198868,
+  "agreement_iou": 0.9966993587325538
+ },
+ {
+  "image_id": 68093,
+  "ann_id": 153858,
+  "category_id": 4,
+  "prompt_type": "box",
+  "area": 93369.27275000003,
+  "size": "large",
+  "iou": 0.9100560548456186,
+  "agreement_iou": 0.9963296057009166
+ },
+ {
+  "image_id": 68093,
+  "ann_id": 153661,
+  "category_id": 4,
+  "prompt_type": "box",
+  "area": 12181.744000000002,
+  "size": "large",
+  "iou": 0.7934058225184146,
+  "agreement_iou": 0.994847670250896
+ },
+ {
+  "image_id": 383842,
+  "ann_id": 1234851,
+  "category_id": 1,
+  "prompt_type": "box",
+  "area": 310.4994500000001,
+  "size": "small",
+  "iou": 0.797427652733119,
+  "agreement_iou": 1.0
+ },
+ {
+  "image_id": 383842,
+  "ann_id": 570775,
+  "category_id": 1,
+  "prompt_type": "box",
+  "area": 4868.821400000002,
+  "size": "medium",
+  "iou": 0.8646080760095012,
+  "agreement_iou": 0.9840819886611426
+ },
+ {
+  "image_id": 383842,
+  "ann_id": 1750914,
+  "category_id": 1,
+  "prompt_type": "point",
+  "area": 843.7164499999998,
+  "size": "small",
+  "iou": 0.18384074941451992,
+  "agreement_iou": 1.0
+ },
+ {
+  "image_id": 231879,
+  "ann_id": 512360,
+  "category_id": 1,
+  "prompt_type": "point",
+  "area": 19986.629050000003,
+  "size": "large",
+  "iou": 0.9250679875679876,
+  "agreement_iou": 0.99867825733313
+ },
+ {
+  "image_id": 231879,
+  "ann_id": 1618995,
+  "category_id": 67,
+  "prompt_type": "box",
+  "area": 9064.979500000001,
+  "size": "medium",
+  "iou": 0.7948442534908701,
+  "agreement_iou": 0.9993424513413993
+ },
+ {
+  "image_id": 231879,
+  "ann_id": 428113,
+  "category_id": 1,
+  "prompt_type": "box",
+  "area": 58074.902550000006,
+  "size": "large",
+  "iou": 0.9682761877456023,
+  "agreement_iou": 0.999215926910752
+ },
+ {
+  "image_id": 542856,
+  "ann_id": 1210054,
+  "category_id": 1,
+  "prompt_type": "point",
+  "area": 1602.145200000001,
+  "size": "medium",
+  "iou": 0.01605614174795939,
+  "agreement_iou": 0.9975769131462392
+ },
+ {
+  "image_id": 542856,
+  "ann_id": 2015226,
+  "category_id": 1,
+  "prompt_type": "point",
+  "area": 313.7471999999988,
+  "size": "small",
+  "iou": 0.11601369341955116,
+  "agreement_iou": 0.9834772812617348
+ },
+ {
+  "image_id": 542856,
+  "ann_id": 1211583,
+  "category_id": 1,
+  "prompt_type": "point",
+  "area": 1650.0600500000007,
+  "size": "medium",
+  "iou": 0.016577274533174414,
+  "agreement_iou": 0.9984427075067449
+ },
+ {
+  "image_id": 177213,
+  "ann_id": 697527,
+  "category_id": 49,
+  "prompt_type": "point",
+  "area": 207.29449999999954,
+  "size": "small",
+  "iou": 0.5013623978201635,
+  "agreement_iou": 0.9942528735632183
+ },
+ {
+  "image_id": 177213,
+  "ann_id": 687798,
+  "category_id": 48,
+  "prompt_type": "point",
+  "area": 1116.1412499999997,
+  "size": "medium",
+  "iou": 0.5401459854014599,
+  "agreement_iou": 0.9892588614393125
+ },
+ {
+  "image_id": 177213,
+  "ann_id": 467345,
+  "category_id": 1,
+  "prompt_type": "point",
+  "area": 48854.84300000001,
+  "size": "large",
+  "iou": 0.3224194555821966,
+  "agreement_iou": 0.9995831596498541
+ },
+ {
+  "image_id": 157098,
+  "ann_id": 599126,
+  "category_id": 25,
+  "prompt_type": "point",
+  "area": 4031.323700000001,
+  "size": "medium",
+  "iou": 0.799901912702305,
+  "agreement_iou": 0.9978832778953735
+ },
+ {
+  "image_id": 157098,
+  "ann_id": 598071,
+  "category_id": 25,
+  "prompt_type": "box",
+  "area": 15022.51075,
+  "size": "large",
+  "iou": 0.8727521501172791,
+  "agreement_iou": 0.9984698338676771
+ },
+ {
+  "image_id": 157098,
+  "ann_id": 596215,
+  "category_id": 25,
+  "prompt_type": "point",
+  "area": 18502.303449999996,
+  "size": "large",
+  "iou": 0.8542093377448663,
+  "agreement_iou": 0.9982143920004761
+ },
+ {
+  "image_id": 177935,
+  "ann_id": 2105040,
+  "category_id": 49,
+  "prompt_type": "box",
+  "area": 84.31079999999967,
+  "size": "small",
+  "iou": 0.33636363636363636,
+  "agreement_iou": 0.9815668202764977
+ },
+ {
+  "image_id": 177935,
+  "ann_id": 1524666,
+  "category_id": 49,
+  "prompt_type": "point",
+  "area": 238.9104999999998,
+  "size": "small",
+  "iou": 0.030380720420458914,
+  "agreement_iou": 0.9961690716383603
+ },
+ {
+  "image_id": 177935,
+  "ann_id": 696170,
+  "category_id": 49,
+  "prompt_type": "point",
+  "area": 297.83480000000003,
+  "size": "small",
+  "iou": 0.05441914318795832,
+  "agreement_iou": 0.9934261407579273
+ },
+ {
+  "image_id": 163118,
+  "ann_id": 446446,
+  "category_id": 1,
+  "prompt_type": "point",
+  "area": 12598.456699999997,
+  "size": "large",
+  "iou": 0.26449932928272707,
+  "agreement_iou": 0.9991273996509599
+ },
+ {
+  "image_id": 163118,
+  "ann_id": 488697,
+  "category_id": 1,
+  "prompt_type": "point",
+  "area": 11476.461950000003,
+  "size": "large",
+  "iou": 0.23339145597210115,
+  "agreement_iou": 0.9992534527808884
+ },
+ {
+  "image_id": 163118,
+  "ann_id": 604933,
+  "category_id": 34,
+  "prompt_type": "point",
+  "area": 1091.9318499999997,
+  "size": "medium",
+  "iou": 0.7935429056924383,
+  "agreement_iou": 1.0
+ },
+ {
+  "image_id": 179487,
+  "ann_id": 1757074,
+  "category_id": 1,
+  "prompt_type": "point",
+  "area": 3276.1964999999996,
+  "size": "medium",
+  "iou": 0.8482861400894188,
+  "agreement_iou": 0.9942176870748299
+ },
+ {
+  "image_id": 179487,
+  "ann_id": 306300,
+  "category_id": 37,
+  "prompt_type": "box",
+  "area": 122.9476500000001,
+  "size": "small",
+  "iou": 0.8472222222222222,
+  "agreement_iou": 1.0
+ },
+ {
+  "image_id": 179487,
+  "ann_id": 2030355,
+  "category_id": 1,
+  "prompt_type": "box",
+  "area": 710.2666999999997,
+  "size": "small",
+  "iou": 0.7466986794717887,
+  "agreement_iou": 0.9879356568364611
+ },
+ {
+  "image_id": 131131,
+  "ann_id": 51857,
+  "category_id": 17,
+  "prompt_type": "point",
+  "area": 61708.563599999994,
+  "size": "large",
+  "iou": 0.7372699751692234,
+  "agreement_iou": 0.9945916236121798
+ },
+ {
+  "image_id": 131131,
+  "ann_id": 30619,
+  "category_id": 72,
+  "prompt_type": "box",
+  "area": 115691.01214999997,
+  "size": "large",
+  "iou": 0.8967440341665879,
+  "agreement_iou": 0.9961844771972559
+ },
+ {
+  "image_id": 326082,
+  "ann_id": 1043743,
+  "category_id": 52,
+  "prompt_type": "point",
+  "area": 189.5932,
+  "size": "small",
+  "iou": 0.7982062780269058,
+  "agreement_iou": 0.9859154929577465
+ },
+ {
+  "image_id": 326082,
+  "ann_id": 1109035,
+  "category_id": 75,
+  "prompt_type": "point",
+  "area": 47.78055000000001,
+  "size": "small",
+  "iou": 0.07692307692307693,
+  "agreement_iou": 0.9925149700598802
+ },
+ {
+  "image_id": 326082,
+  "ann_id": 1935731,
+  "category_id": 62,
+  "prompt_type": "point",
+  "area": 316.08650000000006,
+  "size": "small",
+  "iou": 0.4156378600823045,
+  "agreement_iou": 0.9692307692307692
+ },
+ {
+  "image_id": 39477,
+  "ann_id": 292753,
+  "category_id": 64,
+  "prompt_type": "box",
+  "area": 532.3295499999997,
+  "size": "small",
+  "iou": 0.8216783216783217,
+  "agreement_iou": 0.9960861056751468
+ },
+ {
+  "image_id": 39477,
+  "ann_id": 1953667,
+  "category_id": 64,
+  "prompt_type": "box",
+  "area": 212.6382500000003,
+  "size": "small",
+  "iou": 0.8313725490196079,
+  "agreement_iou": 0.9960629921259843
+ },
+ {
+  "image_id": 39477,
+  "ann_id": 292114,
+  "category_id": 64,
+  "prompt_type": "box",
+  "area": 297.4207000000008,
+  "size": "small",
+  "iou": 0.6791044776119403,
+  "agreement_iou": 0.9973753280839895
+ },
+ {
+  "image_id": 182417,
+  "ann_id": 1536012,
+  "category_id": 51,
+  "prompt_type": "box",
+  "area": 5509.044299999999,
+  "size": "medium",
+  "iou": 0.9446456285566477,
+  "agreement_iou": 0.999653319466112
+ },
+ {
+  "image_id": 182417,
+  "ann_id": 1883482,
+  "category_id": 47,
+  "prompt_type": "point",
+  "area": 17265.5106,
+  "size": "large",
+  "iou": 0.9297666349543903,
+  "agreement_iou": 0.9979713672984408
+ },
+ {
+  "image_id": 182417,
+  "ann_id": 1894780,
+  "category_id": 50,
+  "prompt_type": "point",
+  "area": 775.0660999999994,
+  "size": "small",
+  "iou": 0.7991452991452992,
+  "agreement_iou": 0.9802631578947368
+ },
+ {
+  "image_id": 171050,
+  "ann_id": 417721,
+  "category_id": 11,
+  "prompt_type": "box",
+  "area": 67847.75765000001,
+  "size": "large",
+  "iou": 0.9125325824842141,
+  "agreement_iou": 0.9996684732472325
+ },
+ {
+  "image_id": 514914,
+  "ann_id": 2140463,
+  "category_id": 81,
+  "prompt_type": "point",
+  "area": 16564.3929,
+  "size": "large",
+  "iou": 0.7532637709293861,
+  "agreement_iou": 0.9989760917421799
+ },
+ {
+  "image_id": 514914,
+  "ann_id": 1093451,
+  "category_id": 70,
+  "prompt_type": "point",
+  "area": 2043.524350000001,
+  "size": "medium",
+  "iou": 0.32878714076960547,
+  "agreement_iou": 0.9956896551724138
+ },
+ {
+  "image_id": 514914,
+  "ann_id": 1133722,
+  "category_id": 81,
+  "prompt_type": "box",
+  "area": 2123.288199999999,
+  "size": "medium",
+  "iou": 0.8616052060737527,
+  "agreement_iou": 0.9935897435897436
+ },
+ {
+  "image_id": 206135,
+  "ann_id": 70836,
+  "category_id": 21,
+  "prompt_type": "box",
+  "area": 8033.763,
+  "size": "medium",
+  "iou": 0.7864318491876473,
+  "agreement_iou": 0.9990588235294118
+ },
+ {
+  "image_id": 206135,
+  "ann_id": 73242,
+  "category_id": 21,
+  "prompt_type": "point",
+  "area": 5428.248549999998,
+  "size": "medium",
+  "iou": 0.8654757564710172,
+  "agreement_iou": 0.9970839408456571
+ },
+ {
+  "image_id": 206135,
+  "ann_id": 1665583,
+  "category_id": 85,
+  "prompt_type": "point",
+  "area": 342.08529999999996,
+  "size": "small",
+  "iou": 0.01175261264348124,
+  "agreement_iou": 0.9990412600582093
+ },
+ {
+  "image_id": 232244,
+  "ann_id": 580564,
+  "category_id": 22,
+  "prompt_type": "box",
+  "area": 93910.55944999999,
+  "size": "large",
+  "iou": 0.9661234945842235,
+  "agreement_iou": 0.998234378084355
+ },
+ {
+  "image_id": 391648,
+  "ann_id": 336217,
+  "category_id": 85,
+  "prompt_type": "point",
+  "area": 2970.10355,
+  "size": "medium",
+  "iou": 0.7574340126962913,
+  "agreement_iou": 0.9896058899956691
+ },
+ {
+  "image_id": 130613,
+  "ann_id": 2131300,
+  "category_id": 67,
+  "prompt_type": "box",
+  "area": 13168.7543,
+  "size": "large",
+  "iou": 0.8751664680731759,
+  "agreement_iou": 0.9980117820324006
+ },
+ {
+  "image_id": 130613,
+  "ann_id": 1063057,
+  "category_id": 57,
+  "prompt_type": "point",
+  "area": 4875.0,
+  "size": "medium",
+  "iou": 0.7444391102576412,
+  "agreement_iou": 0.9990061288719563
+ },
+ {
+  "image_id": 130613,
+  "ann_id": 1062384,
+  "category_id": 57,
+  "prompt_type": "point",
+  "area": 4734.5,
+  "size": "medium",
+  "iou": 0.9159171721397197,
+  "agreement_iou": 0.9988708220415538
+ },
+ {
+  "image_id": 455157,
+  "ann_id": 465979,
+  "category_id": 1,
+  "prompt_type": "point",
+  "area": 28113.304999999997,
+  "size": "large",
+  "iou": 0.21674018212862833,
+  "agreement_iou": 0.9523263433813892
+ },
+ {
+  "image_id": 455157,
+  "ann_id": 1626857,
+  "category_id": 73,
+  "prompt_type": "box",
+  "area": 779.599199999999,
+  "size": "small",
+  "iou": 0.7292250233426704,
+  "agreement_iou": 0.9915966386554622
+ },
+ {
+  "image_id": 455157,
+  "ann_id": 578324,
+  "category_id": 15,
+  "prompt_type": "point",
+  "area": 2540.204550000001,
+  "size": "medium",
+  "iou": 0.609497645211931,
+  "agreement_iou": 0.9974489795918368
+ },
+ {
+  "image_id": 417249,
+  "ann_id": 1187484,
+  "category_id": 33,
+  "prompt_type": "point",
+  "area": 2339.464749999998,
+  "size": "medium",
+  "iou": 0.7035953177257525,
+  "agreement_iou": 0.9971114962449451
+ },
+ {
+  "image_id": 417249,
+  "ann_id": 2006922,
+  "category_id": 1,
+  "prompt_type": "box",
+  "area": 158.01304999999974,
+  "size": "small",
+  "iou": 0.844311377245509,
+  "agreement_iou": 0.9935064935064936
+ },
+ {
+  "image_id": 417249,
+  "ann_id": 526050,
+  "category_id": 1,
+  "prompt_type": "box",
+  "area": 697.5053999999999,
+  "size": "small",
+  "iou": 0.7014531043593131,
+  "agreement_iou": 0.9932432432432432
+ },
+ {
+  "image_id": 356612,
+  "ann_id": 164679,
+  "category_id": 6,
+  "prompt_type": "box",
+  "area": 12850.692949999997,
+  "size": "large",
+  "iou": 0.8501228501228502,
+  "agreement_iou": 0.9978326108702901
+ },
+ {
+  "image_id": 356612,
+  "ann_id": 1820905,
+  "category_id": 21,
+  "prompt_type": "point",
+  "area": 6555.857800000001,
+  "size": "medium",
+  "iou": 0.933224514022852,
+  "agreement_iou": 0.9972170686456401
+ },
+ {
+  "image_id": 356612,
+  "ann_id": 210852,
+  "category_id": 1,
+  "prompt_type": "box",
+  "area": 3110.816199999999,
+  "size": "medium",
+  "iou": 0.8135204812374678,
+  "agreement_iou": 0.9969116738727609
+ }
+]

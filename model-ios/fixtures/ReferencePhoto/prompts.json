@@ -1,0 +1,95 @@
+{
+  "image": "ios/MISO/Resources/ReferencePhoto.png",
+  "size": [
+    1024,
+    1024
+  ],
+  "prompts": [
+    {
+      "name": "tap_orange",
+      "type": "point",
+      "xy": [
+        512,
+        518
+      ],
+      "point_coords": [
+        [
+          [
+            512.0,
+            518.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ]
+      ],
+      "point_labels": [
+        [
+          1.0,
+          -1.0
+        ]
+      ],
+      "iou_prediction": 0.8362773656845093,
+      "coverage": 0.12546253204345703
+    },
+    {
+      "name": "box_orange",
+      "type": "box",
+      "xyxy": [
+        300,
+        305,
+        724,
+        730
+      ],
+      "point_coords": [
+        [
+          [
+            300.0,
+            305.0
+          ],
+          [
+            724.0,
+            730.0
+          ]
+        ]
+      ],
+      "point_labels": [
+        [
+          2.0,
+          3.0
+        ]
+      ],
+      "iou_prediction": 0.8433276414871216,
+      "coverage": 0.12567138671875
+    },
+    {
+      "name": "tap_background",
+      "type": "point",
+      "xy": [
+        120,
+        120
+      ],
+      "point_coords": [
+        [
+          [
+            120.0,
+            120.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ]
+      ],
+      "point_labels": [
+        [
+          1.0,
+          -1.0
+        ]
+      ],
+      "iou_prediction": 0.8294835090637207,
+      "coverage": 0.8711261749267578
+    }
+  ]
+}
