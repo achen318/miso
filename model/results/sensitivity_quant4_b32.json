@@ -1,0 +1,351 @@
+{
+ "kind": "quant4_b32",
+ "baseline_after_fold": 4.097830720970392e-05,
+ "ranking": [
+  {
+   "layer": "image_encoder.backbone.stages.4.op_list.1.local_module.main.point_conv.conv.weight",
+   "emb_rel_err": 1.3475258250478266,
+   "params": 1572864
+  },
+  {
+   "layer": "image_encoder.backbone.stages.3.op_list.1.main.point_conv.conv.weight",
+   "emb_rel_err": 1.3469508557956433,
+   "params": 262144
+  },
+  {
+   "layer": "image_encoder.backbone.stages.3.op_list.2.main.point_conv.conv.weight",
+   "emb_rel_err": 1.3455786356189932,
+   "params": 262144
+  },
+  {
+   "layer": "image_encoder.backbone.stages.3.op_list.0.main.point_conv.conv.weight",
+   "emb_rel_err": 1.3298833404756158,
+   "params": 524288
+  },
+  {
+   "layer": "image_encoder.backbone.stages.3.op_list.4.main.point_conv.conv.weight",
+   "emb_rel_err": 1.329332715455838,
+   "params": 262144
+  },
+  {
+   "layer": "image_encoder.backbone.stages.4.op_list.0.main.point_conv.conv.weight",
+   "emb_rel_err": 1.3213175130471424,
+   "params": 3145728
+  },
+  {
+   "layer": "image_encoder.backbone.stages.4.op_list.2.local_module.main.point_conv.conv.weight",
+   "emb_rel_err": 1.3149187077157212,
+   "params": 1572864
+  },
+  {
+   "layer": "image_encoder.backbone.stages.3.op_list.3.main.point_conv.conv.weight",
+   "emb_rel_err": 1.3139074957346046,
+   "params": 262144
+  },
+  {
+   "layer": "image_encoder.backbone.stages.4.op_list.3.local_module.main.point_conv.conv.weight",
+   "emb_rel_err": 1.1894283289511147,
+   "params": 1572864
+  },
+  {
+   "layer": "image_encoder.backbone.stages.4.op_list.4.local_module.main.point_conv.conv.weight",
+   "emb_rel_err": 0.9441626512092436,
+   "params": 1572864
+  },
+  {
+   "layer": "image_encoder.backbone.stages.0.op_list.1.main.conv1.conv.weight",
+   "emb_rel_err": 0.8208555223728927,
+   "params": 9216
+  },
+  {
+   "layer": "image_encoder.neck.middle.op_list.3.main.point_conv.conv.weight",
+   "emb_rel_err": 0.6879135111990566,
+   "params": 65536
+  },
+  {
+   "layer": "image_encoder.backbone.stages.0.op_list.1.main.conv2.conv.weight",
+   "emb_rel_err": 0.6163301343640673,
+   "params": 9216
+  },
+  {
+   "layer": "image_encoder.backbone.stages.1.op_list.0.main.spatial_conv.conv.weight",
+   "emb_rel_err": 0.5131386730766007,
+   "params": 147456
+  },
+  {
+   "layer": "image_encoder.backbone.stages.0.op_list.0.conv.weight",
+   "emb_rel_err": 0.3429848346914817,
+   "params": 864
+  },
+  {
+   "layer": "image_encoder.backbone.stages.1.op_list.1.main.spatial_conv.conv.weight",
+   "emb_rel_err": 0.3221127804274667,
+   "params": 147456
+  },
+  {
+   "layer": "image_encoder.neck.middle.op_list.2.main.point_conv.conv.weight",
+   "emb_rel_err": 0.23253781391248968,
+   "params": 65536
+  },
+  {
+   "layer": "image_encoder.neck.output_ops.0.op_list.0.conv.weight",
+   "emb_rel_err": 0.09124044043903574,
+   "params": 65536
+  },
+  {
+   "layer": "image_encoder.neck.middle.op_list.1.main.point_conv.conv.weight",
+   "emb_rel_err": 0.08385892142545497,
+   "params": 65536
+  },
+  {
+   "layer": "image_encoder.neck.middle.op_list.3.main.spatial_conv.conv.weight",
+   "emb_rel_err": 0.07577479758114243,
+   "params": 589824
+  },
+  {
+   "layer": "image_encoder.backbone.stages.2.op_list.0.main.point_conv.conv.weight",
+   "emb_rel_err": 0.07496881412598115,
+   "params": 131072
+  },
+  {
+   "layer": "image_encoder.neck.middle.op_list.0.main.point_conv.conv.weight",
+   "emb_rel_err": 0.07103251988285944,
+   "params": 65536
+  },
+  {
+   "layer": "image_encoder.backbone.stages.1.op_list.1.main.point_conv.conv.weight",
+   "emb_rel_err": 0.06562635067460283,
+   "params": 16384
+  },
+  {
+   "layer": "image_encoder.backbone.stages.2.op_list.1.main.point_conv.conv.weight",
+   "emb_rel_err": 0.06025033416738272,
+   "params": 65536
+  },
+  {
+   "layer": "image_encoder.backbone.stages.1.op_list.0.main.point_conv.conv.weight",
+   "emb_rel_err": 0.05970525480658917,
+   "params": 32768
+  },
+  {
+   "layer": "image_encoder.neck.middle.op_list.1.main.spatial_conv.conv.weight",
+   "emb_rel_err": 0.05794789732702249,
+   "params": 589824
+  },
+  {
+   "layer": "image_encoder.backbone.stages.3.op_list.1.main.depth_conv.conv.weight",
+   "emb_rel_err": 0.05482330573305631,
+   "params": 9216
+  },
+  {
+   "layer": "image_encoder.neck.middle.op_list.0.main.spatial_conv.conv.weight",
+   "emb_rel_err": 0.052138737806885084,
+   "params": 589824
+  },
+  {
+   "layer": "image_encoder.backbone.stages.4.op_list.2.local_module.main.depth_conv.conv.weight",
+   "emb_rel_err": 0.051539802069716645,
+   "params": 27648
+  },
+  {
+   "layer": "image_encoder.backbone.stages.4.op_list.1.local_module.main.depth_conv.conv.weight",
+   "emb_rel_err": 0.05102349315621143,
+   "params": 27648
+  },
+  {
+   "layer": "image_encoder.neck.middle.op_list.2.main.spatial_conv.conv.weight",
+   "emb_rel_err": 0.05019857705131585,
+   "params": 589824
+  },
+  {
+   "layer": "image_encoder.backbone.stages.4.op_list.3.local_module.main.depth_conv.conv.weight",
+   "emb_rel_err": 0.04741144806447779,
+   "params": 27648
+  },
+  {
+   "layer": "image_encoder.backbone.stages.2.op_list.0.main.spatial_conv.conv.weight",
+   "emb_rel_err": 0.04524434166601826,
+   "params": 589824
+  },
+  {
+   "layer": "image_encoder.backbone.stages.3.op_list.4.main.depth_conv.conv.weight",
+   "emb_rel_err": 0.038547674395542526,
+   "params": 9216
+  },
+  {
+   "layer": "image_encoder.backbone.stages.3.op_list.3.main.depth_conv.conv.weight",
+   "emb_rel_err": 0.03688219265048948,
+   "params": 9216
+  },
+  {
+   "layer": "image_encoder.backbone.stages.3.op_list.2.main.depth_conv.conv.weight",
+   "emb_rel_err": 0.03595161567447643,
+   "params": 9216
+  },
+  {
+   "layer": "image_encoder.neck.input_ops.0.op_list.0.conv.weight",
+   "emb_rel_err": 0.03309431994339239,
+   "params": 131072
+  },
+  {
+   "layer": "image_encoder.backbone.stages.2.op_list.1.main.spatial_conv.conv.weight",
+   "emb_rel_err": 0.03098565306098871,
+   "params": 589824
+  },
+  {
+   "layer": "image_encoder.neck.input_ops.2.op_list.0.conv.weight",
+   "emb_rel_err": 0.027041716453240904,
+   "params": 32768
+  },
+  {
+   "layer": "image_encoder.backbone.stages.4.op_list.1.context_module.main.proj.conv.weight",
+   "emb_rel_err": 0.024551765922010672,
+   "params": 524288
+  },
+  {
+   "layer": "image_encoder.backbone.stages.4.op_list.4.local_module.main.depth_conv.conv.weight",
+   "emb_rel_err": 0.023092043881400424,
+   "params": 27648
+  },
+  {
+   "layer": "image_encoder.backbone.stages.4.op_list.4.context_module.main.qkv.conv.weight",
+   "emb_rel_err": 0.021731110436750665,
+   "params": 786432
+  },
+  {
+   "layer": "image_encoder.backbone.stages.4.op_list.4.context_module.main.proj.conv.weight",
+   "emb_rel_err": 0.021605301921412114,
+   "params": 524288
+  },
+  {
+   "layer": "image_encoder.backbone.stages.3.op_list.0.main.depth_conv.conv.weight",
+   "emb_rel_err": 0.02058970947336497,
+   "params": 18432
+  },
+  {
+   "layer": "image_encoder.backbone.stages.4.op_list.3.context_module.main.proj.conv.weight",
+   "emb_rel_err": 0.02015505359276205,
+   "params": 524288
+  },
+  {
+   "layer": "image_encoder.backbone.stages.3.op_list.0.main.inverted_conv.conv.weight",
+   "emb_rel_err": 0.019834803820918196,
+   "params": 262144
+  },
+  {
+   "layer": "image_encoder.backbone.stages.4.op_list.4.context_module.main.aggreg.0.0.weight",
+   "emb_rel_err": 0.01893264406404494,
+   "params": 38400
+  },
+  {
+   "layer": "image_encoder.backbone.stages.4.op_list.2.context_module.main.proj.conv.weight",
+   "emb_rel_err": 0.018855316912581112,
+   "params": 524288
+  },
+  {
+   "layer": "image_encoder.backbone.stages.4.op_list.3.context_module.main.qkv.conv.weight",
+   "emb_rel_err": 0.017345725846445333,
+   "params": 786432
+  },
+  {
+   "layer": "image_encoder.backbone.stages.4.op_list.2.context_module.main.qkv.conv.weight",
+   "emb_rel_err": 0.01723095208922009,
+   "params": 786432
+  },
+  {
+   "layer": "image_encoder.backbone.stages.4.op_list.1.context_module.main.qkv.conv.weight",
+   "emb_rel_err": 0.01614746849343789,
+   "params": 786432
+  },
+  {
+   "layer": "image_encoder.backbone.stages.4.op_list.4.local_module.main.inverted_conv.conv.weight",
+   "emb_rel_err": 0.016008335254859153,
+   "params": 1572864
+  },
+  {
+   "layer": "image_encoder.backbone.stages.4.op_list.3.local_module.main.inverted_conv.conv.weight",
+   "emb_rel_err": 0.015988534827224073,
+   "params": 1572864
+  },
+  {
+   "layer": "image_encoder.backbone.stages.4.op_list.4.context_module.main.aggreg.0.1.weight",
+   "emb_rel_err": 0.015918770643421513,
+   "params": 49152
+  },
+  {
+   "layer": "image_encoder.backbone.stages.4.op_list.0.main.inverted_conv.conv.weight",
+   "emb_rel_err": 0.015459745633602232,
+   "params": 1572864
+  },
+  {
+   "layer": "image_encoder.backbone.stages.4.op_list.2.local_module.main.inverted_conv.conv.weight",
+   "emb_rel_err": 0.014674169574211407,
+   "params": 1572864
+  },
+  {
+   "layer": "image_encoder.backbone.stages.4.op_list.3.context_module.main.aggreg.0.0.weight",
+   "emb_rel_err": 0.014158067260389545,
+   "params": 38400
+  },
+  {
+   "layer": "image_encoder.backbone.stages.3.op_list.1.main.inverted_conv.conv.weight",
+   "emb_rel_err": 0.012999476574591096,
+   "params": 262144
+  },
+  {
+   "layer": "image_encoder.backbone.stages.3.op_list.2.main.inverted_conv.conv.weight",
+   "emb_rel_err": 0.01288607323777623,
+   "params": 262144
+  },
+  {
+   "layer": "image_encoder.backbone.stages.4.op_list.1.local_module.main.inverted_conv.conv.weight",
+   "emb_rel_err": 0.012843151126678836,
+   "params": 1572864
+  },
+  {
+   "layer": "image_encoder.backbone.stages.4.op_list.0.main.depth_conv.conv.weight",
+   "emb_rel_err": 0.012156853195344564,
+   "params": 55296
+  },
+  {
+   "layer": "image_encoder.neck.input_ops.1.op_list.0.conv.weight",
+   "emb_rel_err": 0.012059960018130058,
+   "params": 65536
+  },
+  {
+   "layer": "image_encoder.backbone.stages.4.op_list.3.context_module.main.aggreg.0.1.weight",
+   "emb_rel_err": 0.011271284927463529,
+   "params": 49152
+  },
+  {
+   "layer": "image_encoder.backbone.stages.3.op_list.3.main.inverted_conv.conv.weight",
+   "emb_rel_err": 0.010979591183907358,
+   "params": 262144
+  },
+  {
+   "layer": "image_encoder.backbone.stages.4.op_list.1.context_module.main.aggreg.0.0.weight",
+   "emb_rel_err": 0.010688072096235204,
+   "params": 38400
+  },
+  {
+   "layer": "image_encoder.backbone.stages.3.op_list.4.main.inverted_conv.conv.weight",
+   "emb_rel_err": 0.010632745727535154,
+   "params": 262144
+  },
+  {
+   "layer": "image_encoder.backbone.stages.4.op_list.1.context_module.main.aggreg.0.1.weight",
+   "emb_rel_err": 0.009081441075776223,
+   "params": 49152
+  },
+  {
+   "layer": "image_encoder.backbone.stages.4.op_list.2.context_module.main.aggreg.0.0.weight",
+   "emb_rel_err": 0.008970054700646313,
+   "params": 38400
+  },
+  {
+   "layer": "image_encoder.backbone.stages.4.op_list.2.context_module.main.aggreg.0.1.weight",
+   "emb_rel_err": 0.007791231679334748,
+   "params": 49152
+  }
+ ]
+}

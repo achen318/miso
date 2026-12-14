@@ -1,0 +1,16 @@
+{
+ "recipe": "prune",
+ "bn_folded": 36,
+ "sparsity_target": 0.3,
+ "mode": "layer",
+ "then": "none",
+ "keep16": [],
+ "bias_correct": false,
+ "fp16_small": 0,
+ "stored_MB": 69.585568,
+ "stored_MB_if_sparse": 55.202312,
+ "encoder_weight_sparsity": 0.2963322395376099,
+ "reference_fp32_MB": 139.171136,
+ "reference_fp16_MB": 69.585568,
+ "bits_per_layer": {}
+}
